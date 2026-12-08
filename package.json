@@ -1,0 +1,42 @@
+{
+  "name": "hexalearn-enterprise",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "qa:dashboard": "vite --open /admin?tab=quality-control",
+    "qa:page": "playwright test",
+    "qa:full": "playwright test",
+    "test:website-quality": "playwright test",
+    "test:typography": "playwright test tests/specs/01_typography.spec.ts",
+    "test:sentence-case": "playwright test tests/specs/02_sentence_case.spec.ts",
+    "test:content": "playwright test tests/specs/03_content_rules.spec.ts",
+    "test:responsive": "playwright test tests/specs/04_responsive.spec.ts",
+    "test:buttons": "playwright test tests/specs/05_buttons_cta.spec.ts",
+    "test:design-tokens": "playwright test tests/specs/06_design_tokens.spec.ts",
+    "test:accessibility": "playwright test tests/specs/07_accessibility.spec.ts",
+    "test:seo": "playwright test tests/specs/08_seo.spec.ts",
+    "test:routes": "playwright test tests/specs/09_routes_links.spec.ts",
+    "test:runtime": "playwright test tests/specs/10_console_runtime.spec.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-simple-maps": "^5.0.5",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@types/react-simple-maps": "^3.0.6",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

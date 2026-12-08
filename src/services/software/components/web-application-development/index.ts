@@ -1,0 +1,11 @@
+export { WebAppHero } from './WebAppHero';
+export { WebAppArchitectureJourney } from './WebAppArchitectureJourney';
+export { WebAppCapabilities } from './WebAppCapabilities';
+export { WebAppPerformanceStrip } from './WebAppPerformanceStrip';
+export { WebAppProcess } from './WebAppProcess';
+export { WebAppStandards } from './WebAppStandards';
+export { WebAppRelatedCapabilities } from './WebAppRelatedCapabilities';
+export { WebAppFaq } from './WebAppFaq';
+export { WebAppCta } from './WebAppCta';
+export { WebAppDashboardGraphic } from './WebAppDashboardGraphic';
+export { WebAppCloudPipelineConsole } from './WebAppCloudPipelineConsole';

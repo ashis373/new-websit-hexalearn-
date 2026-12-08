@@ -1,0 +1,1 @@
+export { WhyHexaLearnPage } from './WhyHexaLearn';

@@ -1,0 +1,20 @@
+{
+    "lead_id": "lead-6B067D86B4C9C",
+    "timestamp": "2026-11-25 07:17:42",
+    "job_title": "Content writer",
+    "candidate_name": "Anup Jena",
+    "candidate_email": "anup.jena2025@gmail.com",
+    "resume_name": "",
+    "resume_url": "",
+    "smtp_status": {
+        "internal_notice": false,
+        "candidate_confirmation": false,
+        "errors": [
+            "Internal notice error: SMTP Error: Could not connect to SMTP host. Failed to connect to server",
+            "Candidate confirmation error: SMTP Error: Could not connect to SMTP host. Failed to connect to server"
+        ]
+    },
+    "internal_notice_subject": "[Career Application] Content writer - Anup Jena (lead-6B067D86B4C9C)",
+    "applicant_confirmation_subject": "Application Received: Content writer at HexaLearn [Ref: lead-6B067D86B4C9C]",
+    "status": "DISPATCHED_ZOHO_SMTP"
+}

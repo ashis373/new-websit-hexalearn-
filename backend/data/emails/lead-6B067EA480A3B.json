@@ -1,0 +1,17 @@
+{
+    "lead_id": "lead-6B067EA480A3B",
+    "timestamp": "2026-11-25 07:22:28",
+    "job_title": "Content writer",
+    "candidate_name": "anup jena",
+    "candidate_email": "anup.jena2025@gmail.com",
+    "resume_name": "Trust Services - Directed Trusts.pdf",
+    "resume_url": "/uploads/resumes/resume_20261125_072228_lead-6B067EA480A3B_Trust_Services_-_Directed_Trus.pdf",
+    "smtp_status": {
+        "internal_notice": true,
+        "candidate_confirmation": true,
+        "errors": []
+    },
+    "internal_notice_subject": "[Career Application] Content writer - anup jena (lead-6B067EA480A3B)",
+    "applicant_confirmation_subject": "Application Received: Content writer at HexaLearn [Ref: lead-6B067EA480A3B]",
+    "status": "DISPATCHED_ZOHO_SMTP"
+}

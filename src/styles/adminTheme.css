@@ -1,0 +1,107 @@
+/* =========================================================================
+   HEXALEARN ADMIN CONTROL CENTER — SEMANTIC THEME SYSTEM (Phase 3I)
+   Isolated strictly to .hexalearn-admin-root. Public site remains untouched.
+   ========================================================================= */
+
+.hexalearn-admin-root {
+  --admin-font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --admin-transition-speed: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hexalearn-admin-root * {
+    transition: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   01. DARK ENTERPRISE THEME (Default)
+   ------------------------------------------------------------------------- */
+.hexalearn-admin-root[data-admin-theme='dark'] {
+  --admin-bg: #0a0f1d;
+  --admin-sidebar-bg: #050914;
+  --admin-header-bg: #050914;
+  --admin-surface: #0d1326;
+  --admin-surface-elevated: #111832;
+  --admin-surface-card: #0d1326;
+  --admin-surface-subtle: rgba(255, 255, 255, 0.03);
+  --admin-surface-nested: #050914;
+  
+  --admin-border: rgba(255, 255, 255, 0.08);
+  --admin-border-subtle: rgba(255, 255, 255, 0.05);
+  --admin-border-accent: #004593;
+  --admin-border-cyan: rgba(0, 210, 212, 0.3);
+  
+  --admin-text-primary: #ffffff;
+  --admin-text-secondary: #cbd5e1;
+  --admin-text-muted: #94a3b8;
+  --admin-text-dim: #64748b;
+  
+  --admin-brand-blue: #004593;
+  --admin-brand-cyan: #00d2d4;
+  --admin-brand-gold: #ffcd26;
+  --admin-brand-green: #10b981;
+  --admin-brand-danger: #ef4444;
+  
+  --admin-status-success-bg: rgba(16, 185, 129, 0.15);
+  --admin-status-success-text: #10b981;
+  --admin-status-warning-bg: rgba(255, 205, 38, 0.15);
+  --admin-status-warning-text: #ffcd26;
+  --admin-status-danger-bg: rgba(239, 68, 68, 0.15);
+  --admin-status-danger-text: #ef4444;
+  --admin-status-info-bg: rgba(0, 210, 212, 0.15);
+  --admin-status-info-text: #00d2d4;
+
+  --admin-input-bg: #050914;
+  --admin-input-border: rgba(255, 255, 255, 0.12);
+  --admin-input-text: #ffffff;
+  
+  --admin-modal-overlay: rgba(0, 0, 0, 0.85);
+  --admin-modal-bg: #0d1326;
+}
+
+/* -------------------------------------------------------------------------
+   02. LIGHT ENTERPRISE MANAGEMENT THEME
+   ------------------------------------------------------------------------- */
+.hexalearn-admin-root[data-admin-theme='light'] {
+  --admin-bg: #f8fafc;
+  --admin-sidebar-bg: #ffffff;
+  --admin-header-bg: #ffffff;
+  --admin-surface: #ffffff;
+  --admin-surface-elevated: #ffffff;
+  --admin-surface-card: #ffffff;
+  --admin-surface-subtle: #f1f5f9;
+  --admin-surface-nested: #f8fafc;
+  
+  --admin-border: #e2e8f0;
+  --admin-border-subtle: #edf2f7;
+  --admin-border-accent: #004593;
+  --admin-border-cyan: rgba(0, 69, 147, 0.3);
+  
+  --admin-text-primary: #0f172a;
+  --admin-text-secondary: #334155;
+  --admin-text-muted: #64748b;
+  --admin-text-dim: #94a3b8;
+  
+  --admin-brand-blue: #004593;
+  --admin-brand-cyan: #008899;
+  --admin-brand-gold: #b45309;
+  --admin-brand-green: #15803d;
+  --admin-brand-danger: #dc2626;
+  
+  --admin-status-success-bg: #dcfce7;
+  --admin-status-success-text: #15803d;
+  --admin-status-warning-bg: #fef3c7;
+  --admin-status-warning-text: #b45309;
+  --admin-status-danger-bg: #fee2e2;
+  --admin-status-danger-text: #b91c1c;
+  --admin-status-info-bg: #e0f2fe;
+  --admin-status-info-text: #0369a1;
+
+  --admin-input-bg: #ffffff;
+  --admin-input-border: #cbd5e1;
+  --admin-input-text: #0f172a;
+  
+  --admin-modal-overlay: rgba(15, 23, 42, 0.65);
+  --admin-modal-bg: #ffffff;
+}

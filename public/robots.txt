@@ -1,0 +1,8 @@
+# HexaLearn Enterprise Production Robots Policy
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /tracker
+Disallow: /backend/
+
+Sitemap: https://hexalearn.com/sitemap.xml

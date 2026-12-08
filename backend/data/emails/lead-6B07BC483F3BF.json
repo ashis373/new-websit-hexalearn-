@@ -1,0 +1,17 @@
+{
+    "lead_id": "lead-6B07BC483F3BF",
+    "timestamp": "2026-11-26 05:57:44",
+    "job_title": "Enterprise Leader",
+    "candidate_name": "Test Candidate",
+    "candidate_email": "test@example.com",
+    "resume_name": "",
+    "resume_url": "",
+    "smtp_status": {
+        "internal_notice": true,
+        "candidate_confirmation": true,
+        "errors": []
+    },
+    "internal_notice_subject": "[Career Application] Enterprise Leader - Test Candidate (lead-6B07BC483F3BF)",
+    "applicant_confirmation_subject": "Application Received: Enterprise Leader at HexaLearn [Ref: lead-6B07BC483F3BF]",
+    "status": "DISPATCHED_ZOHO_SMTP"
+}

@@ -1,0 +1,18 @@
+{
+    "lead_id": "lead-TEST-6B07DBDF0F974",
+    "timestamp": "2026-11-26 08:12:31",
+    "form_key": "ELEARNING_INQUIRY",
+    "contact_name": "Dr. Elizabeth Shaw",
+    "contact_email": "contact-us@hexalearn.com",
+    "company": "Weyland Enterprise Learning",
+    "practice_intent": "eLearning &amp; LXD",
+    "service_intent": "Custom eLearning",
+    "smtp_status": {
+        "internal_notice": true,
+        "customer_confirmation": true,
+        "errors": []
+    },
+    "internal_notice_subject": "[Inquiry] eLearning & LXD Consultation - Dr. Elizabeth Shaw (Weyland Enterprise Learning) [lead-TEST-6B07DBDF0F974]",
+    "customer_confirmation_subject": "Consultation Inquiry Received: HexaLearn [Ref: lead-TEST-6B07DBDF0F974]",
+    "status": "DISPATCHED_ZOHO_SMTP"
+}

@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HexaLearn Website Sitemap</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 18px;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #001238;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 0 10px;
+        }
+
+        h1 {
+            font-size: 27px;
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            color: #69768b;
+            margin: 0 0 28px;
+            line-height: 1.6;
+        }
+
+        .section {
+            background: #fff;
+            border: 1px solid #e0e5ed;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+
+        .section-title {
+            background: #001238;
+            color: #fff;
+            padding: 14px 18px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .section-title span {
+            color: #67C84A;
+            margin-right: 9px;
+        }
+
+        .section-count {
+            float: right;
+            color: #dce8f5;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .group {
+            padding: 16px 18px;
+            border-bottom: 1px solid #e9edf3;
+        }
+
+        .group:last-child {
+            border-bottom: 0;
+        }
+
+        .group-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #263b5e;
+            margin: 0 0 10px;
+        }
+
+        .table-header-row,
+        .page-row {
+            display: grid;
+            grid-template-columns: minmax(260px, 1fr) 90px 105px 90px 110px 120px;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .table-header-row {
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 11px;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        .table-header-row .col-chk,
+        .table-header-row .col-status {
+            color: #475569;
+            font-weight: 700;
+        }
+
+        .page-row:last-child {
+            border-bottom: 0;
+        }
+
+        .page-row:hover {
+            background: #fbfcfe;
+        }
+
+        .col-page {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .col-chk,
+        .col-status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .page-title-link {
+            color: #001238;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.15s ease;
+            max-width: 100%;
+        }
+
+        .page-title-link:hover {
+            color: #1675b9;
+            text-decoration: underline;
+        }
+
+        .page-title-link .arrow {
+            color: #1675b9;
+            font-size: 13px;
+            font-weight: bold;
+            opacity: 0.75;
+            display: inline-block;
+            transition: transform 0.15s ease, opacity 0.15s ease, color 0.15s ease;
+            text-decoration: none;
+        }
+
+        .page-title-link:hover .arrow {
+            opacity: 1;
+            transform: translate(2px, -2px);
+            color: #2e8522;
+        }
+
+        .landing {
+            background: #f0f7ed;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            border-left: 3px solid #398b31;
+        }
+
+        .landing .page-row {
+            border-bottom: none;
+        }
+
+        .landing .page-title-link {
+            color: #1b6311;
+            font-weight: 700;
+        }
+
+        .new-section .section-title {
+            background: #11355A;
+        }
+
+        .new-section .section-title span {
+            color: #67C84A;
+        }
+
+        .new-label {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 3px 7px;
+            border-radius: 3px;
+            background: #fff2cc;
+            color: #8b5b00;
+            font-size: 10px;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+
+        .total-box {
+            background: #001238;
+            color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .total-box strong {
+            font-size: 15px;
+        }
+
+        .total-number {
+            color: #67C84A;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .note {
+            color: #69768b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        /* Summary Stats Section */
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat {
+            background: #ffffff;
+            border: 1px solid #e1e7f0;
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 2px 6px rgba(0, 18, 56, 0.04);
+            border-top: 3px solid #1675b9;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            position: relative;
+        }
+
+        .stat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(0, 18, 56, 0.08);
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 28px;
+            font-weight: 700;
+            color: #001238;
+            line-height: 1.1;
+            margin-bottom: 5px;
+            letter-spacing: -0.3px;
+        }
+
+        .stat span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            line-height: 1.35;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Stat Card Theme Variations */
+        .stat-blue {
+            border-top-color: #1675b9;
+        }
+
+        .stat-blue .stat-icon {
+            background: #eaf3fb;
+            color: #1675b9;
+        }
+
+        .stat-blue strong {
+            color: #1675b9;
+        }
+
+        .stat-green {
+            border-top-color: #2e8522;
+        }
+
+        .stat-green .stat-icon {
+            background: #edf7ea;
+            color: #2e8522;
+        }
+
+        .stat-green strong {
+            color: #2e8522;
+        }
+
+        .stat-amber {
+            border-top-color: #d97706;
+        }
+
+        .stat-amber .stat-icon {
+            background: #fef5e7;
+            color: #d97706;
+        }
+
+        .stat-amber strong {
+            color: #d97706;
+        }
+
+        .stat-total {
+            background: linear-gradient(135deg, #001238 0%, #0d2858 100%);
+            border-top-color: #67C84A;
+            border-color: #001238;
+            box-shadow: 0 4px 14px rgba(0, 18, 56, 0.14);
+        }
+
+        .stat-total:hover {
+            box-shadow: 0 12px 24px rgba(0, 18, 56, 0.22);
+        }
+
+        .stat-total strong {
+            color: #67C84A;
+        }
+
+        .stat-total span {
+            color: #cbd5e1;
+        }
+
+        .stat-total .stat-icon {
+            background: rgba(103, 200, 74, 0.16);
+            color: #67C84A;
+        }
+
+        /* Site Header with Logo */
+        .site-header {
+            background: #ffffff;
+            border: 1px solid #e0e5ed;
+            border-radius: 24px;
+            padding: 16px 24px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 2px 6px rgba(0, 18, 56, 0.03);
+        }
+
+        .site-logo {
+            height: 68px;
+            max-width: 220px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header-tag {
+            background: #001238;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .header-status-pill {
+            background: #eaf8e6;
+            color: #27791a;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid #bce6b4;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-status-pill .dot {
+            width: 8px;
+            height: 8px;
+            background: #49b533;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Status Dashboard & Tables */
+        .status-dashboard {
+            margin-bottom: 35px;
+        }
+
+        .dashboard-title-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #001238;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .dashboard-title-bar h2 {
+            font-size: 20px;
+            color: #001238;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .dashboard-title-bar p {
+            font-size: 13px;
+            color: #69768b;
+            margin: 4px 0 0;
+        }
+
+        .status-card {
+            background: #ffffff;
+            border: 1px solid #e0e5ed;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 18, 56, 0.03);
+        }
+
+        .status-card-header {
+            background: #001238;
+            color: #ffffff;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .status-card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-card-num {
+            background: #67C84A;
+            color: #001238;
+            font-size: 12px;
+            font-weight: 800;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-card-header h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .status-badge-count {
+            font-size: 12px;
+            color: #c9d7ec;
+            font-weight: 500;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .status-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            text-align: left;
+        }
+
+        .status-table th {
+            background: #f8fafc;
+            color: #001238;
+            font-weight: 700;
+            padding: 10px 14px;
+            border-bottom: 2px solid #e2e8f0;
+            white-space: nowrap;
+            font-size: 12px;
+            letter-spacing: 0.2px;
+        }
+
+        .status-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #edf0f5;
+            vertical-align: middle;
+            color: #263b5e;
+        }
+
+        .status-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-table tbody tr:hover {
+            background: #fbfcfe;
+        }
+
+        .status-table .col-center {
+            text-align: center;
+        }
+
+        .status-table .col-num {
+            width: 55px;
+            text-align: center;
+            font-weight: 600;
+            color: #69768b;
+        }
+
+        .sec-tag {
+            display: inline-block;
+            font-size: 11px;
+            color: #69768b;
+            font-weight: normal;
+            margin-left: 6px;
+        }
+
+        .cat-pill {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Checklist items inside columns */
+        .chk {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .chk-done {
+            background: #edf7ea;
+            color: #27791a;
+            border: 1px solid #c0e8b5;
+        }
+
+        .chk-pend {
+            background: #fff4e5;
+            color: #b75900;
+            border: 1px solid #ffd8a8;
+        }
+
+        .chk-prog {
+            background: #eaf3fb;
+            color: #12639d;
+            border: 1px solid #bde0fe;
+        }
+
+        .chk-qa {
+            background: #f0f5ff;
+            color: #1d39c4;
+            border: 1px solid #adc6ff;
+        }
+
+        .chk-appr {
+            background: #e6f7ea;
+            color: #1e7e34;
+            border: 1px solid #b7eb8f;
+        }
+
+        .chk-rec {
+            background: #f9f0ff;
+            color: #531dab;
+            border: 1px solid #d3adf7;
+        }
+
+        .chk-na {
+            color: #94a3b8;
+            font-weight: normal;
+        }
+
+        /* Overall Status Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 14px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .badge-done {
+            background: #e6f7ea;
+            color: #1e7e34;
+            border: 1px solid #b7eb8f;
+        }
+
+        .badge-partial {
+            background: #fffbe6;
+            color: #d46b08;
+            border: 1px solid #ffe58f;
+        }
+
+        .badge-qa-pend {
+            background: #fff0f6;
+            color: #c41d7f;
+            border: 1px solid #ffadd2;
+        }
+
+        .badge-pend {
+            background: #fff2e8;
+            color: #d4380d;
+            border: 1px solid #ffbb96;
+        }
+
+        .badge-qa {
+            background: #e6f4ff;
+            color: #0958d9;
+            border: 1px solid #91caff;
+        }
+
+        .badge-rec {
+            background: #f9f0ff;
+            color: #531dab;
+            border: 1px solid #d3adf7;
+        }
+
+        /* Status Pill in Sitemap Sections */
+        .status-pill {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 3px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .status-pill-warn {
+            background: #fff1f0;
+            color: #cf1322;
+            border: 1px solid #ffa39e;
+        }
+
+        .status-pill-qa {
+            background: #e6f4ff;
+            color: #0958d9;
+            border: 1px solid #91caff;
+        }
+
+        .status-pill-pending {
+            background: #fff7e6;
+            color: #d46b08;
+            border: 1px solid #ffd591;
+        }
+
+        .status-pill-rec {
+            background: #f9f0ff;
+            color: #531dab;
+            border: 1px solid #d3adf7;
+        }
+
+        @media(max-width: 920px) {
+            .summary {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+        }
+
+        @media(max-width:650px) {
+            body {
+                padding: 18px 10px;
+            }
+
+            .site-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 14px 16px;
+            }
+
+            .header-meta {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .status-card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .section {
+                overflow-x: auto;
+            }
+
+            .group {
+                min-width: 760px;
+            }
+
+            .section-count {
+                font-size: 11px;
+            }
+
+            .total-box {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width: 520px) {
+            .summary {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .stat {
+                padding: 14px 16px;
+            }
+
+            .stat strong {
+                font-size: 24px;
+            }
+        }
+
+
+       
+/* FINAL FIX - SUMMARY CARD ALIGNMENT */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.summary .stat {
+    height: 100px;
+    min-height: 100px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.summary .stat-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    align-self: flex-start;
+    min-width: 0;
+    flex: 1;
+}
+
+.summary .stat-info strong {
+    font-size: 26px;
+    line-height: 29px;
+    margin: 0 0 5px;
+}
+
+.summary .stat-info .stat-label {
+    font-size: 13px;
+    line-height: 17px;
+    margin: 0;
+    font-weight: 800;
+}
+
+.summary .stat-info .stat-description {
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 700;
+    margin-top: 4px;
+    color: #5b6a80;
+}
+
+.summary .stat-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    align-self: center;
+    margin-left: 10px;
+}
+
+@media (max-width: 920px) {
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SITE HEADER WITH LOGO -->
+        <header class="site-header">
+            <div class="logo-area">
+                <img src="https://hexalearn.com/hexalearn-logo.png" alt="HexaLearn Logo"
+                    class="site-logo">
+            </div>
+            <div class="header-meta">
+                <span class="header-tag">Website Transformation</span>
+                <div class="header-status-pill">
+                    <span class="dot"></span> Live Project Status &amp; Checklist
+                </div>
+            </div>
+        </header>
+
+        <!-- <h1>HexaLearn Website Sitemap &amp; Project Status</h1>
+        <p class="subtitle">
+            Complete website structure covering core pages, service departments,
+            industries, company information, resources, case studies, legal pages,
+            department demos and company culture — with delivery checklist across Development,
+            Multimedia, QA, and Core Team Review.
+        </p> -->
+
+        <!-- STATS SUMMARY CARDS -->
+        <div class="summary">
+            <div class="stat stat-blue">
+                <div class="stat-info">
+                    <strong>5</strong>
+                    <span class="stat-label">Core Pages</span>
+                </div>
+                <div class="stat-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            <div class="stat stat-green">
+                <div class="stat-info">
+                    <strong>58</strong>
+                    <span class="stat-label">Service Pages</span>
+                </div>
+                <div class="stat-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+            <div class="stat stat-amber">
+                <div class="stat-info">
+                    <strong>42</strong>
+                    <span class="stat-label">Other Pages</span>
+                    <small class="stat-description">
+                        Company, Resources, Legal, Demos &amp; Culture
+                    </small>
+                </div>
+                <!-- <div class="stat-info">
+            <strong>42</strong>
+            <span>Other Pages</span>
+            <span style="font-size: 11px;"> "Company ,Resources, Legal Pages,Demos, Culture,Etc..."</span>
+        </div> -->
+                <div class="stat-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                </div>
+            </div>
+            <div class="stat stat-total">
+                <div class="stat-info">
+                    <strong>105</strong>
+                    <span>Total Website Pages</span>
+                </div>
+                <div class="stat-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-title-bar" style="margin-top: 15px; margin-bottom: 22px;">
+            <div>
+                <h2>Website Structure &amp; Delivery Checklist</h2>
+                <p>Complete directory of all 105 planned and live pages with review verification across Development,
+                    Multimedia, QA, and Core Team Review.</p>
+            </div>
+        </div>
+
+        <!-- CORE PAGES -->
+        <div class="section">
+            <div class="section-title">
+                <span>01</span> Core Website Pages
+                <span class="section-count">5 Pages</span>
+            </div>
+
+            <div class="group">
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://hexalearn.com/"
+                            target="_blank">
+                            Home <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-appr" title="Core Review Approved">✓ Approved</span></div>
+                    <div class="col-status"><span class="badge badge-done">Completed</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://hexalearn.com/why-hexalearn"
+                            target="_blank">
+                            Why HexaLearn <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-appr" title="Core Review Approved">✓ Approved</span></div>
+                    <div class="col-status"><span class="badge badge-done">Completed</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://hexalearn.com/our-expertise"
+                            target="_blank">
+                            Our Expertise <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://hexalearn.com/industries"
+                            target="_blank">
+                            Industries <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://hexalearn.com/contact"
+                            target="_blank">
+                            Contact <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="section">
+            <div class="section-title">
+                <span>02</span> Service Departments
+                <span class="section-count">58 Pages</span>
+            </div>
+
+            <!-- ELEARNING -->
+            <div class="group">
+                <h3 class="group-title">A. eLearning &amp; LXD</h3>
+
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="landing">
+                    <div class="page-row">
+                        <div class="col-page">
+                            <a class="page-title-link"
+                                href="https://hexalearn.com/services/elearning"
+                                target="_blank">
+                                eLearning &amp; LXD – Landing Page <span class="arrow">↗</span>
+                            </a>
+                        </div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                        <div class="col-chk"><span class="chk chk-appr">✓ Approved</span></div>
+                        <div class="col-status"><span class="badge badge-done">Completed</span></div>
+                    </div>
+                </div>
+
+                <h4 class="group-title">Learning Design</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/custom-elearning"
+                            target="_blank">
+                            Custom eLearning Development <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/scenario-based"
+                            target="_blank">
+                            Scenario-Based Learning <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/learning-experience-design"
+                            target="_blank">
+                            Learning Experience Design <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/blended-learning"
+                            target="_blank">
+                            Blended Learning <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/microlearning"
+                            target="_blank">
+                            Microlearning <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/gamified-learning"
+                            target="_blank">
+                            Gamified Learning <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/360-degree"
+                            target="_blank">
+                            360-Degree Learning <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+
+                <h4 class="group-title">Learning Technology &amp; Standards</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/scorm-xapi"
+                            target="_blank">
+                            SCORM &amp; xAPI Solutions <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/lms-integration"
+                            target="_blank">
+                            LMS Integration <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/accessibility"
+                            target="_blank">
+                            Learning Accessibility <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/ai-assisted"
+                            target="_blank">
+                            AI-Assisted eLearning <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+
+                <h4 class="group-title">Content Transformation</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/content-conversion"
+                            target="_blank">
+                            Content Conversion <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/course-rebranding"
+                            target="_blank">
+                            Course Rebranding <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/elearning/localization"
+                            target="_blank">
+                            eLearning Localization <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+            </div>
+
+            <!-- SOFTWARE -->
+            <div class="group">
+                <h3 class="group-title">B. Software Engineering</h3>
+
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="landing">
+                    <div class="page-row">
+                        <div class="col-page">
+                            <a class="page-title-link"
+                                href="https://hexalearn.com/services/software-engineering"
+                                target="_blank">
+                                Software Engineering – Landing Page <span class="arrow">↗</span>
+                            </a>
+                        </div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                        <div class="col-chk"><span class="chk chk-appr">✓ Approved</span></div>
+                        <div class="col-status"><span class="badge badge-done">Completed</span></div>
+                    </div>
+                </div>
+
+                <h4 class="group-title">Custom Applications &amp; Development</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/custom-software"
+                            target="_blank">
+                            Custom Software Development <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/web-applications"
+                            target="_blank">
+                            Web Application Development <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/enterprise-applications"
+                            target="_blank">
+                            Enterprise Application Development <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/saas-development"
+                            target="_blank">
+                            SaaS Development <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+
+                <h4 class="group-title">Learning Technology &amp; EdTech</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/learning-technology"
+                            target="_blank">
+                            Learning Technology Solutions <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/lms-development"
+                            target="_blank">
+                            LMS Development <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/moodle"
+                            target="_blank">
+                            Moodle Development <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/authoring-tools"
+                            target="_blank">
+                            Authoring Tools Development <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+
+                <h4 class="group-title">Cloud, Integration, AI &amp; DevOps</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/ai-applications"
+                            target="_blank">
+                            AI Application Development <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/mobile-apps"
+                            target="_blank">
+                            Mobile App Development <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/apis"
+                            target="_blank">
+                            API Development &amp; Integration <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/aws-cloud"
+                            target="_blank">
+                            AWS Cloud Solutions <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/software/modernization"
+                            target="_blank">
+                            Application Modernization <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+            </div>
+
+            <!-- MULTIMEDIA -->
+            <div class="group">
+                <h3 class="group-title">C. Multimedia &amp; Creative <span class="status-pill status-pill-warn">QA with
+                        multimedia pending</span></h3>
+
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="landing">
+                    <div class="page-row">
+                        <div class="col-page">
+                            <a class="page-title-link"
+                                href="https://hexalearn.com/services/multimedia-creative"
+                                target="_blank">
+                                Multimedia &amp; Creative – Landing Page <span class="arrow">↗</span>
+                            </a>
+                        </div>
+                        <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                        <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                        <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                        <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                        <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="group-title">Creative Design &amp; UI/UX</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/multimedia/graphic-design"
+                            target="_blank">
+                            Graphic Design <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/multimedia/brand-identity"
+                            target="_blank">
+                            Brand Identity Design <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/multimedia/ui-ux"
+                            target="_blank">
+                            UI/UX Design <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span></div>
+                </div>
+
+                <h4 class="group-title">Learning Media &amp; Animation</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/multimedia/elearning-media"
+                            target="_blank">
+                            eLearning Media Production <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/multimedia/motion-graphics"
+                            target="_blank">
+                            Motion Graphics <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/multimedia/explainer-videos"
+                            target="_blank">
+                            Explainer Videos <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/multimedia/2d-animation"
+                            target="_blank">
+                            2D Animation <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/multimedia/3d-animation"
+                            target="_blank">
+                            3D Animation <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span></div>
+                </div>
+
+                <h4 class="group-title">AV Production</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/multimedia/corporate-video"
+                            target="_blank">
+                            Corporate Video Production <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/multimedia/ai-video"
+                            target="_blank">
+                            AI Video Production <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/multimedia/post-production"
+                            target="_blank">
+                            Video Post-Production <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-prog">⏳ In Prog</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 Pending QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa-pend">QA with multimedia pending</span></div>
+                </div>
+            </div>
+
+            <!-- DIGITAL MARKETING -->
+            <div class="group">
+                <h3 class="group-title">D. Digital Marketing &amp; Growth</h3>
+
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="landing">
+                    <div class="page-row">
+                        <div class="col-page">
+                            <a class="page-title-link"
+                                href="https://hexalearn.com/services/digital-marketing"
+                                target="_blank">
+                                Digital Marketing &amp; Growth – Landing Page <span class="arrow">↗</span>
+                            </a>
+                        </div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                        <div class="col-chk"><span class="chk chk-appr">✓ Approved</span></div>
+                        <div class="col-status"><span class="badge badge-done">Completed</span></div>
+                    </div>
+                </div>
+
+                <h4 class="group-title">Search &amp; AI Discovery</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/marketing/enterprise-seo"
+                            target="_blank">
+                            Enterprise SEO <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/marketing/ai-search-geo"
+                            target="_blank">
+                            AI Search &amp; GEO <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/marketing/content-strategy"
+                            target="_blank">
+                            Content Strategy <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+
+                <h4 class="group-title">Paid Performance &amp; Channels</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/marketing/paid-search"
+                            target="_blank">
+                            Paid Search Marketing <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/marketing/social-marketing"
+                            target="_blank">
+                            Social Media Marketing <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+
+                <h4 class="group-title">Automation &amp; Conversion</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/marketing/automation"
+                            target="_blank">
+                            Marketing Automation <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/marketing/cro"
+                            target="_blank">
+                            Conversion Rate Optimization <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+            </div>
+
+            <!-- QA -->
+            <div class="group">
+                <h3 class="group-title">E. QA &amp; Quality Engineering</h3>
+
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="landing">
+                    <div class="page-row">
+                        <div class="col-page">
+                            <a class="page-title-link"
+                                href="https://hexalearn.com/services/qa-quality-engineering"
+                                target="_blank">
+                                QA &amp; Quality Engineering – Landing Page <span class="arrow">↗</span>
+                            </a>
+                        </div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                        <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                        <div class="col-chk"><span class="chk chk-appr">✓ Approved</span></div>
+                        <div class="col-status"><span class="badge badge-done">Completed</span></div>
+                    </div>
+                </div>
+
+                <h4 class="group-title">Core Quality Engineering</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/qa/test-automation"
+                            target="_blank">
+                            Test Automation <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/qa/functional-testing"
+                            target="_blank">
+                            Functional Testing <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/qa/app-testing"
+                            target="_blank">
+                            Application Testing <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+
+                <h4 class="group-title">Advanced &amp; AI Testing</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/qa/ai-testing"
+                            target="_blank">
+                            AI Testing <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/qa/performance-testing"
+                            target="_blank">
+                            Performance Testing <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/qa/ui-ux-testing"
+                            target="_blank">
+                            UI/UX Testing <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+
+                <h4 class="group-title">Compliance &amp; Governance</h4>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/qa/accessibility-testing"
+                            target="_blank">
+                            Accessibility Testing <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/services/qa/uat-governance"
+                            target="_blank">
+                            UAT &amp; Quality Governance <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INDUSTRIES -->
+        <div class="section">
+            <div class="section-title">
+                <span>03</span> Industries
+                <span class="section-count">12 Pages</span>
+            </div>
+
+            <div class="group">
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/bfsi" target="_blank">
+                            Banking, Financial Services &amp; Insurance (BFSI) <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/healthcare-life-sciences"
+                            target="_blank">
+                            Healthcare &amp; Life Sciences <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/pharmaceuticals"
+                            target="_blank">
+                            Pharmaceuticals <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/automotive-manufacturing"
+                            target="_blank">
+                            Automotive &amp; Manufacturing <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/technology-software"
+                            target="_blank">
+                            Technology &amp; Software <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/education-edtech"
+                            target="_blank">
+                            Education &amp; EdTech <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/retail-consumer"
+                            target="_blank">
+                            Retail &amp; Consumer <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/logistics-supply-chain"
+                            target="_blank">
+                            Logistics &amp; Supply Chain <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/energy-utilities"
+                            target="_blank">
+                            Energy &amp; Utilities <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/professional-services"
+                            target="_blank">
+                            Professional Services <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/aviation-aerospace-defence"
+                            target="_blank">
+                            Aviation, Aerospace &amp; Defence <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/industries/real-estate-construction-infrastructure"
+                            target="_blank">
+                            Real Estate, Construction &amp; Infrastructure <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPANY -->
+        <div class="section">
+            <div class="section-title">
+                <span>04</span> Company Pages
+                <span class="section-count">5 Pages</span>
+            </div>
+
+            <div class="group">
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://hexalearn.com/company/about"
+                            target="_blank">
+                            About HexaLearn <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://hexalearn.com/global-reach"
+                            target="_blank">
+                            Global Reach <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/company/how-we-work" target="_blank">
+                            How We Work <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/company/quality-security"
+                            target="_blank">
+                            Quality &amp; Security <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/company/careers" target="_blank">
+                            Careers <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESOURCES -->
+        <div class="section">
+            <div class="section-title">
+                <span>05</span> Resources
+                <span class="section-count">4 Pages</span>
+            </div>
+
+            <div class="group">
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/resources/brochures" target="_blank">
+                            Brochures <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://blog.hexalearn.com/" target="_blank">
+                            HexaLearn Blog <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/resources/glossary" target="_blank">
+                            Glossary <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://hexalearn.com/case-studies"
+                            target="_blank">
+                            Case Studies – Listing Page <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CASE STUDIES -->
+        <div class="section">
+            <div class="section-title">
+                <span>06</span> Case Study Detail Pages
+                <span class="section-count">10 Pages</span>
+            </div>
+
+            <div class="group">
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/case-studies/amazon-systems-training-atrops"
+                            target="_blank">
+                            Systems Training Program for New Employee Onboarding (ATROPS) <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/case-studies/ikea-300-course-conversion"
+                            target="_blank">
+                            Simplifying 300-Course Conversion for a European Retail Company <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/case-studies/usc-responsive-learning-dominknow"
+                            target="_blank">
+                            Transitioning to Fully Responsive Courses with dominKnow | One <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/case-studies/vaasa-exed-lms-customization-optimization"
+                            target="_blank">
+                            LMS Customization and Optimization for a Top University in Finland <span
+                                class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/case-studies/upliftk12-elementary-math-gamified-learning"
+                            target="_blank">
+                            Turning Elementary Mathematics into Game-Based Learning <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/case-studies/greatminds-k12-question-transformation-edulastic"
+                            target="_blank">
+                            Large-Scale K-12 Question Transformation Using Edulastic Platform <span
+                                class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/case-studies/committee-for-children-out-of-school-activities-contentful"
+                            target="_blank">
+                            Content Entry of Out-of-School Time Activities into Contentful <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/case-studies/hcl-unstructured-training-modernization-elearning"
+                            target="_blank">
+                            Transforming Unstructured Training Materials into Engaging eLearning Modules <span
+                                class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/case-studies/multi-language-scorm-wrapper-architecture"
+                            target="_blank">
+                            Multi-Language SCORM Wrapper &amp; Consolidated Packaging Engine <span
+                                class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/case-studies/enterprise-workflow-platform"
+                            target="_blank">
+                            Building a Scalable Web Application for Complex Business Workflows <span
+                                class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Passed</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">Core Review</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEGAL -->
+        <div class="section">
+            <div class="section-title">
+                <span>07</span> Footer &amp; Legal Pages
+                <span class="status-pill status-pill-qa">In QA</span>
+                <span class="section-count">4 Pages</span>
+            </div>
+
+            <div class="group">
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/privacy-policy" target="_blank">
+                            Privacy Policy <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-na">—</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 In QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">QA</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://hexalearn.com/terms"
+                            target="_blank">
+                            Terms of Service <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-na">—</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 In QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">QA</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://hexalearn.com/disclaimer"
+                            target="_blank">
+                            Disclaimer <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-na">—</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 In QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">QA</span></div>
+                </div>
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link" href="https://hexalearn.com/sitemap"
+                            target="_blank">
+                            Sitemap <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-done">✓ Done</span></div>
+                    <div class="col-chk"><span class="chk chk-na">—</span></div>
+                    <div class="col-chk"><span class="chk chk-qa">🔍 In QA</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-qa">QA</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW DEMO PAGES -->
+        <div class="section new-section">
+            <div class="section-title">
+                <span>08</span> Department Demo Pages
+                <span class="status-pill status-pill-pending">Pending Development</span>
+                <span class="section-count">6 Pages</span>
+                <span class="new-label">NEW</span>
+            </div>
+
+            <div class="group">
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="landing">
+                    <div class="page-row">
+                        <div class="col-page">
+                            <a class="page-title-link" href="https://hexalearn.com/demo"
+                                target="_blank">
+                                Department Demo – Landing Page <span class="arrow">↗</span>
+                            </a>
+                        </div>
+                        <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                        <div class="col-chk"><span class="chk chk-na">—</span></div>
+                        <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                        <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                        <div class="col-status"><span class="badge badge-pend">Pending</span></div>
+                    </div>
+                </div>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/demo/elearning" target="_blank">
+                            eLearning &amp; LXD – Demo <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-na">—</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-pend">Pending</span></div>
+                </div>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/demo/software-engineering"
+                            target="_blank">
+                            Software Engineering – Demo <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-na">—</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-pend">Pending</span></div>
+                </div>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/demo/multimedia-creative"
+                            target="_blank">
+                            Multimedia &amp; Creative – Demo <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-na">—</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-pend">Pending</span></div>
+                </div>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/demo/digital-marketing"
+                            target="_blank">
+                            Digital Marketing &amp; Growth – Demo <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-na">—</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-pend">Pending</span></div>
+                </div>
+
+                <div class="page-row">
+                    <div class="col-page">
+                        <a class="page-title-link"
+                            href="https://hexalearn.com/demo/qa-quality-engineering"
+                            target="_blank">
+                            QA &amp; Quality Engineering – Demo <span class="arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-na">—</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                    <div class="col-status"><span class="badge badge-pend">Pending</span></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- NEW CULTURE PAGE -->
+        <div class="section new-section">
+            <div class="section-title">
+                <span>09</span> Company Culture &amp; Gallery
+                <span class="status-pill status-pill-rec">Recommended</span>
+                <span class="section-count">1 Page</span>
+                <span class="new-label">NEW</span>
+            </div>
+
+            <div class="group">
+                <div class="table-header-row">
+                    <div class="col-page">Page / Section</div>
+                    <div class="col-chk">Dev</div>
+                    <div class="col-chk">Multimedia</div>
+                    <div class="col-chk">QA</div>
+                    <div class="col-chk">Core Review</div>
+                    <div class="col-status">Status</div>
+                </div>
+
+                <div class="landing">
+                    <div class="page-row">
+                        <div class="col-page">
+                            <a class="page-title-link"
+                                href="https://hexalearn.com/company/culture" target="_blank">
+                                Life at HexaLearn – Culture &amp; Gallery <span class="arrow">↗</span>
+                            </a>
+                        </div>
+                        <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                        <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                        <div class="col-chk"><span class="chk chk-pend">⏳ Pending</span></div>
+                        <div class="col-chk"><span class="chk chk-rec">💡 Review</span></div>
+                        <div class="col-status"><span class="badge badge-rec">Recommended</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOTAL -->
+        <div class="total-box">
+            <strong>Total Website Pages</strong>
+            <div class="total-number">105 Pages</div>
+        </div>
+
+        <p class="note">
+            Note: The total includes the 6 proposed department demo pages and
+            1 proposed Company Culture &amp; Gallery page. The blog is hosted on
+            a separate subdomain. Contact and Careers are counted once even if
+            they also appear in the website footer navigation. The demo and
+            culture routes should be created if they do not already exist.
+        </p>
+
+    </div>
+</body>
+
+</html>

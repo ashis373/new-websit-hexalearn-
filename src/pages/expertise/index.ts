@@ -1,0 +1,1 @@
+export { ExpertisePage } from './Expertise';

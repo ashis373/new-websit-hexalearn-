@@ -1,0 +1,274 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\xampp\\htdocs\\NEW WEBSITE REDESGIN\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/specs/legal_routes_test.spec.ts"
+    ],
+    "configFile": "C:\\xampp\\htdocs\\NEW WEBSITE REDESGIN\\playwright.config.ts",
+    "rootDir": "C:/xampp/htdocs/NEW WEBSITE REDESGIN/tests/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/xampp/htdocs/NEW WEBSITE REDESGIN/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/xampp/htdocs/NEW WEBSITE REDESGIN/tests/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "tests-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "tests-report/quality-gate-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 4,
+    "webServer": {
+      "command": "npm run dev -- --host 127.0.0.1 --port 3000",
+      "url": "http://localhost:3000",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "legal_routes_test.spec.ts",
+      "file": "legal_routes_test.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Check /privacy-policy opens and renders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10484,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "URL: http://localhost:3000/privacy-policy, Status: 200\n"
+                    },
+                    {
+                      "text": "Page title: Privacy Policy | HexaLearn\n"
+                    },
+                    {
+                      "text": "H1s found: [\"Privacy policy\"]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-18T14:03:39.063Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77f2a3b7a9cef1ee8987-b55a33d4e8501a20a5d1",
+          "file": "legal_routes_test.spec.ts",
+          "line": 11,
+          "column": 3
+        },
+        {
+          "title": "Check /terms opens and renders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10418,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "URL: http://localhost:3000/terms, Status: 200\n"
+                    },
+                    {
+                      "text": "Page title: Terms of Service | HexaLearn\n"
+                    },
+                    {
+                      "text": "H1s found: [\"Terms of service\"]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-18T14:03:38.682Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77f2a3b7a9cef1ee8987-0f36a22123746c609574",
+          "file": "legal_routes_test.spec.ts",
+          "line": 11,
+          "column": 3
+        },
+        {
+          "title": "Check /disclaimer opens and renders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 10362,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "URL: http://localhost:3000/disclaimer, Status: 200\n"
+                    },
+                    {
+                      "text": "Page title: Disclaimer | HexaLearn\n"
+                    },
+                    {
+                      "text": "H1s found: [\"Disclaimer\"]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-18T14:03:38.413Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77f2a3b7a9cef1ee8987-bb325a7972af7fc0b80c",
+          "file": "legal_routes_test.spec.ts",
+          "line": 11,
+          "column": 3
+        },
+        {
+          "title": "Check /sitemap opens and renders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 10426,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "URL: http://localhost:3000/sitemap, Status: 200\n"
+                    },
+                    {
+                      "text": "Page title: Sitemap & Enterprise Directory | HexaLearn\n"
+                    },
+                    {
+                      "text": "H1s found: [\"Enterprise Sitemap & Directory\"]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-18T14:03:38.907Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77f2a3b7a9cef1ee8987-b09f032431cfd5ac9318",
+          "file": "legal_routes_test.spec.ts",
+          "line": 11,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-18T14:03:32.964Z",
+    "duration": 20537.88,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

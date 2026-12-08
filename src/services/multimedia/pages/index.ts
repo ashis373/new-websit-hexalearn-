@@ -1,0 +1,12 @@
+export { MultimediaLandingPage } from './MultimediaLandingPage';
+export { GraphicDesignPage } from './GraphicDesignPage';
+export { BrandIdentityPage } from './BrandIdentityPage';
+export { UiUxDesignPage } from './UiUxDesignPage';
+export { ElearningMediaPage } from './ElearningMediaPage';
+export { MotionGraphicsPage } from './MotionGraphicsPage';
+export { ExplainerVideosPage } from './ExplainerVideosPage';
+export { TwoDAnimationPage } from './TwoDAnimationPage';
+export { ThreeDAnimationPage } from './ThreeDAnimationPage';
+export { CorporateVideoPage } from './CorporateVideoPage';
+export { AiVideoPage } from './AiVideoPage';
+export { PostProductionPage } from './PostProductionPage';

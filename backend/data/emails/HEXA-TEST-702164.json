@@ -1,0 +1,17 @@
+{
+    "lead_id": "HEXA-TEST-702164",
+    "timestamp": "2026-11-25 07:15:08",
+    "job_title": "Content writer",
+    "candidate_name": "Anup Jena",
+    "candidate_email": "anup.jena2025@gmail.com",
+    "resume_name": "Anup_Jena_CV.pdf",
+    "resume_url": "/uploads/resumes/sample.pdf",
+    "smtp_status": {
+        "internal_notice": true,
+        "candidate_confirmation": true,
+        "errors": []
+    },
+    "internal_notice_subject": "[Career Application] Content writer - Anup Jena (HEXA-TEST-702164)",
+    "applicant_confirmation_subject": "Application Received: Content writer at HexaLearn [Ref: HEXA-TEST-702164]",
+    "status": "DISPATCHED_ZOHO_SMTP"
+}
