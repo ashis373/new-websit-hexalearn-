@@ -1,18 +1,18 @@
 import React from 'react';
-import { 
-  FolderOpen, 
-  Users, 
-  Shield, 
-  FileCheck2, 
-  Calendar, 
-  HeartPulse, 
-  Target, 
+import {
+  FolderOpen,
+  Users,
+  Shield,
+  FileCheck2,
+  Calendar,
+  HeartPulse,
+  Target,
   Layers,
-  UserCheck, 
-  Briefcase, 
-  GitBranch, 
-  Clock, 
-  CheckCircle2, 
+  UserCheck,
+  Briefcase,
+  GitBranch,
+  Clock,
+  CheckCircle2,
   FileText,
   BarChart3,
   Search,
@@ -33,7 +33,7 @@ import { AdminRole } from '../../data/identityAccess';
 
 export type AdminThemePreference = 'light' | 'dark' | 'system';
 
-export type AdminTab = 
+export type AdminTab =
   | 'demand-command'
   | 'visitor-analytics'
   | 'leads-registry'
@@ -55,9 +55,9 @@ export type AdminTab =
   | 'release-validation'
   | 'content-registry'
   | 'business-facts'
-  | 'brand-center' 
-  | 'development-brief' 
-  | 'approvals' 
+  | 'brand-center'
+  | 'development-brief'
+  | 'approvals'
   | 'audit-log';
 
 interface AdminShellProps {
@@ -96,7 +96,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({
   children
 }) => {
   return (
-    <div 
+    <div
       className="hexalearn-admin-root"
       data-admin-theme={effectiveTheme}
       style={{
@@ -146,7 +146,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({
 
           {/* Navigation Links Grouped by Clean Business Architecture */}
           <div style={{ padding: '1.25rem 0.75rem', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-            
+
             {/* GROUP 1: CONTROL CENTER */}
             <div style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--admin-text-dim)', textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0.4rem 0.75rem 0.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span>CONTROL CENTER</span>
@@ -230,114 +230,118 @@ export const AdminShell: React.FC<AdminShellProps> = ({
             </button>
 
 
-            {/* GROUP 2: CONTENT & EXPERIENCE */}
-            <div style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--admin-text-dim)', textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0.65rem 0.75rem 0.25rem' }}>
-              CONTENT & EXPERIENCE
-            </div>
+            {/* GROUP 2: CONTENT & EXPERIENCE (Hidden) */}
+            {false && (
+              <>
+                <div style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--admin-text-dim)', textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0.65rem 0.75rem 0.25rem' }}>
+                  CONTENT & EXPERIENCE
+                </div>
 
-            <button
-              onClick={() => setActiveTab('content-operations')}
-              style={{
-                width: '100%',
-                padding: '0.6rem 0.75rem',
-                borderRadius: '6px',
-                backgroundColor: activeTab === 'content-operations' ? (effectiveTheme === 'dark' ? 'rgba(0, 69, 147, 0.3)' : 'rgba(0, 69, 147, 0.1)') : 'transparent',
-                border: activeTab === 'content-operations' ? '1px solid var(--admin-brand-blue)' : '1px solid transparent',
-                color: activeTab === 'content-operations' ? 'var(--admin-text-primary)' : 'var(--admin-text-muted)',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                cursor: 'pointer'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <FolderOpen size={15} color={activeTab === 'content-operations' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
-                <span>Content Operations</span>
-              </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-surface-subtle)', color: 'var(--admin-text-dim)' }}>
-                REF
-              </span>
-            </button>
+                <button
+                  onClick={() => setActiveTab('content-operations')}
+                  style={{
+                    width: '100%',
+                    padding: '0.6rem 0.75rem',
+                    borderRadius: '6px',
+                    backgroundColor: activeTab === 'content-operations' ? (effectiveTheme === 'dark' ? 'rgba(0, 69, 147, 0.3)' : 'rgba(0, 69, 147, 0.1)') : 'transparent',
+                    border: activeTab === 'content-operations' ? '1px solid var(--admin-brand-blue)' : '1px solid transparent',
+                    color: activeTab === 'content-operations' ? 'var(--admin-text-primary)' : 'var(--admin-text-muted)',
+                    fontSize: '0.82rem',
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                    <FolderOpen size={15} color={activeTab === 'content-operations' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
+                    <span>Content Operations</span>
+                  </div>
+                  <span style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-surface-subtle)', color: 'var(--admin-text-dim)' }}>
+                    REF
+                  </span>
+                </button>
 
-            <button
-              onClick={() => setActiveTab('content-registry')}
-              style={{
-                width: '100%',
-                padding: '0.6rem 0.75rem',
-                borderRadius: '6px',
-                backgroundColor: activeTab === 'content-registry' ? (effectiveTheme === 'dark' ? 'rgba(0, 69, 147, 0.3)' : 'rgba(0, 69, 147, 0.1)') : 'transparent',
-                border: activeTab === 'content-registry' ? '1px solid var(--admin-brand-blue)' : '1px solid transparent',
-                color: activeTab === 'content-registry' ? 'var(--admin-text-primary)' : 'var(--admin-text-muted)',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                cursor: 'pointer'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <GitBranch size={15} color={activeTab === 'content-registry' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
-                <span>Content Registry</span>
-              </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-surface-subtle)', color: 'var(--admin-text-dim)' }}>
-                REF
-              </span>
-            </button>
+                <button
+                  onClick={() => setActiveTab('content-registry')}
+                  style={{
+                    width: '100%',
+                    padding: '0.6rem 0.75rem',
+                    borderRadius: '6px',
+                    backgroundColor: activeTab === 'content-registry' ? (effectiveTheme === 'dark' ? 'rgba(0, 69, 147, 0.3)' : 'rgba(0, 69, 147, 0.1)') : 'transparent',
+                    border: activeTab === 'content-registry' ? '1px solid var(--admin-brand-blue)' : '1px solid transparent',
+                    color: activeTab === 'content-registry' ? 'var(--admin-text-primary)' : 'var(--admin-text-muted)',
+                    fontSize: '0.82rem',
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                    <GitBranch size={15} color={activeTab === 'content-registry' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
+                    <span>Content Registry</span>
+                  </div>
+                  <span style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-surface-subtle)', color: 'var(--admin-text-dim)' }}>
+                    REF
+                  </span>
+                </button>
 
-            <button
-              onClick={() => setActiveTab('asset-library')}
-              style={{
-                width: '100%',
-                padding: '0.6rem 0.75rem',
-                borderRadius: '6px',
-                backgroundColor: activeTab === 'asset-library' ? (effectiveTheme === 'dark' ? 'rgba(0, 69, 147, 0.3)' : 'rgba(0, 69, 147, 0.1)') : 'transparent',
-                border: activeTab === 'asset-library' ? '1px solid var(--admin-brand-blue)' : '1px solid transparent',
-                color: activeTab === 'asset-library' ? 'var(--admin-text-primary)' : 'var(--admin-text-muted)',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                cursor: 'pointer'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <FileCheck2 size={15} color={activeTab === 'asset-library' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
-                <span>Asset Library</span>
-              </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-surface-subtle)', color: 'var(--admin-text-dim)' }}>
-                REF
-              </span>
-            </button>
+                <button
+                  onClick={() => setActiveTab('asset-library')}
+                  style={{
+                    width: '100%',
+                    padding: '0.6rem 0.75rem',
+                    borderRadius: '6px',
+                    backgroundColor: activeTab === 'asset-library' ? (effectiveTheme === 'dark' ? 'rgba(0, 69, 147, 0.3)' : 'rgba(0, 69, 147, 0.1)') : 'transparent',
+                    border: activeTab === 'asset-library' ? '1px solid var(--admin-brand-blue)' : '1px solid transparent',
+                    color: activeTab === 'asset-library' ? 'var(--admin-text-primary)' : 'var(--admin-text-muted)',
+                    fontSize: '0.82rem',
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                    <FileCheck2 size={15} color={activeTab === 'asset-library' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
+                    <span>Asset Library</span>
+                  </div>
+                  <span style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-surface-subtle)', color: 'var(--admin-text-dim)' }}>
+                    REF
+                  </span>
+                </button>
 
-            <button
-              onClick={() => setActiveTab('brand-center')}
-              style={{
-                width: '100%',
-                padding: '0.6rem 0.75rem',
-                borderRadius: '6px',
-                backgroundColor: activeTab === 'brand-center' ? (effectiveTheme === 'dark' ? 'rgba(0, 69, 147, 0.3)' : 'rgba(0, 69, 147, 0.1)') : 'transparent',
-                border: activeTab === 'brand-center' ? '1px solid var(--admin-brand-blue)' : '1px solid transparent',
-                color: activeTab === 'brand-center' ? 'var(--admin-text-primary)' : 'var(--admin-text-muted)',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                cursor: 'pointer'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <Sparkles size={15} color={activeTab === 'brand-center' ? 'var(--admin-brand-gold)' : 'var(--admin-text-dim)'} />
-                <span>Brand & Visual Standards</span>
-              </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-surface-subtle)', color: 'var(--admin-text-dim)' }}>
-                REF
-              </span>
-            </button>
+                <button
+                  onClick={() => setActiveTab('brand-center')}
+                  style={{
+                    width: '100%',
+                    padding: '0.6rem 0.75rem',
+                    borderRadius: '6px',
+                    backgroundColor: activeTab === 'brand-center' ? (effectiveTheme === 'dark' ? 'rgba(0, 69, 147, 0.3)' : 'rgba(0, 69, 147, 0.1)') : 'transparent',
+                    border: activeTab === 'brand-center' ? '1px solid var(--admin-brand-blue)' : '1px solid transparent',
+                    color: activeTab === 'brand-center' ? 'var(--admin-text-primary)' : 'var(--admin-text-muted)',
+                    fontSize: '0.82rem',
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                    <Sparkles size={15} color={activeTab === 'brand-center' ? 'var(--admin-brand-gold)' : 'var(--admin-text-dim)'} />
+                    <span>Brand & Visual Standards</span>
+                  </div>
+                  <span style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-surface-subtle)', color: 'var(--admin-text-dim)' }}>
+                    REF
+                  </span>
+                </button>
+              </>
+            )}
 
 
             {/* GROUP 3: BUSINESS GOVERNANCE */}

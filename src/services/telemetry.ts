@@ -66,7 +66,8 @@ class TelemetryService {
         route: payload.route || window.location.pathname,
         entity_type: payload.entityType,
         entity_id: payload.entityId,
-        metadata: payload.metadata
+        metadata: payload.metadata,
+        timezone: typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : undefined
       });
 
       const endpoint = window.location.pathname.startsWith('/dev/website-transformation')

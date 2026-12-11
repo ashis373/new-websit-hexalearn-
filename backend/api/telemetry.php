@@ -52,20 +52,32 @@ try {
 
         if (($_GET['mode'] ?? '') === 'visitor_analytics') {
             $range = $_GET['range'] ?? '7d';
+            $dateFrom = trim($_GET['date_from'] ?? '');
+            $dateTo = trim($_GET['date_to'] ?? '');
+
             $daysMap = ['today' => 1, '7d' => 7, '30d' => 30, '90d' => 90];
-            $days = $daysMap[$range] ?? 7;
-            $since = $range === 'today'
-                ? date('Y-m-d 00:00:00')
-                : date('Y-m-d 00:00:00', strtotime("-{$days} days"));
+            if (!empty($dateFrom) && !empty($dateTo)) {
+                $since = $dateFrom . ' 00:00:00';
+                $until = $dateTo . ' 23:59:59';
+            } elseif ($range === 'all') {
+                $since = '2000-01-01 00:00:00';
+                $until = '2099-12-31 23:59:59';
+            } else {
+                $days = $daysMap[$range] ?? 7;
+                $since = $range === 'today'
+                    ? date('Y-m-d 00:00:00')
+                    : date('Y-m-d 00:00:00', strtotime("-{$days} days"));
+                $until = '2099-12-31 23:59:59';
+            }
             $todayStart = date('Y-m-d 00:00:00');
             $monthStart = date('Y-m-01 00:00:00');
 
-            $stmt = $pdo->prepare("SELECT COUNT(DISTINCT anonymous_visitor_id) as c FROM analytics_sessions WHERE started_at >= ?");
-            $stmt->execute([$since]);
+            $stmt = $pdo->prepare("SELECT COUNT(DISTINCT anonymous_visitor_id) as c FROM analytics_sessions WHERE started_at >= ? AND started_at <= ?");
+            $stmt->execute([$since, $until]);
             $totalVisitors = (int)($stmt->fetch()['c'] ?? 0);
 
-            $stmt = $pdo->prepare("SELECT COUNT(DISTINCT session_id) as c FROM analytics_sessions WHERE started_at >= ?");
-            $stmt->execute([$since]);
+            $stmt = $pdo->prepare("SELECT COUNT(DISTINCT session_id) as c FROM analytics_sessions WHERE started_at >= ? AND started_at <= ?");
+            $stmt->execute([$since, $until]);
             $totalSessions = (int)($stmt->fetch()['c'] ?? 0);
 
             $stmt = $pdo->prepare("SELECT COUNT(DISTINCT anonymous_visitor_id) as c FROM analytics_sessions WHERE started_at >= ?");
@@ -76,12 +88,12 @@ try {
             $stmt->execute([$monthStart]);
             $monthVisitors = (int)($stmt->fetch()['c'] ?? 0);
 
-            $stmt = $pdo->prepare("SELECT COUNT(*) as c FROM analytics_events WHERE event_name = 'PAGE_VIEW' AND created_at >= ?");
-            $stmt->execute([$since]);
+            $stmt = $pdo->prepare("SELECT COUNT(*) as c FROM analytics_events WHERE event_name = 'PAGE_VIEW' AND created_at >= ? AND created_at <= ?");
+            $stmt->execute([$since, $until]);
             $totalPageViews = (int)($stmt->fetch()['c'] ?? 0);
 
-            $stmt = $pdo->prepare("SELECT COALESCE(device_category, 'desktop') as device_category, COUNT(DISTINCT anonymous_visitor_id) as c FROM analytics_sessions WHERE started_at >= ? GROUP BY COALESCE(device_category, 'desktop')");
-            $stmt->execute([$since]);
+            $stmt = $pdo->prepare("SELECT COALESCE(device_category, 'desktop') as device_category, COUNT(DISTINCT anonymous_visitor_id) as c FROM analytics_sessions WHERE started_at >= ? AND started_at <= ? GROUP BY COALESCE(device_category, 'desktop')");
+            $stmt->execute([$since, $until]);
             $desktopUsers = 0;
             $mobileUsers = 0;
             foreach ($stmt->fetchAll() as $row) {
@@ -131,6 +143,44 @@ try {
             $stmt->execute([$since]);
             $recentVisitors = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+            $stmt = $pdo->prepare("
+                SELECT DAYOFWEEK(DATE_ADD(created_at, INTERVAL 330 MINUTE)) as d, HOUR(DATE_ADD(created_at, INTERVAL 330 MINUTE)) as h, COUNT(*) as cnt
+                FROM analytics_events
+                WHERE event_name = 'PAGE_VIEW' AND created_at >= ? AND created_at <= ?
+                GROUP BY DAYOFWEEK(DATE_ADD(created_at, INTERVAL 330 MINUTE)), HOUR(DATE_ADD(created_at, INTERVAL 330 MINUTE))
+            ");
+            $stmt->execute([$since, $until]);
+            $heatmap = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            $stmt = $pdo->prepare("
+                SELECT event_name, COUNT(*) as cnt, COUNT(DISTINCT anonymous_visitor_id) as visitors_cnt
+                FROM analytics_events
+                WHERE created_at >= ? AND event_name != ''
+                GROUP BY event_name
+                ORDER BY cnt DESC
+                LIMIT 10
+            ");
+            $stmt->execute([$since]);
+            $topEvents = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            $stmt = $pdo->prepare("
+                SELECT 
+                    DATE(e.created_at) as visit_date,
+                    COUNT(DISTINCT e.anonymous_visitor_id) as visitors,
+                    COUNT(*) as page_views,
+                    COUNT(DISTINCT CASE WHEN LOWER(COALESCE(s.device_category, 'desktop')) LIKE '%mobile%' THEN e.anonymous_visitor_id END) as mobile_cnt,
+                    COUNT(DISTINCT CASE WHEN LOWER(COALESCE(s.device_category, 'desktop')) NOT LIKE '%mobile%' THEN e.anonymous_visitor_id END) as desktop_cnt,
+                    (SELECT COALESCE(e2.route, '/') FROM analytics_events e2 WHERE DATE(e2.created_at) = DATE(e.created_at) AND e2.event_name = 'PAGE_VIEW' GROUP BY COALESCE(e2.route, '/') ORDER BY COUNT(*) DESC LIMIT 1) as top_page
+                FROM analytics_events e
+                LEFT JOIN analytics_sessions s ON s.session_id = e.session_id
+                WHERE e.event_name = 'PAGE_VIEW' AND e.created_at >= ? AND e.created_at <= ?
+                GROUP BY DATE(e.created_at)
+                ORDER BY visit_date DESC
+                LIMIT 60
+            ");
+            $stmt->execute([$since, $until]);
+            $dailyReports = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
             echo json_encode([
                 'success' => true,
                 'source' => 'DATABASE_LIVE',
@@ -146,6 +196,9 @@ try {
                 ],
                 'pages' => $pages,
                 'recentVisitors' => $recentVisitors,
+                'heatmap' => $heatmap,
+                'topEvents' => $topEvents,
+                'dailyReports' => $dailyReports,
             ]);
             exit;
         }
