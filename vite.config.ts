@@ -31,6 +31,9 @@ function phpDevMiddlewarePlugin(): Plugin {
                   REMOTE_ADDR: req.socket.remoteAddress || '127.0.0.1',
                   HTTP_REFERER: req.headers['referer'] || '',
                   HTTP_USER_AGENT: req.headers['user-agent'] || '',
+                  HTTP_AUTHORIZATION: req.headers['authorization'] || '',
+                  HTTP_X_ADMIN_TOKEN: (req.headers['x-admin-token'] as string) || '',
+                  HTTP_COOKIE: req.headers['cookie'] || '',
                   SCRIPT_FILENAME: scriptPath,
                 };
 

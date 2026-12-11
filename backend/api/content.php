@@ -75,7 +75,11 @@ try {
     // 2. POST: Update/Publish Semantic Fact
     if ($method === 'POST') {
         AuthHelper::requireAdminAuth('content publication');
-        $input = json_decode(file_get_contents('php://input'), true);
+        $rawInput = file_get_contents('php://input');
+        if (empty($rawInput) && php_sapi_name() === 'cli') {
+            $rawInput = file_get_contents('php://stdin');
+        }
+        $input = json_decode($rawInput, true);
         if (!$input || empty($input['key'])) {
             http_response_code(400);
             echo json_encode(['success' => false, 'error' => 'Missing required fact key']);

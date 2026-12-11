@@ -104,7 +104,11 @@ export const getApiCandidateUrls = (endpoint: string): string[] => {
   const candidates: string[] = [primary];
 
   if (typeof window !== 'undefined') {
-    if (window.location.pathname.startsWith('/dev/website-transformation')) {
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (isLocal) {
+      // Never fall back to production when running locally
+      candidates.push(clean);
+    } else if (window.location.pathname.startsWith('/dev/website-transformation')) {
       candidates.push(`/dev/website-transformation${clean}`);
       candidates.push(`https://hexalearn.com/dev/website-transformation${clean}`);
     } else {

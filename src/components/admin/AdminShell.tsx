@@ -35,6 +35,7 @@ export type AdminThemePreference = 'light' | 'dark' | 'system';
 
 export type AdminTab = 
   | 'demand-command'
+  | 'visitor-analytics'
   | 'leads-registry'
   | 'form-taxonomy'
   | 'opportunities-pipeline'
@@ -172,6 +173,30 @@ export const AdminShell: React.FC<AdminShellProps> = ({
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                 <Target size={15} color={activeTab === 'demand-command' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
                 <span>Demand Command</span>
+              </div>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('visitor-analytics')}
+              style={{
+                width: '100%',
+                padding: '0.6rem 0.75rem',
+                borderRadius: '6px',
+                backgroundColor: activeTab === 'visitor-analytics' ? (effectiveTheme === 'dark' ? 'rgba(0, 69, 147, 0.3)' : 'rgba(0, 69, 147, 0.1)') : 'transparent',
+                border: activeTab === 'visitor-analytics' ? '1px solid var(--admin-brand-blue)' : '1px solid transparent',
+                color: activeTab === 'visitor-analytics' ? 'var(--admin-text-primary)' : 'var(--admin-text-muted)',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                cursor: 'pointer',
+                textAlign: 'left'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                <BarChart3 size={15} color={activeTab === 'visitor-analytics' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
+                <span>Visitor Analytics</span>
               </div>
               <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-warning-bg)', color: 'var(--admin-status-warning-text)' }}>
                 PROTO

@@ -87,8 +87,9 @@ class AuthHelper {
         }
 
         $authHeader = $normHeaders['authorization'] 
-            ?? $_SERVER['HTTP_AUTHORIZATION'] 
-            ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] 
+            ?? ($_SERVER['HTTP_AUTHORIZATION'] ?? null)
+            ?? ($_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? null)
+            ?? (getenv('HTTP_AUTHORIZATION') ?: '')
             ?? '';
 
         if (!empty($authHeader) && preg_match('/Bearer\s+(.*)$/i', $authHeader, $matches)) {
@@ -99,8 +100,9 @@ class AuthHelper {
             return trim($normHeaders['x-admin-token']);
         }
 
-        if (!empty($_SERVER['HTTP_X_ADMIN_TOKEN'])) {
-            return trim($_SERVER['HTTP_X_ADMIN_TOKEN']);
+        $xAdminToken = $_SERVER['HTTP_X_ADMIN_TOKEN'] ?? (getenv('HTTP_X_ADMIN_TOKEN') ?: '');
+        if (!empty($xAdminToken)) {
+            return trim($xAdminToken);
         }
 
         return null;

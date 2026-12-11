@@ -34,6 +34,9 @@ if (session_status() === PHP_SESSION_NONE) {
 
 $action = $_GET['action'] ?? '';
 $rawInput = file_get_contents('php://input');
+if (empty($rawInput) && php_sapi_name() === 'cli') {
+    $rawInput = file_get_contents('php://stdin');
+}
 $input = json_decode($rawInput, true);
 if (!is_array($input) || empty($input)) {
     $input = $_POST;
@@ -41,11 +44,6 @@ if (!is_array($input) || empty($input)) {
 if (empty($action) && !empty($input['action'])) {
     $action = $input['action'];
 }
-
-// Canonical Server-Side Credentials (protected on server, never exposed in client JS)
-$canonicalUsername = getenv('ADMIN_USERNAME') ?: 'hexalearn_admin';
-$canonicalEmail = getenv('ADMIN_EMAIL') ?: 'admin@hexalearn.com';
-$canonicalPassword = getenv('ADMIN_PASSWORD') ?: 'HexaLearn@2026#SecOps$Admin!';
 
 // 1. ACTION: LOGIN
 if ($method === 'POST' && ($action === 'login' || empty($action))) {
@@ -61,26 +59,27 @@ if ($method === 'POST' && ($action === 'login' || empty($action))) {
         exit;
     }
 
-    $normUser = strtolower($providedUser);
-    $isUserMatch = ($normUser === strtolower($canonicalUsername)) || ($normUser === strtolower($canonicalEmail));
-    $isPassMatch = hash_equals($canonicalPassword, $providedPass);
-
-    // Also check database admin_users if accounts exist
+    // Authenticate strictly against database admin_users table
     $dbUser = null;
-    if (!$isUserMatch || !$isPassMatch) {
-        try {
-            $pdo = Database::getConnection();
-            $stmt = $pdo->prepare("SELECT id, name, email, password_hash, role_id, status FROM admin_users WHERE email = :user OR name = :user LIMIT 1");
-            $stmt->execute([':user' => $providedUser]);
-            $dbRow = $stmt->fetch();
-            if ($dbRow && $dbRow['status'] === 'ACTIVE' && password_verify($providedPass, $dbRow['password_hash'])) {
-                $dbUser = $dbRow;
-                $isUserMatch = true;
-                $isPassMatch = true;
-            }
-        } catch (Exception $e) {
-            // Graceful fallback to canonical credentials
+    $isUserMatch = false;
+    $isPassMatch = false;
+    try {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("SELECT id, name, email, password_hash, role_id, status FROM admin_users WHERE email = :email OR name = :name LIMIT 1");
+        $stmt->execute([':email' => $providedUser, ':name' => $providedUser]);
+        $dbRow = $stmt->fetch();
+        if ($dbRow && $dbRow['status'] === 'ACTIVE' && password_verify($providedPass, $dbRow['password_hash'])) {
+            $dbUser = $dbRow;
+            $isUserMatch = true;
+            $isPassMatch = true;
         }
+    } catch (Exception $e) {
+        http_response_code(500);
+        echo json_encode([
+            'success' => false,
+            'error' => 'Authentication database unavailable: ' . $e->getMessage()
+        ]);
+        exit;
     }
 
     if (!$isUserMatch || !$isPassMatch) {

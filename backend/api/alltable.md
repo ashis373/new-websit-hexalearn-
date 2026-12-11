@@ -1,0 +1,26 @@
+	admin_permissions	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	16.0 KiB	-
+	admin_roles	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	5	InnoDB	utf8mb4_uca1400_ai_ci	16.0 KiB	-
+	admin_role_permissions	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	32.0 KiB	-
+	admin_users	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	48.0 KiB	-
+	analytics_events	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	80.0 KiB	-
+	analytics_sessions	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	64.0 KiB	-
+	assets	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	16.0 KiB	-
+	asset_dependencies	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	32.0 KiB	-
+	audit_events	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	16.0 KiB	-
+	content_dependencies	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	32.0 KiB	-
+	content_items	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	13	InnoDB	utf8mb4_uca1400_ai_ci	32.0 KiB	-
+	content_versions	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	13	InnoDB	utf8mb4_uca1400_ai_ci	32.0 KiB	-
+	enterprise_leads	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	32.0 KiB	-
+	enterprise_opportunities	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	16.0 KiB	-
+	executive_action_decisions	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	1	InnoDB	utf8mb4_uca1400_ai_ci	48.0 KiB	-
+	form_definitions	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	8	InnoDB	utf8mb4_uca1400_ai_ci	32.0 KiB	-
+	lead_journey_events	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	32.0 KiB	-
+	page_content_bindings	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	32.0 KiB	-
+	release_candidates	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	16.0 KiB	-
+	release_gate_results	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	32.0 KiB	-
+	review_schedules	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	0	InnoDB	utf8mb4_uca1400_ai_ci	16.0 KiB	-
+	seo_metadata	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	9	InnoDB	utf8mb4_uca1400_ai_ci	32.0 KiB	-
+	testimonials	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	6	InnoDB	utf8mb4_uca1400_ai_ci	48.0 KiB	-
+	testimonial_industry_mappings	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	6	InnoDB	utf8mb4_uca1400_ai_ci	48.0 KiB	-
+	testimonial_service_mappings	 	Browse Browse	Structure Structure	Search Search	Insert Insert	Empty Empty	Drop Drop	11	InnoDB	utf8mb4_uca1400_ai_ci	48.0 KiB	-
+25 tables	Sum	72	InnoDB	utf8mb4_unicode_ci	848.0 KiB	0 B

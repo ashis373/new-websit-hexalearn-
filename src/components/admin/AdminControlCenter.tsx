@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AdminShell, AdminTab, AdminThemePreference } from './AdminShell';
 import { DemandCommandView } from './views/DemandCommandView';
+import { VisitorAnalyticsView } from './views/VisitorAnalyticsView';
 import { LeadsRegistryView } from './views/LeadsRegistryView';
 import { UsersRBACView } from './views/UsersRBACView';
 import { SecurityCenterView } from './views/SecurityCenterView';
@@ -451,6 +452,9 @@ Timestamp: ${new Date().toISOString()}
           onSelectLead={setSelectedLead}
         />
       )}
+
+      {/* 01B. VISITOR ANALYTICS VIEW */}
+      {activeTab === 'visitor-analytics' && <VisitorAnalyticsView />}
 
       {/* 02. LEADS REGISTRY VIEW */}
       {activeTab === 'leads-registry' && (
