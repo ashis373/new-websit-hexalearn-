@@ -342,7 +342,24 @@ export const App: React.FC = () => {
   } else if (pathParts.length >= 2 && pathParts[0] === 'careers') {
     jobSlug = pathParts[1];
   }
-  const currentJobData = jobSlug ? JOB_OPENINGS_DATA[jobSlug] : null;
+  const currentJobData = jobSlug
+    ? JOB_OPENINGS_DATA[jobSlug] || {
+        id: jobSlug,
+        slug: jobSlug,
+        title: jobSlug.replace(/-/g, ' '),
+        department: 'Enterprise Practice',
+        location: 'Bhubaneswar',
+        type: 'Full-Time',
+        experience: '',
+        summary: '',
+        aboutRole: '',
+        responsibilities: [],
+        requiredSkills: [],
+        preferredSkills: [],
+        whatWeOffer: [],
+        status: 'ACTIVE' as const
+      }
+    : null;
 
   // 5. Static Route Checks
   const isHome = normalizedPath === '/' || normalizedPath === '';

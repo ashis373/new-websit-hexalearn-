@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { JobOpening } from '../../data/careersData';
 import { Telemetry } from '../../services/telemetry';
+import { submitCimsApplication } from '../../services/cimsJobs';
 import { submitEnterpriseForm } from '../../services/formSubmissionApi';
 
 export interface CareerFormProps {
@@ -235,6 +236,33 @@ ${formData.resume_text ? `\nResume/Key Experience:\n${formData.resume_text}` : '
         setStatus('success');
         setLeadId(result.lead_id || '');
         if (onSuccess) onSuccess();
+
+        // Also sync application to CIMS (non-blocking, preserves existing email flow)
+        try {
+          const cimsForm = new FormData();
+          cimsForm.append('name', formData.contact_name);
+          cimsForm.append('email', formData.contact_email);
+          cimsForm.append('phone', formData.phone || '');
+          cimsForm.append('location', formData.location || '');
+          cimsForm.append('experience_years', formData.experience_years || '');
+          cimsForm.append('notice_period', formData.notice_period || '');
+          cimsForm.append('linkedin_url', formData.linkedin_url || '');
+          cimsForm.append('portfolio_url', formData.portfolio_url || '');
+          cimsForm.append('department', isJobApp ? (job?.department || formData.primary_discipline) : formData.primary_discipline);
+          cimsForm.append('job_id', isJobApp ? (job?.id || '') : '');
+          cimsForm.append('slug', isJobApp ? (job?.slug || '') : '');
+          cimsForm.append('job_title', isJobApp ? (job?.title || '') : (formData.preferred_role || 'General Candidate Profile'));
+          if (resumeFile?.base64) {
+            const byteStr = atob(resumeFile.base64.split(',').pop() || '');
+            const bytes = new Uint8Array(byteStr.length);
+            for (let i = 0; i < byteStr.length; i++) bytes[i] = byteStr.charCodeAt(i);
+            const blob = new Blob([bytes], { type: resumeFile.type || 'application/pdf' });
+            cimsForm.append('resume', blob, resumeFile.name);
+          }
+          submitCimsApplication(cimsForm).catch(() => {});
+        } catch {
+          // Non-blocking
+        }
       } else {
         isSubmittingRef.current = false;
         setStatus('error');

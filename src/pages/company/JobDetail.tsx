@@ -13,6 +13,7 @@ import {
   Users
 } from 'lucide-react';
 import { JobOpening } from '../../data/careersData';
+import { fetchCimsJobBySlug } from '../../services/cimsJobs';
 import { CareerForm } from '../../components/forms/CareerForm';
 import { Telemetry } from '../../services/telemetry';
 
@@ -24,11 +25,25 @@ interface JobDetailPageProps {
 }
 
 export const JobDetailPage: React.FC<JobDetailPageProps> = ({
-  job,
+  job: initialJob,
   isApplying = false,
   onNavigate
 }) => {
+  const [job, setJob] = React.useState<JobOpening>(initialJob);
   const [showApplyForm, setShowApplyForm] = React.useState<boolean>(isApplying);
+
+  React.useEffect(() => {
+    setJob(initialJob);
+    let mounted = true;
+    fetchCimsJobBySlug(initialJob.slug).then((live) => {
+      if (mounted && live) {
+        setJob(live);
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, [initialJob]);
 
   React.useEffect(() => {
     Telemetry.trackPageView(`/company/careers/${job.slug}`);

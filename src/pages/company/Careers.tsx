@@ -33,6 +33,7 @@ import { Telemetry } from '../../services/telemetry';
 import { CompanyHero } from '../../components/ui/CompanyHero';
 import { CareersHeroGraphic } from '../../components/ui/CareersHeroGraphic';
 import { JOB_OPENINGS_DATA, JobOpening } from '../../data/careersData';
+import { fetchCimsJobs } from '../../services/cimsJobs';
 import { CareerForm } from '../../components/forms/CareerForm';
 
 interface CareersPageProps {
@@ -218,12 +219,26 @@ const HIRING_STAGES = [
 export const CareersPage: React.FC<CareersPageProps> = ({
   onNavigate
 }) => {
-  const jobsList = Object.values(JOB_OPENINGS_DATA);
+  const [jobsList, setJobsList] = useState(Object.values(JOB_OPENINGS_DATA));
   const activeJobsCount = jobsList.filter(j => j.status === 'ACTIVE').length || jobsList.length;
   const [selectedDepartmentFilter, setSelectedDepartmentFilter] = useState<string>('ALL');
 
   React.useEffect(() => {
     Telemetry.trackPageView('/company/careers');
+    let mounted = true;
+    fetchCimsJobs().then((liveJobs) => {
+      if (!mounted || !liveJobs.length) return;
+      setJobsList(
+        liveJobs.map((j) => ({
+          ...j,
+          jobType: j.type || 'Full-Time',
+          status: 'ACTIVE' as const
+        })) as any
+      );
+    });
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   const scrollToOpenings = () => {
@@ -328,9 +343,8 @@ export const CareersPage: React.FC<CareersPageProps> = ({
               { label: 'eLearning & LXD', value: 'eLearning' },
               { label: 'Multimedia', value: 'Multimedia' },
               { label: 'Quality Assurance', value: 'QA' },
-              { label: 'Content & Strategy', value: 'Growth' },
-              { label: 'Business Development', value: 'Business' },
-              { label: 'Sales & Marketing', value: 'Sales' }
+              { label: 'Digital Marketing', value: 'Digital' },
+              { label: 'Business Development', value: 'Business' }
             ].map(tab => {
               const isActive = selectedDepartmentFilter === tab.value;
               return (
