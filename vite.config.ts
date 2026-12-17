@@ -50,7 +50,15 @@ function phpDevMiddlewarePlugin(): Plugin {
                 php.stderr.on('data', data => stderrChunks.push(data));
 
                 php.on('close', () => {
-                  const stdoutStr = Buffer.concat(stdoutChunks).toString('utf-8');
+                  const rawBuf = Buffer.concat(stdoutChunks);
+                  if (pathname.endsWith('download_resume.php') && rawBuf.slice(0, 4).toString('utf-8') === '%PDF') {
+                    res.statusCode = 200;
+                    res.setHeader('Content-Type', 'application/pdf');
+                    res.setHeader('Content-Disposition', 'inline; filename="resume.pdf"');
+                    res.end(rawBuf);
+                    return;
+                  }
+                  const stdoutStr = rawBuf.toString('utf-8');
                   const stderrStr = Buffer.concat(stderrChunks).toString('utf-8');
 
                   if (stderrStr && !stdoutStr) {

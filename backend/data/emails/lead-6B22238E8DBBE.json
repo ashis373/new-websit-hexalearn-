@@ -1,0 +1,17 @@
+{
+    "lead_id": "lead-6B22238E8DBBE",
+    "timestamp": "2026-12-16 06:37:18",
+    "job_title": "QA executive",
+    "candidate_name": "James Carter",
+    "candidate_email": "james91@gmail.com",
+    "resume_name": "ResumeSUBHAMROUT.pdf",
+    "resume_url": "/backend/api/download_resume.php?file=James_Carter_2026-12-16_063718_ResumeSUBHAMROUT.pdf&token=d40341215aaf6746bcbb0637b3223fbb359ee4121a07851ed7839bea5c1a7b60&expires=1798004238",
+    "smtp_status": {
+        "internal_notice": true,
+        "candidate_confirmation": true,
+        "errors": []
+    },
+    "internal_notice_subject": "[Career Application] QA executive - James Carter (lead-6B22238E8DBBE)",
+    "applicant_confirmation_subject": "Application Received: QA executive at HexaLearn [Ref: lead-6B22238E8DBBE]",
+    "status": "DISPATCHED_ZOHO_SMTP"
+}

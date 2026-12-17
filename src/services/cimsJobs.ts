@@ -23,8 +23,12 @@ const mapCimsJob = (raw: any): JobOpening => {
   const fallback = Object.values(JOB_OPENINGS_DATA);
   const resolvedSlug = String(raw.slug || toSlug(String(raw.title || '')));
   const matched = fallback.find((j) => j.slug === resolvedSlug);
+  const rawId = raw.id ?? raw.ref ?? '';
+  const formattedId = /^\d+$/.test(String(rawId))
+    ? `HEXA-JOB-${String(rawId).padStart(2, '0')}`
+    : String(rawId || resolvedSlug || 'HEXA-JOB');
   return {
-    id: String(raw.id || raw.ref || resolvedSlug || 'HEXA-JOB'),
+    id: formattedId,
     slug: resolvedSlug,
     title: String(raw.title || matched?.title || ''),
     department: String(raw.department || matched?.department || 'Enterprise Practice'),

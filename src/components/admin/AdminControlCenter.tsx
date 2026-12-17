@@ -73,9 +73,9 @@ import {
   INITIAL_APPROVALS 
 } from '../../data/adminControlCenter';
 import { GitCompare, RotateCcw, CheckCircle2, ExternalLink } from 'lucide-react';
-import { isAuthenticatedAdmin, logoutAdmin } from '../../services/adminAuth';
+import { isAuthenticatedAdmin, logoutAdmin, getAuthenticatedAdminUser } from '../../services/adminAuth';
 import { AdminApiClient } from '../../services/adminApi';
-import { resolveVerifiableRoutes } from '../../services/urlHelper';
+import { resolveVerifiableRoutes, getApiUrl } from '../../services/urlHelper';
 import { AdminLoginScreen } from './AdminLoginScreen';
 
 const REGISTRY_TO_FACT_KEY: Record<string, string> = {
@@ -105,7 +105,59 @@ export const AdminControlCenter: React.FC<AdminControlCenterProps> = ({ onNaviga
   });
   
   // Phase 3L Lead & Demand States
-  const [leads] = useState<EnterpriseLead[]>(INITIAL_LEADS);
+  const [leads, setLeads] = useState<EnterpriseLead[]>(INITIAL_LEADS);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let mounted = true;
+    const admin = getAuthenticatedAdminUser();
+    const headers: Record<string, string> = {};
+    if (admin?.token) {
+      headers['Authorization'] = `Bearer ${admin.token}`;
+    }
+    fetch(getApiUrl('/backend/api/leads.php'), { headers })
+      .then((r) => r.json())
+      .then((res) => {
+        if (!mounted || !res?.success || !Array.isArray(res.data)) return;
+        const mapped: EnterpriseLead[] = res.data.map((row: any) => ({
+          ...(INITIAL_LEADS[0] || {}),
+          id: row.id,
+          createdAt: row.created_at || '',
+          contact: {
+            name: row.contact_name || 'Unknown',
+            email: row.contact_email || '',
+            role: row.job_title || '',
+            company: row.company || 'Candidate',
+            country: row.country || ''
+          },
+          organization: {
+            industry: row.industry || 'Cross-Industry',
+            size: row.company_size || ''
+          },
+          intent: {
+            practice: row.practice_intent || '',
+            service: row.service_intent || row.initiative || '',
+            summary: row.initiative || ''
+          },
+          attribution: {
+            sourceChannel: row.source_channel || 'Inbound Website Form',
+            landingPage: row.landing_page || row.source_route || '/'
+          },
+          qualification: {
+            score: Number(row.qualification_score ?? 75),
+            priority: row.priority || 'HIGH',
+            status: row.status || 'NEW',
+            assignedOwner: row.assigned_to || 'Unassigned'
+          },
+          journey: []
+        }));
+        setLeads(mapped);
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, [isAuthenticated]);
   const [opportunities] = useState<EnterpriseOpportunity[]>(INITIAL_OPPORTUNITIES);
   const [selectedLead, setSelectedLead] = useState<EnterpriseLead | null>(null);
 
@@ -118,7 +170,7 @@ export const AdminControlCenter: React.FC<AdminControlCenterProps> = ({ onNaviga
   // Phase 3I Theme State
   const [themePreference, setThemePreference] = useState<AdminThemePreference>(() => {
     const saved = localStorage.getItem('hexalearn-admin-theme');
-    return (saved === 'light' || saved === 'dark' || saved === 'system') ? saved : 'system';
+    return (saved === 'light' || saved === 'dark') ? saved : 'dark';
   });
 
   const [effectiveTheme, setEffectiveTheme] = useState<'light' | 'dark'>('dark');

@@ -20,6 +20,7 @@ export interface EnterpriseLead {
     service: string;
     industryContext: string;
     initiative: string;
+    summary?: string;
   };
   source: {
     channel: string;

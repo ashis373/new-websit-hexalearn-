@@ -106,16 +106,18 @@ try {
 
             $stmt = $pdo->prepare("
                 SELECT 
-                    COALESCE(route, '/') as page_path,
+                    COALESCE(e.route, '/') as page_path,
                     COUNT(*) as page_views,
-                    COUNT(DISTINCT session_id) as unique_visitors
-                FROM analytics_events
-                WHERE event_name = 'PAGE_VIEW' AND created_at >= ?
-                GROUP BY COALESCE(route, '/')
+                    COUNT(DISTINCT e.anonymous_visitor_id) as unique_visitors,
+                    ROUND(AVG(LEAST(GREATEST(TIMESTAMPDIFF(SECOND, s.started_at, s.last_activity_at), 0), 1800) / GREATEST(s.page_views_count, 1))) as avg_time_secs
+                FROM analytics_events e
+                LEFT JOIN analytics_sessions s ON s.session_id = e.session_id
+                WHERE e.event_name = 'PAGE_VIEW' AND e.created_at >= ? AND e.created_at <= ?
+                GROUP BY COALESCE(e.route, '/')
                 ORDER BY page_views DESC
                 LIMIT 100
             ");
-            $stmt->execute([$since]);
+            $stmt->execute([$since, $until]);
             $pages = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             $stmt = $pdo->prepare("
@@ -181,10 +183,13 @@ try {
             $stmt->execute([$since, $until]);
             $dailyReports = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+            $firstTrackedDate = $pdo->query("SELECT DATE(MIN(started_at)) as d FROM analytics_sessions")->fetch()['d'] ?? date('Y-m-d');
+
             echo json_encode([
                 'success' => true,
                 'source' => 'DATABASE_LIVE',
                 'range' => $range,
+                'firstTrackedDate' => $firstTrackedDate,
                 'summary' => [
                     'totalVisitors' => $totalVisitors,
                     'totalSessions' => $totalSessions,

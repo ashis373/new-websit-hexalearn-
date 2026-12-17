@@ -198,8 +198,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({
                 <BarChart3 size={15} color={activeTab === 'visitor-analytics' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
                 <span>Visitor Analytics</span>
               </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-warning-bg)', color: 'var(--admin-status-warning-text)' }}>
-                PROTO
+              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-success-bg)', color: 'var(--admin-status-success-text)' }}>
+                LIVE
               </span>
             </button>
 
@@ -455,8 +455,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({
                 <UserCheck size={15} color={activeTab === 'leads-registry' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
                 <span>Leads Registry</span>
               </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-warning-bg)', color: 'var(--admin-status-warning-text)' }}>
-                PROTO
+              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-success-bg)', color: 'var(--admin-status-success-text)' }}>
+                LIVE
               </span>
             </button>
 
@@ -481,8 +481,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({
                 <Briefcase size={15} color={activeTab === 'opportunities-pipeline' ? 'var(--admin-brand-green)' : 'var(--admin-text-dim)'} />
                 <span>Opportunities Pipeline</span>
               </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-warning-bg)', color: 'var(--admin-status-warning-text)' }}>
-                PROTO
+              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-success-bg)', color: 'var(--admin-status-success-text)' }}>
+                LIVE
               </span>
             </button>
 
@@ -591,8 +591,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({
                 <CheckCircle2 size={15} color={activeTab === 'release-validation' ? 'var(--admin-brand-green)' : 'var(--admin-text-dim)'} />
                 <span>Release Validation (6-Gates)</span>
               </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-warning-bg)', color: 'var(--admin-status-warning-text)' }}>
-                PROTO
+              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-success-bg)', color: 'var(--admin-status-success-text)' }}>
+                LIVE
               </span>
             </button>
 
@@ -623,8 +623,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({
                 <Users size={15} color={activeTab === 'users-rbac' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
                 <span>Identity & RBAC</span>
               </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-warning-bg)', color: 'var(--admin-status-warning-text)' }}>
-                PROTO
+              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-success-bg)', color: 'var(--admin-status-success-text)' }}>
+                LIVE
               </span>
             </button>
 
@@ -649,8 +649,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({
                 <Shield size={15} color={activeTab === 'security-center' ? 'var(--admin-brand-green)' : 'var(--admin-text-dim)'} />
                 <span>Security Events</span>
               </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-warning-bg)', color: 'var(--admin-status-warning-text)' }}>
-                PROTO
+              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-success-bg)', color: 'var(--admin-status-success-text)' }}>
+                LIVE
               </span>
             </button>
 
@@ -675,8 +675,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({
                 <FileText size={15} color={activeTab === 'audit-log' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
                 <span>Forensic Audit Trail</span>
               </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-warning-bg)', color: 'var(--admin-status-warning-text)' }}>
-                PROTO
+              <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-success-bg)', color: 'var(--admin-status-success-text)' }}>
+                LIVE
               </span>
             </button>
           </div>

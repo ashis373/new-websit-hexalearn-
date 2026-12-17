@@ -28,6 +28,7 @@ interface PageStat {
   page_path: string;
   page_views: number;
   unique_visitors: number;
+  avg_time_secs?: number;
 }
 
 interface VisitorRow {
@@ -58,6 +59,15 @@ const formatDuration = (secs?: number): string => {
   return `${rem}s`;
 };
 
+const formatDDMMYYYY = (val?: string): string => {
+  if (!val) return '';
+  const [datePart, timePart] = val.split(' ');
+  const parts = datePart.split('-');
+  if (parts.length !== 3) return val;
+  const formatted = `${parts[2]}-${parts[1]}-${parts[0]}`;
+  return timePart ? `${formatted} ${timePart}` : formatted;
+};
+
 export const VisitorAnalyticsView: React.FC = () => {
   const [range, setRange] = useState<RangeKey>('7d');
   const [loading, setLoading] = useState(true);
@@ -75,10 +85,17 @@ export const VisitorAnalyticsView: React.FC = () => {
   const [journeyLoading, setJourneyLoading] = useState(false);
   const [heatmap, setHeatmap] = useState<Array<{ d: number; h: number; cnt: number }>>([]);
   const [topEvents, setTopEvents] = useState<Array<{ event_name: string; cnt: number; visitors_cnt: number }>>([]);
-  const [dateFrom, setDateFrom] = useState('');
-  const [dateTo, setDateTo] = useState('');
+  const getSevenDaysRange = () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const weekAgo = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+    return { from: weekAgo, to: today };
+  };
+  const [dateFrom, setDateFrom] = useState(() => getSevenDaysRange().from);
+  const [dateTo, setDateTo] = useState(() => getSevenDaysRange().to);
   const [pagesPage, setPagesPage] = useState(1);
   const [visitorsPage, setVisitorsPage] = useState(1);
+  const [firstTrackedDate, setFirstTrackedDate] = useState<string>('2026-12-17');
+  const [activeQuick, setActiveQuick] = useState<string>('Last 7 Days');
   const PAGE_SIZE = 20;
 
   const openJourney = async (visitorId: string) => {
@@ -153,6 +170,7 @@ export const VisitorAnalyticsView: React.FC = () => {
       setHeatmap(data.heatmap || []);
       setTopEvents(data.topEvents || []);
       setDailyReports(data.dailyReports || []);
+      if (data.firstTrackedDate) setFirstTrackedDate(data.firstTrackedDate);
     } catch (err: any) {
       setError(err.message || 'Failed to load visitor analytics');
     } finally {
@@ -295,24 +313,6 @@ export const VisitorAnalyticsView: React.FC = () => {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-          {(['today', '7d', '30d', '90d'] as RangeKey[]).map((key) => (
-            <button
-              key={key}
-              onClick={() => setRange(key)}
-              style={{
-                padding: '0.45rem 0.85rem',
-                borderRadius: '8px',
-                border: '1px solid var(--admin-border, rgba(148,163,184,0.2))',
-                background: range === key ? '#3E8F2A' : 'transparent',
-                color: range === key ? '#ffffff' : 'var(--admin-text-primary, #e2e8f0)',
-                fontWeight: 600,
-                fontSize: '0.82rem',
-                cursor: 'pointer'
-              }}
-            >
-              {key === 'today' ? 'Today' : key.toUpperCase()}
-            </button>
-          ))}
           <button
             onClick={() => fetchAnalytics(range)}
             disabled={loading}
@@ -375,54 +375,90 @@ export const VisitorAnalyticsView: React.FC = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', padding: '0.75rem 1rem', borderRadius: '10px', background: 'var(--admin-card-bg, rgba(15,23,42,0.7))', border: '1px solid var(--admin-border, rgba(148,163,184,0.16))' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', fontSize: '0.82rem' }}>
           <span style={{ color: 'var(--admin-text-muted, #94a3b8)' }}>Date From:</span>
-          <input
-            type="date"
-            value={dateFrom}
-            onChange={(e) => setDateFrom(e.target.value)}
-            style={{ padding: '0.35rem 0.6rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', background: 'transparent', color: 'var(--admin-text-primary, #e2e8f0)', fontSize: '0.8rem', colorScheme: 'dark' }}
-          />
+          <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.35rem 0.65rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', color: 'var(--admin-text-primary, #e2e8f0)', fontSize: '0.8rem', minWidth: '122px', justifyContent: 'space-between' }}>
+            <span>{dateFrom ? formatDDMMYYYY(dateFrom) : 'DD-MM-YYYY'}</span>
+            <Calendar size={14} color="#e2e8f0" />
+            <input
+              type="date"
+              value={dateFrom}
+              onChange={(e) => setDateFrom(e.target.value)}
+              onClick={(e) => (e.currentTarget as any).showPicker?.()}
+              style={{ position: 'absolute', inset: 0, opacity: 0, width: '100%', height: '100%', cursor: 'pointer' }}
+            />
+          </div>
           <span style={{ color: 'var(--admin-text-muted, #94a3b8)' }}>Date To:</span>
-          <input
-            type="date"
-            value={dateTo}
-            onChange={(e) => setDateTo(e.target.value)}
-            style={{ padding: '0.35rem 0.6rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', background: 'transparent', color: 'var(--admin-text-primary, #e2e8f0)', fontSize: '0.8rem', colorScheme: 'dark' }}
-          />
+          <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.35rem 0.65rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', color: 'var(--admin-text-primary, #e2e8f0)', fontSize: '0.8rem', minWidth: '122px', justifyContent: 'space-between' }}>
+            <span>{dateTo ? formatDDMMYYYY(dateTo) : 'DD-MM-YYYY'}</span>
+            <Calendar size={14} color="#e2e8f0" />
+            <input
+              type="date"
+              value={dateTo}
+              onChange={(e) => setDateTo(e.target.value)}
+              onClick={(e) => (e.currentTarget as any).showPicker?.()}
+              style={{ position: 'absolute', inset: 0, opacity: 0, width: '100%', height: '100%', cursor: 'pointer' }}
+            />
+          </div>
           <button
             type="button"
-            onClick={() => fetchAnalytics(range, dateFrom, dateTo)}
+            onClick={() => {
+              setActiveQuick('');
+              fetchAnalytics(range, dateFrom, dateTo);
+            }}
             style={{ padding: '0.38rem 0.8rem', borderRadius: '6px', border: 'none', background: '#3E8F2A', color: '#fff', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer' }}
           >
             Filter
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const r7 = getSevenDaysRange();
+              setDateFrom(r7.from);
+              setDateTo(r7.to);
+              setRange('7d');
+              setActiveQuick('Last 7 Days');
+              setSelectedPage(null);
+              setSelectedDevice(null);
+              setSelectedLocation(null);
+              setActiveCard(null);
+              setActiveSection('all');
+              fetchAnalytics('7d', r7.from, r7.to);
+            }}
+            style={{ padding: '0.38rem 0.75rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', background: 'transparent', color: 'var(--admin-text-muted, #94a3b8)', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer' }}
+          >
+            Reset
           </button>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap', fontSize: '0.78rem' }}>
           <span style={{ color: 'var(--admin-text-muted, #94a3b8)', marginRight: '0.2rem' }}>Quick:</span>
           {([
-            { label: 'Today', fn: () => { const d = new Date().toISOString().slice(0, 10); setDateFrom(d); setDateTo(d); fetchAnalytics('today', d, d); } },
-            { label: 'Yesterday', fn: () => { const d = new Date(Date.now() - 86400000).toISOString().slice(0, 10); setDateFrom(d); setDateTo(d); fetchAnalytics('today', d, d); } },
-            { label: 'Last 7 Days', fn: () => { setDateFrom(''); setDateTo(''); setRange('7d'); fetchAnalytics('7d', '', ''); } },
-            { label: 'This Month', fn: () => { const now = new Date(); const f = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`; const t = now.toISOString().slice(0, 10); setDateFrom(f); setDateTo(t); fetchAnalytics('30d', f, t); } },
-            { label: 'All Time', fn: () => { setDateFrom(''); setDateTo(''); setRange('all'); fetchAnalytics('all', '', ''); } }
-          ]).map((q) => (
-            <button
-              key={q.label}
-              type="button"
-              onClick={q.fn}
-              style={{
-                padding: '0.3rem 0.65rem',
-                borderRadius: '6px',
-                border: '1px solid var(--admin-border, rgba(148,163,184,0.22))',
-                background: 'transparent',
-                color: 'var(--admin-text-primary, #e2e8f0)',
-                fontSize: '0.78rem',
-                cursor: 'pointer'
-              }}
-            >
-              {q.label}
-            </button>
-          ))}
+            { label: 'Today', fn: () => { const d = new Date().toISOString().slice(0, 10); setDateFrom(d); setDateTo(d); setActiveQuick('Today'); fetchAnalytics('today', d, d); } },
+            { label: 'Yesterday', fn: () => { const d = new Date(Date.now() - 86400000).toISOString().slice(0, 10); setDateFrom(d); setDateTo(d); setActiveQuick('Yesterday'); fetchAnalytics('today', d, d); } },
+            { label: 'Last 7 Days', fn: () => { const r7 = getSevenDaysRange(); setDateFrom(r7.from); setDateTo(r7.to); setRange('7d'); setActiveQuick('Last 7 Days'); fetchAnalytics('7d', r7.from, r7.to); } },
+            { label: 'This Month', fn: () => { const now = new Date(); const f = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`; const t = now.toISOString().slice(0, 10); setDateFrom(f); setDateTo(t); setActiveQuick('This Month'); fetchAnalytics('30d', f, t); } },
+            { label: 'All Time', fn: () => { const today = new Date().toISOString().slice(0, 10); const start = firstTrackedDate || today; setDateFrom(start); setDateTo(today); setRange('all'); setActiveQuick('All Time'); fetchAnalytics('all', start, today); } }
+          ]).map((q) => {
+            const isQuickActive = activeQuick === q.label;
+            return (
+              <button
+                key={q.label}
+                type="button"
+                onClick={q.fn}
+                style={{
+                  padding: '0.3rem 0.65rem',
+                  borderRadius: '6px',
+                  border: isQuickActive ? '1px solid #49A429' : '1px solid var(--admin-border, rgba(148,163,184,0.22))',
+                  background: isQuickActive ? '#3E8F2A' : 'transparent',
+                  color: isQuickActive ? '#ffffff' : 'var(--admin-text-primary, #e2e8f0)',
+                  fontWeight: isQuickActive ? 600 : 400,
+                  fontSize: '0.78rem',
+                  cursor: 'pointer'
+                }}
+              >
+                {q.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -570,7 +606,7 @@ export const VisitorAnalyticsView: React.FC = () => {
                         whiteSpace: 'nowrap'
                       }}
                     >
-                      <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>{hoveredDay.date}</div>
+                      <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>{formatDDMMYYYY(hoveredDay.date)}</div>
                       <div style={{ color: '#c4b5fd' }}>● Page Views: <strong>{hoveredDay.page_views}</strong></div>
                       <div style={{ color: '#38bdf8' }}>● Unique Visitors: <strong>{hoveredDay.visitors}</strong></div>
                     </div>
@@ -610,7 +646,7 @@ export const VisitorAnalyticsView: React.FC = () => {
                       >
                         <rect x={p.x - 24} y={0} width={48} height={h} fill="transparent" />
                         <text x={p.x} y={h + 10} textAnchor="middle" fill="#94a3b8" fontSize="10">
-                          {rows[i].visit_date.slice(5)}
+                          {formatDDMMYYYY(rows[i].visit_date)}
                         </text>
                       </g>
                     ))}
@@ -741,77 +777,77 @@ export const VisitorAnalyticsView: React.FC = () => {
           </div>
 
           <div style={{ borderRadius: '12px', background: 'var(--admin-card-bg, rgba(15,23,42,0.7))', border: '1px solid var(--admin-border, rgba(148,163,184,0.16))', overflow: 'hidden' }}>
-          <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
-            <div>
-              <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--admin-text-primary, #f8fafc)' }}>
-                Daily Analytics Report ({dailyReports.length})
-              </h3>
-              <p style={{ margin: '0.2rem 0 0', fontSize: '0.78rem', color: 'var(--admin-text-muted, #94a3b8)' }}>
-                Daily breakdown of visitors, page views, devices, and top page
-              </p>
+            <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--admin-text-primary, #f8fafc)' }}>
+                  Daily Analytics Report ({dailyReports.length})
+                </h3>
+                <p style={{ margin: '0.2rem 0 0', fontSize: '0.78rem', color: 'var(--admin-text-muted, #94a3b8)' }}>
+                  Daily breakdown of visitors, page views, devices, and top page
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const header = 'Date,Visitors,Page Views,Desktop,Mobile,Top Page\n';
+                  const rows = dailyReports.map((r) => `"${r.visit_date}",${r.visitors},${r.page_views},${r.desktop_cnt},${r.mobile_cnt},"${r.top_page || '/'}"`).join('\n');
+                  const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = 'visitor_analytics_report.csv';
+                  a.click();
+                  URL.revokeObjectURL(url);
+                }}
+                style={{
+                  padding: '0.45rem 0.9rem',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: '#3E8F2A',
+                  color: '#ffffff',
+                  fontWeight: 600,
+                  fontSize: '0.8rem',
+                  cursor: 'pointer'
+                }}
+              >
+                Download Report (CSV)
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                const header = 'Date,Visitors,Page Views,Desktop,Mobile,Top Page\n';
-                const rows = dailyReports.map((r) => `"${r.visit_date}",${r.visitors},${r.page_views},${r.desktop_cnt},${r.mobile_cnt},"${r.top_page || '/'}"`).join('\n');
-                const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'visitor_analytics_report.csv';
-                a.click();
-                URL.revokeObjectURL(url);
-              }}
-              style={{
-                padding: '0.45rem 0.9rem',
-                borderRadius: '8px',
-                border: 'none',
-                background: '#3E8F2A',
-                color: '#ffffff',
-                fontWeight: 600,
-                fontSize: '0.8rem',
-                cursor: 'pointer'
-              }}
-            >
-              Download Report (CSV)
-            </button>
-          </div>
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
-              <thead>
-                <tr style={{ textAlign: 'left', color: 'var(--admin-text-muted, #94a3b8)', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))' }}>
-                  <th style={{ padding: '0.75rem 1.25rem' }}>Date</th>
-                  <th style={{ padding: '0.75rem 1.25rem' }}>Visitors</th>
-                  <th style={{ padding: '0.75rem 1.25rem' }}>Page Views</th>
-                  <th style={{ padding: '0.75rem 1.25rem' }}>Desktop</th>
-                  <th style={{ padding: '0.75rem 1.25rem' }}>Mobile</th>
-                  <th style={{ padding: '0.75rem 1.25rem' }}>Top Page</th>
-                </tr>
-              </thead>
-              <tbody>
-                {dailyReports.length === 0 ? (
-                  <tr>
-                    <td colSpan={6} style={{ padding: '1.25rem', textAlign: 'center', color: 'var(--admin-text-muted, #94a3b8)' }}>
-                      No report data available.
-                    </td>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+                <thead>
+                  <tr style={{ textAlign: 'left', color: 'var(--admin-text-muted, #94a3b8)', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))' }}>
+                    <th style={{ padding: '0.75rem 1.25rem' }}>Date</th>
+                    <th style={{ padding: '0.75rem 1.25rem' }}>Visitors</th>
+                    <th style={{ padding: '0.75rem 1.25rem' }}>Page Views</th>
+                    <th style={{ padding: '0.75rem 1.25rem' }}>Desktop</th>
+                    <th style={{ padding: '0.75rem 1.25rem' }}>Mobile</th>
+                    <th style={{ padding: '0.75rem 1.25rem' }}>Top Page</th>
                   </tr>
-                ) : (
-                  dailyReports.map((r) => (
-                    <tr key={r.visit_date} style={{ borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.08))' }}>
-                      <td style={{ padding: '0.75rem 1.25rem', fontWeight: 600 }}>{r.visit_date}</td>
-                      <td style={{ padding: '0.75rem 1.25rem' }}>{Number(r.visitors).toLocaleString()}</td>
-                      <td style={{ padding: '0.75rem 1.25rem' }}>{Number(r.page_views).toLocaleString()}</td>
-                      <td style={{ padding: '0.75rem 1.25rem' }}>{Number(r.desktop_cnt).toLocaleString()}</td>
-                      <td style={{ padding: '0.75rem 1.25rem' }}>{Number(r.mobile_cnt).toLocaleString()}</td>
-                      <td style={{ padding: '0.75rem 1.25rem', fontFamily: 'monospace' }}>{r.top_page || '/'}</td>
+                </thead>
+                <tbody>
+                  {dailyReports.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} style={{ padding: '1.25rem', textAlign: 'center', color: 'var(--admin-text-muted, #94a3b8)' }}>
+                        No report data available.
+                      </td>
                     </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
+                  ) : (
+                    dailyReports.map((r) => (
+                      <tr key={r.visit_date} style={{ borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.08))' }}>
+                        <td style={{ padding: '0.75rem 1.25rem', fontWeight: 600 }}>{formatDDMMYYYY(r.visit_date)}</td>
+                        <td style={{ padding: '0.75rem 1.25rem' }}>{Number(r.visitors).toLocaleString()}</td>
+                        <td style={{ padding: '0.75rem 1.25rem' }}>{Number(r.page_views).toLocaleString()}</td>
+                        <td style={{ padding: '0.75rem 1.25rem' }}>{Number(r.desktop_cnt).toLocaleString()}</td>
+                        <td style={{ padding: '0.75rem 1.25rem' }}>{Number(r.mobile_cnt).toLocaleString()}</td>
+                        <td style={{ padding: '0.75rem 1.25rem', fontFamily: 'monospace' }}>{r.top_page || '/'}</td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
         </div>
       )}
 
@@ -921,63 +957,188 @@ export const VisitorAnalyticsView: React.FC = () => {
           alignItems: 'start'
         }}
       >
-      {/* Pages Log Table */}
-      {subTab !== 'countries' && subTab !== 'devices' && subTab !== 'reports' && (activeSection === 'all' || activeSection === 'pages') && (
-      <div style={{ width: '100%', order: subTab === 'dashboard' && activeSection === 'all' ? 2 : undefined, borderRadius: '12px', background: 'var(--admin-card-bg, rgba(15,23,42,0.7))', border: '1px solid var(--admin-border, rgba(148,163,184,0.16))', overflow: 'hidden' }}>
-        <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--admin-text-primary, #f8fafc)' }}>
-            Pages Log ({pages.length})
-          </h3>
-          {selectedPage && (
-            <button
-              onClick={() => setSelectedPage(null)}
-              style={{ fontSize: '0.8rem', color: '#67C84A', background: 'transparent', border: 'none', cursor: 'pointer' }}
-            >
-              Clear page filter ({selectedPage})
-            </button>
-          )}
-        </div>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
-            <thead>
-              <tr style={{ textAlign: 'left', color: 'var(--admin-text-muted, #94a3b8)', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))' }}>
-                <th style={{ padding: '0.65rem 0.85rem' }}>Page URL</th>
-                <th style={{ padding: '0.65rem 0.85rem' }}>Page Views</th>
-                <th style={{ padding: '0.65rem 0.85rem' }}>Unique Visitors</th>
-                {!(subTab === 'dashboard' && activeSection === 'all') && (
-                  <>
-                    <th style={{ padding: '0.65rem 0.85rem' }}>Avg. Time on Page</th>
-                    <th style={{ padding: '0.65rem 0.85rem' }}>Actions</th>
-                  </>
-                )}
-              </tr>
-            </thead>
-            <tbody>
-              {pages.length === 0 ? (
-                <tr>
-                  <td colSpan={subTab === 'dashboard' && activeSection === 'all' ? 3 : 5} style={{ padding: '1.25rem', textAlign: 'center', color: 'var(--admin-text-muted, #94a3b8)' }}>
-                    {loading ? 'Loading page stats...' : 'No page views recorded in this range.'}
-                  </td>
-                </tr>
-              ) : (
-                pages.slice((pagesPage - 1) * PAGE_SIZE, pagesPage * PAGE_SIZE).map((p) => (
-                  <tr key={p.page_path} style={{ borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.08))' }}>
-                    <td style={{ padding: '0.65rem 0.85rem', fontFamily: 'monospace', color: 'var(--admin-text-primary, #e2e8f0)' }}>{p.page_path}</td>
-                    <td style={{ padding: '0.65rem 0.85rem', fontWeight: 600 }}>{Number(p.page_views).toLocaleString()}</td>
-                    <td style={{ padding: '0.65rem 0.85rem' }}>{Number(p.unique_visitors).toLocaleString()}</td>
+        {/* Pages Log Table */}
+        {subTab !== 'countries' && subTab !== 'devices' && subTab !== 'reports' && (activeSection === 'all' || activeSection === 'pages') && (
+          <div style={{ width: '100%', order: subTab === 'dashboard' && activeSection === 'all' ? 2 : undefined, borderRadius: '12px', background: 'var(--admin-card-bg, rgba(15,23,42,0.7))', border: '1px solid var(--admin-border, rgba(148,163,184,0.16))', overflow: 'hidden' }}>
+            <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--admin-text-primary, #f8fafc)' }}>
+                Pages Log ({pages.length})
+              </h3>
+              {selectedPage && (
+                <button
+                  onClick={() => setSelectedPage(null)}
+                  style={{ fontSize: '0.8rem', color: '#67C84A', background: 'transparent', border: 'none', cursor: 'pointer' }}
+                >
+                  Clear page filter ({selectedPage})
+                </button>
+              )}
+            </div>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+                <thead>
+                  <tr style={{ textAlign: 'left', color: 'var(--admin-text-muted, #94a3b8)', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))' }}>
+                    <th style={{ padding: '0.65rem 0.85rem' }}>Page URL</th>
+                    <th style={{ padding: '0.65rem 0.85rem' }}>Page Views</th>
+                    <th style={{ padding: '0.65rem 0.85rem' }}>Unique Visitors</th>
                     {!(subTab === 'dashboard' && activeSection === 'all') && (
                       <>
-                        <td style={{ padding: '0.65rem 0.85rem', color: 'var(--admin-text-muted, #94a3b8)' }}>—</td>
+                        <th style={{ padding: '0.65rem 0.85rem' }}>Avg. Time on Page</th>
+                        <th style={{ padding: '0.65rem 0.85rem' }}>Actions</th>
+                      </>
+                    )}
+                  </tr>
+                </thead>
+                <tbody>
+                  {pages.length === 0 ? (
+                    <tr>
+                      <td colSpan={subTab === 'dashboard' && activeSection === 'all' ? 3 : 5} style={{ padding: '1.25rem', textAlign: 'center', color: 'var(--admin-text-muted, #94a3b8)' }}>
+                        {loading ? 'Loading page stats...' : 'No page views recorded in this range.'}
+                      </td>
+                    </tr>
+                  ) : (
+                    pages.slice((pagesPage - 1) * PAGE_SIZE, pagesPage * PAGE_SIZE).map((p) => (
+                      <tr key={p.page_path} style={{ borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.08))' }}>
+                        <td style={{ padding: '0.65rem 0.85rem', fontFamily: 'monospace', color: 'var(--admin-text-primary, #e2e8f0)' }}>{p.page_path}</td>
+                        <td style={{ padding: '0.65rem 0.85rem', fontWeight: 600 }}>{Number(p.page_views).toLocaleString()}</td>
+                        <td style={{ padding: '0.65rem 0.85rem' }}>{Number(p.unique_visitors).toLocaleString()}</td>
+                        {!(subTab === 'dashboard' && activeSection === 'all') && (
+                          <>
+                            <td style={{ padding: '0.65rem 0.85rem', color: 'var(--admin-text-muted, #94a3b8)' }}>{formatDuration(p.avg_time_secs)}</td>
+                            <td style={{ padding: '0.65rem 0.85rem' }}>
+                              <button
+                                onClick={() => {
+                                  setSelectedPage(p.page_path);
+                                  setActiveSection('visitors');
+                                }}
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '0.35rem',
+                                  padding: '0.3rem 0.65rem',
+                                  borderRadius: '6px',
+                                  border: '1px solid rgba(73,164,41,0.4)',
+                                  background: 'rgba(73,164,41,0.12)',
+                                  color: '#67C84A',
+                                  fontSize: '0.78rem',
+                                  cursor: 'pointer'
+                                }}
+                              >
+                                <Filter size={12} />
+                                View Visitors
+                              </button>
+                            </td>
+                          </>
+                        )}
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+            {pages.length > PAGE_SIZE && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1.25rem', borderTop: '1px solid var(--admin-border, rgba(148,163,184,0.16))', fontSize: '0.82rem' }}>
+                <span style={{ color: 'var(--admin-text-muted, #94a3b8)' }}>
+                  Page {pagesPage} of {Math.ceil(pages.length / PAGE_SIZE)}
+                </span>
+                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                  <button type="button" disabled={pagesPage <= 1} onClick={() => setPagesPage((p) => Math.max(1, p - 1))} style={{ padding: '0.3rem 0.7rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', background: 'transparent', color: 'var(--admin-text-primary, #e2e8f0)', cursor: pagesPage <= 1 ? 'not-allowed' : 'pointer', opacity: pagesPage <= 1 ? 0.5 : 1 }}>Prev</button>
+                  <button type="button" disabled={pagesPage >= Math.ceil(pages.length / PAGE_SIZE)} onClick={() => setPagesPage((p) => p + 1)} style={{ padding: '0.3rem 0.7rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', background: 'transparent', color: 'var(--admin-text-primary, #e2e8f0)', cursor: pagesPage >= Math.ceil(pages.length / PAGE_SIZE) ? 'not-allowed' : 'pointer', opacity: pagesPage >= Math.ceil(pages.length / PAGE_SIZE) ? 0.5 : 1 }}>Next</button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Recent Visitors Table */}
+        {subTab !== 'countries' && subTab !== 'devices' && subTab !== 'reports' && (activeSection === 'all' || activeSection === 'visitors') && (
+          <div style={{ width: '100%', order: subTab === 'dashboard' && activeSection === 'all' ? 1 : undefined, borderRadius: '12px', background: 'var(--admin-card-bg, rgba(15,23,42,0.7))', border: '1px solid var(--admin-border, rgba(148,163,184,0.16))', overflow: 'hidden' }}>
+            <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+              <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--admin-text-primary, #f8fafc)', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <span>Recent Visitors</span>
+                {selectedPage && (
+                  <span style={{ padding: '0.2rem 0.6rem', borderRadius: '6px', background: 'rgba(73,164,41,0.16)', border: '1px solid rgba(73,164,41,0.4)', color: '#67C84A', fontFamily: 'monospace', fontSize: '0.85rem' }}>
+                    {selectedPage}
+                  </span>
+                )}
+                <span>({filteredVisitors.length})</span>
+              </h3>
+              {(selectedPage || activeSection === 'visitors') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedPage(null);
+                    setSelectedDevice(null);
+                    setSelectedLocation(null);
+                    setActiveCard(null);
+                    setActiveSection('all');
+                  }}
+                  style={{
+                    padding: '0.35rem 0.75rem',
+                    borderRadius: '6px',
+                    border: '1px solid var(--admin-border, rgba(148,163,184,0.25))',
+                    background: 'transparent',
+                    color: '#67C84A',
+                    fontSize: '0.8rem',
+                    fontWeight: 600,
+                    cursor: 'pointer'
+                  }}
+                >
+                  ← Back to Pages
+                </button>
+              )}
+            </div>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+                <thead>
+                  <tr style={{ textAlign: 'left', color: 'var(--admin-text-muted, #94a3b8)', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))' }}>
+                    <th style={{ padding: '0.65rem 0.85rem' }}>IP Address</th>
+                    {!(subTab === 'dashboard' && activeSection === 'all') && <th style={{ padding: '0.65rem 0.85rem' }}>Visitor</th>}
+                    <th style={{ padding: '0.65rem 0.85rem' }}>Location</th>
+                    <th style={{ padding: '0.65rem 0.85rem' }}>Device</th>
+                    <th style={{ padding: '0.65rem 0.85rem' }}>Browser</th>
+                    {subTab === 'dashboard' && activeSection === 'all' ? (
+                      <th style={{ padding: '0.65rem 0.85rem' }}>Page</th>
+                    ) : (
+                      <>
+                        <th style={{ padding: '0.65rem 0.85rem' }}>Pages</th>
+                        <th style={{ padding: '0.65rem 0.85rem' }}>Page Views</th>
+                        <th style={{ padding: '0.65rem 0.85rem' }}>Duration</th>
+                      </>
+                    )}
+                    <th style={{ padding: '0.65rem 0.85rem' }}>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredVisitors.length === 0 ? (
+                    <tr>
+                      <td colSpan={9} style={{ padding: '1.25rem', textAlign: 'center', color: 'var(--admin-text-muted, #94a3b8)' }}>
+                        {loading ? 'Loading visitors...' : 'No visitors recorded in this range.'}
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredVisitors.slice((visitorsPage - 1) * PAGE_SIZE, visitorsPage * PAGE_SIZE).map((v) => (
+                      <tr key={v.session_id} style={{ borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.08))' }}>
+                        <td style={{ padding: '0.65rem 0.85rem', fontFamily: 'monospace', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={v.ip_address}>{v.ip_address}</td>
+                        {!(subTab === 'dashboard' && activeSection === 'all') && (
+                          <td style={{ padding: '0.65rem 0.85rem', fontFamily: 'monospace', color: '#67C84A' }}>{v.short_id || '—'}</td>
+                        )}
+                        <td style={{ padding: '0.65rem 0.85rem', whiteSpace: 'nowrap' }}>{v.location}</td>
+                        <td style={{ padding: '0.65rem 0.85rem' }}>{v.device}</td>
+                        <td style={{ padding: '0.65rem 0.85rem' }}>{v.browser}</td>
+                        {subTab === 'dashboard' && activeSection === 'all' ? (
+                          <td style={{ padding: '0.65rem 0.85rem', fontFamily: 'monospace', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={v.page}>{v.page}</td>
+                        ) : (
+                          <>
+                            <td style={{ padding: '0.65rem 0.85rem' }}>{v.pages_count ?? 1}</td>
+                            <td style={{ padding: '0.65rem 0.85rem' }}>{v.page_views ?? 1}</td>
+                            <td style={{ padding: '0.65rem 0.85rem', whiteSpace: 'nowrap' }}>{formatDuration(v.duration_secs)}</td>
+                          </>
+                        )}
                         <td style={{ padding: '0.65rem 0.85rem' }}>
                           <button
-                            onClick={() => {
-                              setSelectedPage(p.page_path);
-                              setActiveSection('visitors');
-                            }}
+                            type="button"
+                            onClick={() => openJourney(v.visitor_id || v.ip_address)}
                             style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.35rem',
                               padding: '0.3rem 0.65rem',
                               borderRadius: '6px',
                               border: '1px solid rgba(73,164,41,0.4)',
@@ -987,171 +1148,46 @@ export const VisitorAnalyticsView: React.FC = () => {
                               cursor: 'pointer'
                             }}
                           >
-                            <Filter size={12} />
-                            View Visitors
+                            View Journey
                           </button>
                         </td>
-                      </>
-                    )}
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-        {pages.length > PAGE_SIZE && (
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1.25rem', borderTop: '1px solid var(--admin-border, rgba(148,163,184,0.16))', fontSize: '0.82rem' }}>
-            <span style={{ color: 'var(--admin-text-muted, #94a3b8)' }}>
-              Page {pagesPage} of {Math.ceil(pages.length / PAGE_SIZE)}
-            </span>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button type="button" disabled={pagesPage <= 1} onClick={() => setPagesPage((p) => Math.max(1, p - 1))} style={{ padding: '0.3rem 0.7rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', background: 'transparent', color: 'var(--admin-text-primary, #e2e8f0)', cursor: pagesPage <= 1 ? 'not-allowed' : 'pointer', opacity: pagesPage <= 1 ? 0.5 : 1 }}>Prev</button>
-              <button type="button" disabled={pagesPage >= Math.ceil(pages.length / PAGE_SIZE)} onClick={() => setPagesPage((p) => p + 1)} style={{ padding: '0.3rem 0.7rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', background: 'transparent', color: 'var(--admin-text-primary, #e2e8f0)', cursor: pagesPage >= Math.ceil(pages.length / PAGE_SIZE) ? 'not-allowed' : 'pointer', opacity: pagesPage >= Math.ceil(pages.length / PAGE_SIZE) ? 0.5 : 1 }}>Next</button>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
             </div>
-          </div>
-        )}
-      </div>
-      )}
-
-      {/* Recent Visitors Table */}
-      {subTab !== 'countries' && subTab !== 'devices' && subTab !== 'reports' && (activeSection === 'all' || activeSection === 'visitors') && (
-      <div style={{ width: '100%', order: subTab === 'dashboard' && activeSection === 'all' ? 1 : undefined, borderRadius: '12px', background: 'var(--admin-card-bg, rgba(15,23,42,0.7))', border: '1px solid var(--admin-border, rgba(148,163,184,0.16))', overflow: 'hidden' }}>
-        <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-          <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--admin-text-primary, #f8fafc)', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <span>Recent Visitors</span>
-            {selectedPage && (
-              <span style={{ padding: '0.2rem 0.6rem', borderRadius: '6px', background: 'rgba(73,164,41,0.16)', border: '1px solid rgba(73,164,41,0.4)', color: '#67C84A', fontFamily: 'monospace', fontSize: '0.85rem' }}>
-                {selectedPage}
-              </span>
+            {filteredVisitors.length > PAGE_SIZE && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1.25rem', borderTop: '1px solid var(--admin-border, rgba(148,163,184,0.16))', fontSize: '0.82rem' }}>
+                <span style={{ color: 'var(--admin-text-muted, #94a3b8)' }}>
+                  Page {visitorsPage} of {Math.ceil(filteredVisitors.length / PAGE_SIZE)}
+                </span>
+                <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                  <button type="button" disabled={visitorsPage <= 1} onClick={() => setVisitorsPage((p) => Math.max(1, p - 1))} style={{ padding: '0.3rem 0.65rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', background: 'transparent', color: 'var(--admin-text-primary, #e2e8f0)', cursor: visitorsPage <= 1 ? 'not-allowed' : 'pointer', opacity: visitorsPage <= 1 ? 0.5 : 1 }}>Prev</button>
+                  {Array.from({ length: Math.ceil(filteredVisitors.length / PAGE_SIZE) }, (_, idx) => idx + 1).map((num) => (
+                    <button
+                      key={num}
+                      type="button"
+                      onClick={() => setVisitorsPage(num)}
+                      style={{
+                        padding: '0.3rem 0.65rem',
+                        borderRadius: '6px',
+                        border: '1px solid var(--admin-border, rgba(148,163,184,0.25))',
+                        background: visitorsPage === num ? '#3E8F2A' : 'transparent',
+                        color: visitorsPage === num ? '#ffffff' : 'var(--admin-text-primary, #e2e8f0)',
+                        fontWeight: visitorsPage === num ? 700 : 400,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {num}
+                    </button>
+                  ))}
+                  <button type="button" disabled={visitorsPage >= Math.ceil(filteredVisitors.length / PAGE_SIZE)} onClick={() => setVisitorsPage((p) => p + 1)} style={{ padding: '0.3rem 0.65rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', background: 'transparent', color: 'var(--admin-text-primary, #e2e8f0)', cursor: visitorsPage >= Math.ceil(filteredVisitors.length / PAGE_SIZE) ? 'not-allowed' : 'pointer', opacity: visitorsPage >= Math.ceil(filteredVisitors.length / PAGE_SIZE) ? 0.5 : 1 }}>Next</button>
+                </div>
+              </div>
             )}
-            <span>({filteredVisitors.length})</span>
-          </h3>
-          {(selectedPage || activeSection === 'visitors') && (
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedPage(null);
-                setSelectedDevice(null);
-                setSelectedLocation(null);
-                setActiveCard(null);
-                setActiveSection('all');
-              }}
-              style={{
-                padding: '0.35rem 0.75rem',
-                borderRadius: '6px',
-                border: '1px solid var(--admin-border, rgba(148,163,184,0.25))',
-                background: 'transparent',
-                color: '#67C84A',
-                fontSize: '0.8rem',
-                fontWeight: 600,
-                cursor: 'pointer'
-              }}
-            >
-              ← Back to Pages
-            </button>
-          )}
-        </div>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
-            <thead>
-              <tr style={{ textAlign: 'left', color: 'var(--admin-text-muted, #94a3b8)', borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.16))' }}>
-                <th style={{ padding: '0.65rem 0.85rem' }}>IP Address</th>
-                {!(subTab === 'dashboard' && activeSection === 'all') && <th style={{ padding: '0.65rem 0.85rem' }}>Visitor</th>}
-                <th style={{ padding: '0.65rem 0.85rem' }}>Location</th>
-                <th style={{ padding: '0.65rem 0.85rem' }}>Device</th>
-                <th style={{ padding: '0.65rem 0.85rem' }}>Browser</th>
-                {subTab === 'dashboard' && activeSection === 'all' ? (
-                  <th style={{ padding: '0.65rem 0.85rem' }}>Page</th>
-                ) : (
-                  <>
-                    <th style={{ padding: '0.65rem 0.85rem' }}>Pages</th>
-                    <th style={{ padding: '0.65rem 0.85rem' }}>Page Views</th>
-                    <th style={{ padding: '0.65rem 0.85rem' }}>Duration</th>
-                  </>
-                )}
-                <th style={{ padding: '0.65rem 0.85rem' }}>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredVisitors.length === 0 ? (
-                <tr>
-                  <td colSpan={9} style={{ padding: '1.25rem', textAlign: 'center', color: 'var(--admin-text-muted, #94a3b8)' }}>
-                    {loading ? 'Loading visitors...' : 'No visitors recorded in this range.'}
-                  </td>
-                </tr>
-              ) : (
-                filteredVisitors.slice((visitorsPage - 1) * PAGE_SIZE, visitorsPage * PAGE_SIZE).map((v) => (
-                  <tr key={v.session_id} style={{ borderBottom: '1px solid var(--admin-border, rgba(148,163,184,0.08))' }}>
-                    <td style={{ padding: '0.65rem 0.85rem', fontFamily: 'monospace', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={v.ip_address}>{v.ip_address}</td>
-                    {!(subTab === 'dashboard' && activeSection === 'all') && (
-                      <td style={{ padding: '0.65rem 0.85rem', fontFamily: 'monospace', color: '#67C84A' }}>{v.short_id || '—'}</td>
-                    )}
-                    <td style={{ padding: '0.65rem 0.85rem', whiteSpace: 'nowrap' }}>{v.location}</td>
-                    <td style={{ padding: '0.65rem 0.85rem' }}>{v.device}</td>
-                    <td style={{ padding: '0.65rem 0.85rem' }}>{v.browser}</td>
-                    {subTab === 'dashboard' && activeSection === 'all' ? (
-                      <td style={{ padding: '0.65rem 0.85rem', fontFamily: 'monospace', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={v.page}>{v.page}</td>
-                    ) : (
-                      <>
-                        <td style={{ padding: '0.65rem 0.85rem' }}>{v.pages_count ?? 1}</td>
-                        <td style={{ padding: '0.65rem 0.85rem' }}>{v.page_views ?? 1}</td>
-                        <td style={{ padding: '0.65rem 0.85rem', whiteSpace: 'nowrap' }}>{formatDuration(v.duration_secs)}</td>
-                      </>
-                    )}
-                    <td style={{ padding: '0.65rem 0.85rem' }}>
-                      <button
-                        type="button"
-                        onClick={() => openJourney(v.visitor_id || v.ip_address)}
-                        style={{
-                          padding: '0.3rem 0.65rem',
-                          borderRadius: '6px',
-                          border: '1px solid rgba(73,164,41,0.4)',
-                          background: 'rgba(73,164,41,0.12)',
-                          color: '#67C84A',
-                          fontSize: '0.78rem',
-                          cursor: 'pointer'
-                        }}
-                      >
-                        View Journey
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-        {filteredVisitors.length > PAGE_SIZE && (
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1.25rem', borderTop: '1px solid var(--admin-border, rgba(148,163,184,0.16))', fontSize: '0.82rem' }}>
-            <span style={{ color: 'var(--admin-text-muted, #94a3b8)' }}>
-              Page {visitorsPage} of {Math.ceil(filteredVisitors.length / PAGE_SIZE)}
-            </span>
-            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-              <button type="button" disabled={visitorsPage <= 1} onClick={() => setVisitorsPage((p) => Math.max(1, p - 1))} style={{ padding: '0.3rem 0.65rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', background: 'transparent', color: 'var(--admin-text-primary, #e2e8f0)', cursor: visitorsPage <= 1 ? 'not-allowed' : 'pointer', opacity: visitorsPage <= 1 ? 0.5 : 1 }}>Prev</button>
-              {Array.from({ length: Math.ceil(filteredVisitors.length / PAGE_SIZE) }, (_, idx) => idx + 1).map((num) => (
-                <button
-                  key={num}
-                  type="button"
-                  onClick={() => setVisitorsPage(num)}
-                  style={{
-                    padding: '0.3rem 0.65rem',
-                    borderRadius: '6px',
-                    border: '1px solid var(--admin-border, rgba(148,163,184,0.25))',
-                    background: visitorsPage === num ? '#3E8F2A' : 'transparent',
-                    color: visitorsPage === num ? '#ffffff' : 'var(--admin-text-primary, #e2e8f0)',
-                    fontWeight: visitorsPage === num ? 700 : 400,
-                    cursor: 'pointer'
-                  }}
-                >
-                  {num}
-                </button>
-              ))}
-              <button type="button" disabled={visitorsPage >= Math.ceil(filteredVisitors.length / PAGE_SIZE)} onClick={() => setVisitorsPage((p) => p + 1)} style={{ padding: '0.3rem 0.65rem', borderRadius: '6px', border: '1px solid var(--admin-border, rgba(148,163,184,0.25))', background: 'transparent', color: 'var(--admin-text-primary, #e2e8f0)', cursor: visitorsPage >= Math.ceil(filteredVisitors.length / PAGE_SIZE) ? 'not-allowed' : 'pointer', opacity: visitorsPage >= Math.ceil(filteredVisitors.length / PAGE_SIZE) ? 0.5 : 1 }}>Next</button>
-            </div>
           </div>
         )}
-      </div>
-      )}
       </div>
 
       {/* Most Active Hours (Heatmap) & Top Events on Dashboard */}
@@ -1290,7 +1326,7 @@ export const VisitorAnalyticsView: React.FC = () => {
                       fontSize: '0.82rem'
                     }}
                   >
-                    <span style={{ color: 'var(--admin-text-muted, #94a3b8)', whiteSpace: 'nowrap' }}>{step.created_at}</span>
+                    <span style={{ color: 'var(--admin-text-muted, #94a3b8)', whiteSpace: 'nowrap' }}>{formatDDMMYYYY(step.created_at)}</span>
                     <span style={{ color: '#67C84A' }}>→</span>
                     <span style={{ fontFamily: 'monospace', color: 'var(--admin-text-primary, #e2e8f0)' }}>{step.page}</span>
                   </div>

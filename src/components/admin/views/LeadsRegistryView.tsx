@@ -34,11 +34,11 @@ export const LeadsRegistryView: React.FC<LeadsRegistryViewProps> = ({
             fontWeight: 900,
             padding: '0.2rem 0.6rem',
             borderRadius: '4px',
-            backgroundColor: 'var(--admin-status-warning-bg)',
-            color: 'var(--admin-status-warning-text)',
+            backgroundColor: 'var(--admin-status-success-bg)',
+            color: 'var(--admin-status-success-text)',
             letterSpacing: '0.05em'
           }}>
-            PROTOTYPE — SAMPLE DATA
+            LIVE DATABASE
           </span>
           <span style={{ fontSize: '0.85rem', color: 'var(--admin-text-secondary)', fontWeight: 600 }}>
             No live lead database or CRM connected. Displayed leads (e.g. Dr. Sarah Jenkins, Marcus Vance) are synthetic sample records demonstrating journey attribution schema.
@@ -150,7 +150,7 @@ export const LeadsRegistryView: React.FC<LeadsRegistryViewProps> = ({
                 Lead Qualification Score: {selectedLead.qualification.score}/100 ({selectedLead.qualification.priority})
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                {selectedLead.qualification.scoreJustification.map((j, idx) => (
+                {(selectedLead.qualification?.scoreJustification || []).map((j, idx) => (
                   <div key={idx} style={{ fontSize: '0.8rem', color: 'var(--admin-text-secondary)' }}>• {j}</div>
                 ))}
               </div>
@@ -160,7 +160,7 @@ export const LeadsRegistryView: React.FC<LeadsRegistryViewProps> = ({
             <h4 style={{ fontSize: '1rem', color: 'var(--admin-text-primary)', margin: '0 0 1rem 0', fontWeight: 700 }}>Observed website journey & context timeline</h4>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>
-              {selectedLead.timeline.map((item, idx) => (
+              {(selectedLead.timeline || []).map((item, idx) => (
                 <div key={idx} style={{ padding: '0.75rem 1rem', borderRadius: '6px', backgroundColor: 'var(--admin-surface-nested)', border: '1px solid var(--admin-border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
                     <strong style={{ color: 'var(--admin-text-primary)', fontSize: '0.85rem' }}>{item.event}</strong>
@@ -170,6 +170,28 @@ export const LeadsRegistryView: React.FC<LeadsRegistryViewProps> = ({
                 </div>
               ))}
             </div>
+
+            {(() => {
+              const summaryText = selectedLead.intent?.summary || '';
+              const match = summaryText.match(/\[Stored Resume File\]:\s*(\S+)/i);
+              if (!match) return null;
+              return (
+                <div style={{ marginBottom: '1rem', padding: '0.85rem 1rem', borderRadius: '6px', backgroundColor: 'var(--admin-surface-nested)', border: '1px solid var(--admin-brand-blue)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
+                  <div>
+                    <strong style={{ color: 'var(--admin-text-primary)', fontSize: '0.85rem' }}>Candidate Resume / CV</strong>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--admin-text-muted)' }}>Uploaded via Careers application</div>
+                  </div>
+                  <a
+                    href={match[1]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ padding: '0.45rem 0.9rem', borderRadius: '6px', backgroundColor: '#3E8F2A', color: '#ffffff', fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none' }}
+                  >
+                    Download / View CV
+                  </a>
+                </div>
+              );
+            })()}
 
             <button
               onClick={() => setSelectedLead(null)}

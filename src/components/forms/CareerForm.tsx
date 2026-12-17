@@ -157,11 +157,51 @@ export const CareerForm: React.FC<CareerFormProps> = ({
     setErrorMsg('');
     setResumeError('');
 
-    // Require resume file or LinkedIn URL
-    if (!resumeFile && !formData.linkedin_url) {
-      setResumeError('Please upload your resume file (PDF, DOC, DOCX) or provide your LinkedIn profile URL.');
+    // Validate full name (at least 2 characters, letters only)
+    if (!/^[A-Za-z\s.]{2,}$/.test(formData.contact_name.trim())) {
+      setStatus('error');
+      setErrorMsg('Full name must be at least 2 characters (letters only).');
+      isSubmittingRef.current = false;
+      return;
+    }
+
+    // Validate mobile number (10 digits starting with 6-9, allowing optional +91/91/0 prefix)
+    const rawDigits = formData.phone.replace(/[\s\-()]/g, '').replace(/^(\+91|91|0)/, '');
+    if (!/^[6-9]\d{9}$/.test(rawDigits)) {
+      setStatus('error');
+      setErrorMsg('First digit must be 6–9 for a valid 10-digit mobile number.');
+      isSubmittingRef.current = false;
+      return;
+    }
+
+    // Validate current city/location (at least 2 characters)
+    if (formData.location.trim().length < 2) {
+      setStatus('error');
+      setErrorMsg('Current location must be at least 2 characters.');
+      isSubmittingRef.current = false;
+      return;
+    }
+
+    // Require resume file
+    if (!resumeFile) {
+      setResumeError('Please upload your resume file (PDF, DOC, DOCX) to submit your application.');
       setStatus('error');
       setErrorMsg('Please upload your resume document to proceed with your application.');
+      isSubmittingRef.current = false;
+      return;
+    }
+
+    // Validate summary / cover note length (min 20, max 1000 characters)
+    const summaryLen = formData.summary_message.trim().length;
+    if (summaryLen < 20) {
+      setStatus('error');
+      setErrorMsg("Please write at least 20 characters explaining why you're a great fit.");
+      isSubmittingRef.current = false;
+      return;
+    }
+    if (summaryLen > 1000) {
+      setStatus('error');
+      setErrorMsg('Summary must be under 1000 characters.');
       isSubmittingRef.current = false;
       return;
     }
@@ -233,11 +273,7 @@ ${formData.resume_text ? `\nResume/Key Experience:\n${formData.resume_text}` : '
       const result = await submitEnterpriseForm(payload);
 
       if (result.success) {
-        setStatus('success');
-        setLeadId(result.lead_id || '');
-        if (onSuccess) onSuccess();
-
-        // Also sync application to CIMS (non-blocking, preserves existing email flow)
+        // Sync application to CIMS before showing success confirmation
         try {
           const cimsForm = new FormData();
           cimsForm.append('name', formData.contact_name);
@@ -246,6 +282,10 @@ ${formData.resume_text ? `\nResume/Key Experience:\n${formData.resume_text}` : '
           cimsForm.append('location', formData.location || '');
           cimsForm.append('experience_years', formData.experience_years || '');
           cimsForm.append('notice_period', formData.notice_period || '');
+          cimsForm.append('current_designation', formData.current_role || formData.current_company || '');
+          cimsForm.append('current_company', formData.current_company || '');
+          cimsForm.append('summary_message', formData.summary_message || '');
+          cimsForm.append('cover_note', formData.summary_message || '');
           cimsForm.append('linkedin_url', formData.linkedin_url || '');
           cimsForm.append('portfolio_url', formData.portfolio_url || '');
           cimsForm.append('department', isJobApp ? (job?.department || formData.primary_discipline) : formData.primary_discipline);
@@ -259,10 +299,14 @@ ${formData.resume_text ? `\nResume/Key Experience:\n${formData.resume_text}` : '
             const blob = new Blob([bytes], { type: resumeFile.type || 'application/pdf' });
             cimsForm.append('resume', blob, resumeFile.name);
           }
-          submitCimsApplication(cimsForm).catch(() => {});
+          await submitCimsApplication(cimsForm);
         } catch {
-          // Non-blocking
+          // Non-blocking if CIMS is unreachable
         }
+
+        setStatus('success');
+        setLeadId(result.lead_id || '');
+        if (onSuccess) onSuccess();
       } else {
         isSubmittingRef.current = false;
         setStatus('error');
