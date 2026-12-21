@@ -97,14 +97,16 @@ if ($method === 'POST' && ($action === 'login' || empty($action))) {
     session_regenerate_id(true);
 
     $nowMs = (int)(microtime(true) * 1000);
+    $userRole = $dbUser['role_id'] ?? 'SUPER_ADMIN';
+    $roleB64 = rtrim(strtr(base64_encode($userRole), '+/', '-_'), '=');
     $signingSecret = AuthHelper::getSigningSecret();
-    $signature = hash_hmac('sha256', "admin|{$nowMs}|hexalearn_admin", $signingSecret);
-    $token = "hl_sec_{$signature}_{$nowMs}";
+    $signature = hash_hmac('sha256', "admin|{$nowMs}|{$userRole}", $signingSecret);
+    $token = "hl_sec_{$signature}_{$nowMs}_{$roleB64}";
 
     $_SESSION['hl_admin_authenticated'] = true;
     $_SESSION['hl_admin_user'] = $dbUser['name'] ?? $canonicalUsername;
     $_SESSION['hl_admin_email'] = $dbUser['email'] ?? $canonicalEmail;
-    $_SESSION['hl_admin_role'] = $dbUser['role_id'] ?? 'SUPER_ADMIN';
+    $_SESSION['hl_admin_role'] = $userRole;
     $_SESSION['hl_admin_login_time'] = time();
     $_SESSION['hl_admin_token'] = $token;
 
@@ -123,8 +125,8 @@ if ($method === 'POST' && ($action === 'login' || empty($action))) {
         'user' => [
             'username' => $dbUser['name'] ?? $canonicalUsername,
             'email' => $dbUser['email'] ?? $canonicalEmail,
-            'displayName' => 'HexaLearn Security Administrator',
-            'role' => $dbUser['role_id'] ?? 'SUPER_ADMIN',
+            'displayName' => $userRole === 'SEO_TEAM' ? 'HexaLearn SEO Team' : 'HexaLearn Security Administrator',
+            'role' => $userRole,
             'token' => $token,
             'loginTimestamp' => $nowMs,
             'sessionExpiresAt' => $nowMs + (12 * 3600 * 1000)

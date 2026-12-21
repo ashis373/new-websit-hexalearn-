@@ -95,6 +95,10 @@ export const AdminControlCenter: React.FC<AdminControlCenterProps> = ({ onNaviga
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => isAuthenticatedAdmin());
 
   const [activeTab, setActiveTab] = useState<AdminTab>(() => {
+    const authRole = getAuthenticatedAdminUser()?.role;
+    if (authRole === 'SEO_TEAM') {
+      return 'seo-studio';
+    }
     const params = new URLSearchParams(window.location.search);
     const tabParam = params.get('tab') as AdminTab;
     if (tabParam) return tabParam;
@@ -107,8 +111,17 @@ export const AdminControlCenter: React.FC<AdminControlCenterProps> = ({ onNaviga
   // Phase 3L Lead & Demand States
   const [leads, setLeads] = useState<EnterpriseLead[]>(INITIAL_LEADS);
 
+  // Phase 3K Identity, RBAC & Security States
+  const [currentRole, setCurrentRole] = useState<AdminRole>(() => getAuthenticatedAdminUser()?.role || 'SUPER_ADMIN');
+
   useEffect(() => {
-    if (!isAuthenticated) return;
+    if (currentRole === 'SEO_TEAM' && activeTab !== 'seo-studio') {
+      setActiveTab('seo-studio');
+    }
+  }, [currentRole, activeTab]);
+
+  useEffect(() => {
+    if (!isAuthenticated || currentRole === 'SEO_TEAM') return;
     let mounted = true;
     const admin = getAuthenticatedAdminUser();
     const headers: Record<string, string> = {};
@@ -161,8 +174,7 @@ export const AdminControlCenter: React.FC<AdminControlCenterProps> = ({ onNaviga
   const [opportunities] = useState<EnterpriseOpportunity[]>(INITIAL_OPPORTUNITIES);
   const [selectedLead, setSelectedLead] = useState<EnterpriseLead | null>(null);
 
-  // Phase 3K Identity, RBAC & Security States
-  const [currentRole, setCurrentRole] = useState<AdminRole>('SUPER_ADMIN');
+  // Phase 3K Identity, RBAC & Security States (initialized above)
   const [users] = useState<AdminUser[]>(INITIAL_ADMIN_USERS);
   const [securityEvents] = useState<SecurityEvent[]>(INITIAL_SECURITY_EVENTS);
   const [activeDiffItem, setActiveDiffItem] = useState<ApprovalQueueItem | null>(null);
@@ -469,7 +481,14 @@ Timestamp: ${new Date().toISOString()}
   if (!isAuthenticated) {
     return (
       <AdminLoginScreen
-        onLoginSuccess={() => setIsAuthenticated(true)}
+        onLoginSuccess={() => {
+          const authRole = getAuthenticatedAdminUser()?.role || 'SUPER_ADMIN';
+          setCurrentRole(authRole);
+          if (authRole === 'SEO_TEAM') {
+            setActiveTab('seo-studio');
+          }
+          setIsAuthenticated(true);
+        }}
         onNavigatePublic={onNavigatePublic}
       />
     );

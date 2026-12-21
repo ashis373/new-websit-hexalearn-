@@ -30,6 +30,7 @@ import {
   LogOut
 } from 'lucide-react';
 import { AdminRole } from '../../data/identityAccess';
+import { getAuthenticatedAdminUser } from '../../services/adminAuth';
 
 export type AdminThemePreference = 'light' | 'dark' | 'system';
 
@@ -146,7 +147,39 @@ export const AdminShell: React.FC<AdminShellProps> = ({
 
           {/* Navigation Links Grouped by Clean Business Architecture */}
           <div style={{ padding: '1.25rem 0.75rem', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-
+            {currentRole === 'SEO_TEAM' ? (
+              <>
+                <div style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--admin-text-dim)', textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0.4rem 0.75rem 0.25rem' }}>
+                  SEO OPERATIONS
+                </div>
+                <button
+                  onClick={() => setActiveTab('seo-studio')}
+                  style={{
+                    width: '100%',
+                    padding: '0.6rem 0.75rem',
+                    borderRadius: '6px',
+                    backgroundColor: activeTab === 'seo-studio' ? (effectiveTheme === 'dark' ? 'rgba(0, 69, 147, 0.3)' : 'rgba(0, 69, 147, 0.1)') : 'transparent',
+                    border: activeTab === 'seo-studio' ? '1px solid var(--admin-brand-blue)' : '1px solid transparent',
+                    color: activeTab === 'seo-studio' ? 'var(--admin-text-primary)' : 'var(--admin-text-muted)',
+                    fontSize: '0.82rem',
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                    <Search size={15} color="var(--admin-brand-cyan)" />
+                    <span>SEO Management Studio</span>
+                  </div>
+                  <span style={{ fontSize: '0.62rem', fontWeight: 900, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-success-bg)', color: 'var(--admin-status-success-text)' }}>
+                    LIVE
+                  </span>
+                </button>
+              </>
+            ) : (
+              <>
             {/* GROUP 1: CONTROL CENTER */}
             <div style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--admin-text-dim)', textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0.4rem 0.75rem 0.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span>CONTROL CENTER</span>
@@ -539,8 +572,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({
                 <Search size={15} color={activeTab === 'seo-studio' ? 'var(--admin-brand-cyan)' : 'var(--admin-text-dim)'} />
                 <span>SEO Management Studio</span>
               </div>
-              <span style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-surface-subtle)', color: 'var(--admin-text-dim)' }}>
-                REF
+              <span style={{ fontSize: '0.62rem', fontWeight: 900, padding: '0.1rem 0.35rem', borderRadius: '3px', backgroundColor: 'var(--admin-status-success-bg)', color: 'var(--admin-status-success-text)' }}>
+                LIVE
               </span>
             </button>
 
@@ -679,12 +712,15 @@ export const AdminShell: React.FC<AdminShellProps> = ({
                 LIVE
               </span>
             </button>
+              </>
+            )}
           </div>
         </div>
 
         {/* Footer info, Role Simulator & Theme Switcher */}
         <div style={{ padding: '1rem', borderTop: '1px solid var(--admin-border)' }}>
-          {/* Active Role Switcher */}
+          {/* Active Role Switcher (hidden for locked SEO_TEAM accounts) */}
+          {getAuthenticatedAdminUser()?.role !== 'SEO_TEAM' && (
           <div style={{ marginBottom: '0.75rem' }}>
             <div style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--admin-text-dim)', textTransform: 'uppercase', marginBottom: '0.35rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span>RBAC ROLE SIMULATOR</span>
@@ -707,10 +743,12 @@ export const AdminShell: React.FC<AdminShellProps> = ({
               <option value="SUPER_ADMIN">Super administrator</option>
               <option value="EXECUTIVE_ADMIN">Executive administrator</option>
               <option value="CONTENT_MANAGER">Content manager</option>
+              <option value="SEO_TEAM">SEO Team</option>
               <option value="QA_RELEASE_MANAGER">QA & release manager</option>
               <option value="AUDITOR_VIEWER">Auditor/viewer (Read only)</option>
             </select>
           </div>
+          )}
 
           {/* Theme Switcher */}
           <div style={{ display: 'flex', backgroundColor: 'var(--admin-surface-subtle)', padding: '0.2rem', borderRadius: '6px', border: '1px solid var(--admin-border)', marginBottom: '0.75rem' }}>

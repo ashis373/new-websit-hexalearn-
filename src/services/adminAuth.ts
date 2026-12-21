@@ -8,12 +8,13 @@
  * - Session token cryptographically signed and validated via server HMAC-SHA256
  */
 import { getApiCandidateUrls } from './urlHelper';
+import { AdminRole } from '../data/identityAccess';
 
 export interface AuthenticatedUser {
   username: string;
   email: string;
   displayName: string;
-  role: 'SUPER_ADMIN';
+  role: AdminRole;
   token: string;
   loginTimestamp: number;
   sessionExpiresAt: number;
@@ -96,7 +97,18 @@ export const isAuthenticatedAdmin = (): boolean => {
       return false;
     }
 
-    return session.role === 'SUPER_ADMIN' && !!session.token;
+    const allowedRoles: string[] = [
+      'SUPER_ADMIN',
+      'EXECUTIVE_ADMIN',
+      'CONTENT_MANAGER',
+      'BRAND_MANAGER',
+      'SEO_MANAGER',
+      'SEO_TEAM',
+      'QA_RELEASE_MANAGER',
+      'DEVELOPER',
+      'AUDITOR_VIEWER'
+    ];
+    return allowedRoles.includes(session.role) && !!session.token;
   } catch {
     logoutAdmin();
     return false;

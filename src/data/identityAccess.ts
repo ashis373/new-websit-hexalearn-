@@ -4,6 +4,7 @@ export type AdminRole =
   | 'CONTENT_MANAGER' 
   | 'BRAND_MANAGER' 
   | 'SEO_MANAGER' 
+  | 'SEO_TEAM'
   | 'QA_RELEASE_MANAGER' 
   | 'DEVELOPER' 
   | 'AUDITOR_VIEWER';

@@ -9,10 +9,17 @@
  * 4. Safe Dynamic Route Fallback (strictly route-specific, NEVER homepage)
  */
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { getRouteSEOFallback, CanonicalSEORecord } from '../data/seoRegistry';
 import { BusinessFactMap, FALLBACK_BUSINESS_FACTS } from '../data/businessFactsFallback';
 import { interpolateBusinessFacts } from './businessFacts';
+import { getApiUrl } from './urlHelper';
+
+export interface BotDirectiveEntry {
+  name: string;
+  enabled: boolean;
+  content: string;
+}
 
 export interface PageSEOPayload {
   title: string;
@@ -29,7 +36,9 @@ export interface PageSEOPayload {
   twitterImage?: string;
   robots?: string;
   googlebot?: string;
+  botDirectives?: BotDirectiveEntry[];
   schema?: Record<string, any>;
+  localBusinessSchema?: Record<string, any> | null;
   environment: 'development' | 'production';
   isDevelopmentBlocked: boolean;
 }
@@ -43,22 +52,18 @@ export interface SEOEnvironmentConfig {
 
 /**
  * Enterprise Environment Configuration
- * Production default with automatic development staging detection
+ * Always respects admin-configured robots/indexability directives.
  */
 export const isDevEnvironment = (): boolean => {
-  if (typeof window !== 'undefined') {
-    return window.location.pathname.startsWith('/dev/website-transformation');
-  }
   return false;
 };
 
 export const getSeoEnvironmentConfig = (): SEOEnvironmentConfig => {
-  const isDev = isDevEnvironment();
   return {
     siteOrigin: 'https://hexalearn.com',
-    basePath: isDev ? '/dev/website-transformation' : '',
-    environment: isDev ? 'development' : 'production',
-    globalRobotsOverride: isDev ? 'noindex, nofollow, noarchive' : undefined
+    basePath: '',
+    environment: 'production',
+    globalRobotsOverride: undefined
   };
 };
 
@@ -92,20 +97,42 @@ export function resolveCanonicalUrl(logicalRoute: string, config: SEOEnvironment
   return `${config.siteOrigin}${cleanBasePath}${norm}`;
 }
 
+let liveSeoCache: Record<string, any> | null = null;
+let globalBotsCache: BotDirectiveEntry[] = [];
+let liveSeoFetchPromise: Promise<Record<string, any>> | null = null;
+
+export async function refreshLiveSeoCache(): Promise<Record<string, any>> {
+  if (typeof window === 'undefined') return {};
+  liveSeoFetchPromise = fetch(getApiUrl('/backend/api/seo.php?action=published_map'))
+    .then((r) => r.json())
+    .then((json) => {
+      if (json && json.success) {
+        if (Array.isArray(json.global_bots)) {
+          globalBotsCache = json.global_bots;
+        }
+        if (json.data && typeof json.data === 'object') {
+          liveSeoCache = json.data;
+          return liveSeoCache!;
+        }
+      }
+      return liveSeoCache || {};
+    })
+    .catch(() => liveSeoCache || {});
+  return liveSeoFetchPromise;
+}
+
+function getLiveSeoCache(): Promise<Record<string, any>> {
+  if (liveSeoCache) return Promise.resolve(liveSeoCache);
+  if (liveSeoFetchPromise) return liveSeoFetchPromise;
+  return refreshLiveSeoCache();
+}
+
 /**
- * Retrieve Admin Override (if published in live browser store)
+ * Retrieve Admin Override (from MySQL live cache)
  */
 function getAdminPublishedOverride(route: string): (Partial<CanonicalSEORecord> & Record<string, any>) | null {
-  try {
-    const raw = localStorage.getItem('hexalearn_admin_seo_store');
-    if (raw) {
-      const store = JSON.parse(raw);
-      if (store && store[route] && store[route].status === 'PUBLISHED') {
-        return store[route];
-      }
-    }
-  } catch (e) {
-    // Graceful fallback
+  if (liveSeoCache && liveSeoCache[route] && liveSeoCache[route].status === 'PUBLISHED') {
+    return liveSeoCache[route];
   }
   return null;
 }
@@ -136,15 +163,20 @@ export function resolveRouteSEO(
   const title = fmt(adminOverride?.defaultTitle || adminOverride?.meta_title || fallback.defaultTitle);
   const description = fmt(adminOverride?.defaultDescription || adminOverride?.meta_description || fallback.defaultDescription);
   
-  // Environment-aware canonical resolution
-  const logicalCanonicalPath = adminOverride?.canonicalPath || adminOverride?.canonical_url || fallback.canonicalPath;
-  const canonicalUrl = resolveCanonicalUrl(logicalCanonicalPath, activeConfig);
+  // Environment-aware canonical resolution (respects editable Dev & Prod canonical URLs from MySQL)
+  const isDev = activeConfig.environment === 'development';
+  const logicalCanonicalPath = adminOverride?.logical_canonical_route || adminOverride?.canonicalPath || fallback.canonicalPath;
+  let canonicalUrl = resolveCanonicalUrl(logicalCanonicalPath, activeConfig);
+  if (isDev && adminOverride?.dev_canonical_url) {
+    canonicalUrl = String(adminOverride.dev_canonical_url);
+  } else if (!isDev && (adminOverride?.prod_canonical_url || adminOverride?.canonical_url)) {
+    canonicalUrl = String(adminOverride.prod_canonical_url || adminOverride.canonical_url);
+  }
 
   // Environment-aware Robots Resolution
-  const isDev = activeConfig.environment === 'development';
   const adminRobots = adminOverride?.robotsDirective || adminOverride?.robots_directive || fallback.robotsDirective;
   const finalRobots = isDev ? (activeConfig.globalRobotsOverride || 'noindex, nofollow, noarchive') : (adminRobots || 'index, follow');
-  const finalGooglebot = isDev ? (activeConfig.globalRobotsOverride || 'noindex, nofollow, noarchive') : (adminOverride?.googlebotDirective || fallback.googlebotDirective || adminRobots || 'index, follow');
+  const finalGooglebot = isDev ? (activeConfig.globalRobotsOverride || 'noindex, nofollow, noarchive') : (adminOverride?.googlebot_directive || adminOverride?.googlebotDirective || adminRobots || 'index, follow');
 
   const ogTitle = fmt(adminOverride?.ogTitle || adminOverride?.og_title || title);
   const ogDescription = fmt(adminOverride?.ogDescription || adminOverride?.og_description || description);
@@ -171,7 +203,21 @@ export function resolveRouteSEO(
     }
   };
 
-  if (normRoute !== '/') {
+  let customBreadcrumb: any = null;
+  if (adminOverride?.breadcrumb_json) {
+    try {
+      const parsedBc = typeof adminOverride.breadcrumb_json === 'string'
+        ? JSON.parse(adminOverride.breadcrumb_json)
+        : adminOverride.breadcrumb_json;
+      if (parsedBc && Array.isArray(parsedBc.itemListElement) && parsedBc.itemListElement.length > 0) {
+        customBreadcrumb = parsedBc;
+      }
+    } catch {}
+  }
+
+  if (customBreadcrumb) {
+    schema['breadcrumb'] = customBreadcrumb;
+  } else if (normRoute !== '/') {
     schema['breadcrumb'] = {
       '@type': 'BreadcrumbList',
       'itemListElement': [
@@ -191,12 +237,39 @@ export function resolveRouteSEO(
     };
   }
 
+  let localBusinessSchema: Record<string, any> | null = null;
+  if (adminOverride?.local_business_json) {
+    try {
+      const parsedLb = typeof adminOverride.local_business_json === 'string'
+        ? JSON.parse(adminOverride.local_business_json)
+        : adminOverride.local_business_json;
+      if (parsedLb && parsedLb.enabled !== false) {
+        const { enabled: _ignored, ...cleanLb } = parsedLb;
+        localBusinessSchema = cleanLb;
+      }
+    } catch {}
+  }
+
+  // Global bot directives apply across all 79 routes; page-level override only if explicitly enabled
+  let botDirectives: BotDirectiveEntry[] = globalBotsCache;
+  if (adminOverride?.schema_json) {
+    try {
+      const parsedExtra = typeof adminOverride.schema_json === 'string'
+        ? JSON.parse(adminOverride.schema_json)
+        : adminOverride.schema_json;
+      if (parsedExtra && parsedExtra.override_global_bots === true && Array.isArray(parsedExtra.bot_directives)) {
+        botDirectives = parsedExtra.bot_directives;
+      }
+    } catch {}
+  }
+
   return {
     title,
     description,
     canonicalUrl,
     robots: finalRobots,
     googlebot: finalGooglebot,
+    botDirectives,
     ogType: normRoute === '/' ? 'website' : 'article',
     ogTitle,
     ogDescription,
@@ -207,6 +280,7 @@ export function resolveRouteSEO(
     twitterDescription,
     twitterImage,
     schema,
+    localBusinessSchema,
     environment: activeConfig.environment,
     isDevelopmentBlocked: isDev
   };
@@ -233,12 +307,24 @@ export function applySEOToHead(config: PageSEOPayload): void {
   // 2. Meta Description
   setMeta('name', 'description', config.description);
 
-  // 3. Robots & Googlebot (Enforces global development noindex override)
-  const defaultRobots = config.environment === 'development' ? 'noindex, nofollow, noarchive' : 'index, follow';
+  // 3. Robots & Googlebot (Always preserved, never removed)
+  const defaultRobots = 'index, follow';
   const robotsVal = config.robots || defaultRobots;
   const googlebotVal = config.googlebot || robotsVal;
   setMeta('name', 'robots', robotsVal);
   setMeta('name', 'googlebot', googlebotVal);
+
+  // 3b. Optional Additional Bot Directives (only modify/remove if explicitly configured in Global/Page Bot Settings)
+  const configuredBots = config.botDirectives || [];
+  for (const bot of configuredBots) {
+    if (!bot.name || bot.name.toLowerCase() === 'robots' || bot.name.toLowerCase() === 'googlebot') continue;
+    if (bot.enabled) {
+      setMeta('name', bot.name, bot.content || robotsVal);
+    } else {
+      const existingEl = document.querySelector(`meta[name="${bot.name}"]`);
+      if (existingEl) existingEl.remove();
+    }
+  }
 
   // 4. Canonical
   let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -282,17 +368,44 @@ export function applySEOToHead(config: PageSEOPayload): void {
   } else if (schemaScript) {
     schemaScript.remove();
   }
+
+  // 8. LocalBusiness JSON-LD (if enabled for this route)
+  const localBizId = 'local-business-json-ld';
+  let localBizScript = document.getElementById(localBizId) as HTMLScriptElement | null;
+  if (config.localBusinessSchema) {
+    if (!localBizScript) {
+      localBizScript = document.createElement('script');
+      localBizScript.id = localBizId;
+      localBizScript.type = 'application/ld+json';
+      document.head.appendChild(localBizScript);
+    }
+    localBizScript.textContent = JSON.stringify(config.localBusinessSchema, null, 2);
+  } else if (localBizScript) {
+    localBizScript.remove();
+  }
 }
 
 /**
  * Universal Route-Aware SEO React Hook
- * Automatically applies resolved route SEO on mount or route transition
+ * Automatically applies resolved route SEO on mount or route transition and syncs with MySQL
  */
 export function useRouteSEO(currentRoute: string, facts?: BusinessFactMap) {
+  const [cacheVersion, setCacheVersion] = useState(0);
+
+  useEffect(() => {
+    let mounted = true;
+    getLiveSeoCache().then(() => {
+      if (mounted) setCacheVersion((v) => v + 1);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, [currentRoute]);
+
   useEffect(() => {
     const config = resolveRouteSEO(currentRoute, undefined, facts);
     applySEOToHead(config);
-  }, [currentRoute, facts]);
+  }, [currentRoute, facts, cacheVersion]);
 }
 
 /**

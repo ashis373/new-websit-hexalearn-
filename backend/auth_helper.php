@@ -108,12 +108,25 @@ class AuthHelper {
         return null;
     }
 
+    private static ?string $resolvedRole = null;
+
+    public static function getCurrentRole(): string {
+        if (!empty(self::$resolvedRole)) {
+            return self::$resolvedRole;
+        }
+        if (!empty($_SESSION['hl_admin_role'])) {
+            return (string)$_SESSION['hl_admin_role'];
+        }
+        return 'SUPER_ADMIN';
+    }
+
     /**
      * Deterministic validation of administrative credentials or session token
      */
     public static function checkAdminAuth(): bool {
         // 1. Check active PHP session
         if (!empty($_SESSION['hl_admin_authenticated']) && $_SESSION['hl_admin_authenticated'] === true) {
+            self::$resolvedRole = $_SESSION['hl_admin_role'] ?? 'SUPER_ADMIN';
             return true;
         }
 
@@ -127,10 +140,11 @@ class AuthHelper {
             // Check server environment token if configured
             $configuredToken = getenv('ADMIN_API_TOKEN');
             if (!empty($configuredToken) && hash_equals($configuredToken, $token)) {
+                self::$resolvedRole = 'SUPER_ADMIN';
                 return true;
             }
 
-            // Validate against cryptographically signed session format (hl_sec_<hmac>_<timestamp>)
+            // Validate against cryptographically signed session format (hl_sec_<hmac>_<timestamp>[_<roleB64>])
             if (str_starts_with($token, 'hl_sec_')) {
                 $parts = explode('_', $token);
                 if (count($parts) >= 4) {
@@ -140,9 +154,22 @@ class AuthHelper {
                     $now = (int)(microtime(true) * 1000);
                     if ($now - $timestamp <= $maxAge && $timestamp > 0) {
                         $secret = self::getSigningSecret();
-                        $expectedSig = hash_hmac('sha256', "admin|{$timestamp}|hexalearn_admin", $secret);
-                        if (hash_equals($expectedSig, $sig)) {
-                            return true;
+                        if (count($parts) >= 5 && !empty($parts[4])) {
+                            $roleB64 = $parts[4];
+                            $padded = strtr($roleB64, '-_', '+/') . str_repeat('=', (4 - strlen($roleB64) % 4) % 4);
+                            $role = base64_decode($padded, true) ?: 'SUPER_ADMIN';
+                            $expectedSig = hash_hmac('sha256', "admin|{$timestamp}|{$role}", $secret);
+                            if (hash_equals($expectedSig, $sig)) {
+                                self::$resolvedRole = $role;
+                                $_SESSION['hl_admin_role'] = $role;
+                                return true;
+                            }
+                        } else {
+                            $expectedSig = hash_hmac('sha256', "admin|{$timestamp}|hexalearn_admin", $secret);
+                            if (hash_equals($expectedSig, $sig)) {
+                                self::$resolvedRole = 'SUPER_ADMIN';
+                                return true;
+                            }
                         }
                     }
                 }
@@ -155,9 +182,9 @@ class AuthHelper {
 
     /**
      * Enforces fail-closed administrative authorization
-     * Halts request execution with HTTP 401 if unauthorized
+     * Halts request execution with HTTP 401 if unauthorized, or HTTP 403 if role is restricted
      */
-    public static function requireAdminAuth(string $actionDescription = 'administrative operation'): void {
+    public static function requireAdminAuth(string $actionDescription = 'administrative operation', array $allowedRoles = []): void {
         if (!self::checkAdminAuth()) {
             http_response_code(401);
             header('Content-Type: application/json; charset=utf-8');
@@ -165,6 +192,30 @@ class AuthHelper {
                 'success' => false,
                 'error' => "Unauthorized: Authentication required to perform {$actionDescription}.",
                 'code' => 'AUTH_REQUIRED'
+            ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+            exit;
+        }
+
+        $role = self::getCurrentRole();
+        $script = basename($_SERVER['SCRIPT_NAME'] ?? '');
+        if ($role === 'SEO_TEAM' && $script !== 'seo.php' && !in_array('SEO_TEAM', $allowedRoles, true)) {
+            http_response_code(403);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode([
+                'success' => false,
+                'error' => "Forbidden: SEO_TEAM role is restricted exclusively to SEO Management Studio.",
+                'code' => 'ROLE_FORBIDDEN'
+            ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+            exit;
+        }
+
+        if (!empty($allowedRoles) && !in_array($role, $allowedRoles, true)) {
+            http_response_code(403);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode([
+                'success' => false,
+                'error' => "Forbidden: Role {$role} is not permitted to perform {$actionDescription}.",
+                'code' => 'ROLE_FORBIDDEN'
             ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
             exit;
         }
