@@ -26,9 +26,7 @@ The HexaLearn Digital Experience Operating System unites public-facing brand pos
                                    │
                    GA4 / CRM / Database / Storage
                    Identity / CI-CD / Monitoring
-```
 
----
 
 ## 2. Public Experience Architecture (Phases 3A – 3D) — PERMANENTLY FROZEN
 

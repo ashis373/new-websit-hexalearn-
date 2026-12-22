@@ -155,7 +155,7 @@ export const SeoManagementView: React.FC<SeoManagementViewProps> = ({ onSaveSEO 
 
     let parsedLocalBiz: LocalBusinessConfig = {
       ...DEFAULT_LOCAL_BUSINESS,
-      enabled: row.page_route === '/' || row.page_route === '/contact'
+      enabled: row.page_route === '/' || row.page_route === '/contact' || row.page_route === '/why-hexalearn'
     };
     if (row.local_business_json) {
       try {
@@ -243,7 +243,7 @@ export const SeoManagementView: React.FC<SeoManagementViewProps> = ({ onSaveSEO 
       breadcrumbItems: buildDefaultBreadcrumbs(base.route, base.pageName),
       localBusiness: {
         ...DEFAULT_LOCAL_BUSINESS,
-        enabled: base.route === '/' || base.route === '/contact'
+        enabled: base.route === '/' || base.route === '/contact' || base.route === '/why-hexalearn'
       },
       overrideGlobalBots: false,
       botDirectives: DEFAULT_BOT_DIRECTIVES.map(b => ({ ...b }))
@@ -1473,7 +1473,7 @@ export const SeoManagementView: React.FC<SeoManagementViewProps> = ({ onSaveSEO 
                 <label style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--admin-text-primary, #1e293b)', display: 'block', marginBottom: '0.35rem' }}>Social share image URL (1200x630)</label>
                 <input
                   type="text"
-                  value={formData.ogImage || 'https://hexalearn.com/wp-content/uploads/2022/05/socia_poster.jpg'}
+                  value={formData.ogImage || 'https://hexalearn.com/live/hexalearn_solutions.png'}
                   onChange={(e) => handleChange('ogImage', e.target.value)}
                   style={{
                     width: '100%',
@@ -1956,7 +1956,7 @@ export const SeoManagementView: React.FC<SeoManagementViewProps> = ({ onSaveSEO 
             }}>
               <div style={{
                 height: '110px',
-                backgroundImage: `url(${formData.ogImage || 'https://hexalearn.com/wp-content/uploads/2022/05/socia_poster.jpg'})`,
+                backgroundImage: `url(${formData.ogImage || 'https://hexalearn.com/live/hexalearn_solutions.png'})`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center'
               }} />

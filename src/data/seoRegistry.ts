@@ -14,6 +14,7 @@ export interface CanonicalSEORecord {
   category: 'CORE' | 'COMPANY' | 'SERVICE' | 'INDUSTRY' | 'CASE_STUDY' | 'RESOURCE' | 'CAREER';
   defaultTitle: string;
   defaultDescription: string;
+  keywords?: string;
   canonicalPath: string;
   robotsDirective: string;
   googlebotDirective: string;
@@ -28,7 +29,7 @@ export interface CanonicalSEORecord {
   isIndexable: boolean;
 }
 
-const DEFAULT_OG_IMAGE = 'https://hexalearn.com/wp-content/uploads/2022/05/socia_poster.jpg';
+const DEFAULT_OG_IMAGE = 'https://hexalearn.com/live/hexalearn_solutions.png';
 
 export const CANONICAL_SEO_REGISTRY: Record<string, CanonicalSEORecord> = {
   // =========================================================================
@@ -142,15 +143,18 @@ export const CANONICAL_SEO_REGISTRY: Record<string, CanonicalSEORecord> = {
     route: '/why-hexalearn',
     pageName: 'Why HexaLearn',
     category: 'COMPANY',
-    defaultTitle: 'Why HexaLearn | Connected Enterprise Learning & Technology Partner',
-    defaultDescription: 'Discover why Fortune 500 enterprises partner with HexaLearn for zero-friction multi-disciplinary learning design, software platforms, and certified quality.',
+    defaultTitle: 'Why HexaLearn | Integrated Technology & Digital Solutions',
+    defaultDescription: 'Discover why businesses choose HexaLearn for integrated eLearning, custom software, multimedia, digital marketing, and QA solutions backed by 15+ years of expertise.',
+    keywords: 'Top 5 eLearning Company in India, Top 10 eLearning Company In India, Best eLearning Company In India, Best eLearning Websites In India, Top custom Software Development Companies',
     canonicalPath: '/why-hexalearn',
     robotsDirective: 'index, follow',
     googlebotDirective: 'index, follow',
-    ogTitle: 'Why HexaLearn | Connected Enterprise Learning & Technology Partner',
-    ogDescription: 'Discover why Fortune 500 enterprises partner with HexaLearn for zero-friction multi-disciplinary learning design, software platforms, and certified quality.',
+    ogTitle: 'Why HexaLearn | Integrated Technology & Digital Solutions',
+    ogDescription: 'Discover why businesses choose HexaLearn for integrated eLearning, custom software, multimedia, digital marketing, and QA solutions backed by 15+ years of expertise.',
     ogImage: DEFAULT_OG_IMAGE,
     twitterCard: 'summary_large_image',
+    twitterTitle: 'Why HexaLearn | Integrated Technology & Digital Solutions',
+    twitterDescription: 'Discover why businesses choose HexaLearn for integrated eLearning, custom software, multimedia, digital marketing, and QA solutions backed by 15+ years of expertise.',
     schemaType: 'WebPage',
     isIndexable: true
   },
@@ -290,8 +294,13 @@ export const CANONICAL_SEO_REGISTRY: Record<string, CanonicalSEORecord> = {
     route: '/our-expertise',
     pageName: 'Enterprise Capabilities & Expertise',
     category: 'CORE',
-    defaultTitle: 'Enterprise Capabilities & Integrated Solutions | HexaLearn',
-    defaultDescription: 'Explore HexaLearn’s 5 unified disciplines: Custom learning, Software Engineering, Multimedia, Digital Growth, and QA Quality Engineering.',
+    defaultTitle: 'Our Expertise | Learning & Digital Solutions | HexaLearn',
+    defaultDescription: "Explore HexaLearn's expertise in enterprise learning, instructional design, technology, and digital solutions to modernize operations and accelerate sustainable business growth.",
+    keywords: 'elearning company, learning and development company, software development outsourcing companies, top 5 custom software development In india, full stack software development',
+    ogTitle: 'Our Expertise | Learning & Digital Solutions | HexaLearn',
+    ogDescription: "Explore HexaLearn's expertise in enterprise learning, instructional design, technology, and digital solutions to modernize operations and drive scalable business growth.",
+    twitterTitle: 'Our Expertise | Learning & Digital Solutions | HexaLearn',
+    twitterDescription: "Explore HexaLearn's expertise in enterprise learning, instructional design, technology, and digital solutions to modernize operations and drive scalable business growth.",
     canonicalPath: '/our-expertise',
     robotsDirective: 'index, follow',
     googlebotDirective: 'index, follow',

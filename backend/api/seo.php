@@ -404,7 +404,7 @@ try {
                 $devCanon = trim((string)($item['dev_canonical_url'] ?? ('http://localhost:3000' . $pageRoute)));
                 $robots = trim((string)($item['robots_directive'] ?? 'index, follow'));
                 $googlebot = trim((string)($item['googlebot_directive'] ?? $robots));
-                $ogImage = trim((string)($item['og_image_url'] ?? 'https://hexalearn.com/wp-content/uploads/2022/05/socia_poster.jpg'));
+                $ogImage = trim((string)($item['og_image_url'] ?? 'https://hexalearn.com/live/hexalearn_solutions.png'));
                 $twitterCard = trim((string)($item['twitter_card'] ?? 'summary_large_image'));
                 $schemaType = trim((string)($item['schema_type'] ?? ($pageRoute === '/' ? 'WebSite' : 'WebPage')));
                 $isIndexable = isset($item['is_indexable']) ? (int)$item['is_indexable'] : (strpos($robots, 'noindex') === false ? 1 : 0);
@@ -646,7 +646,7 @@ try {
         $ogTitle = trim((string)($input['og_title'] ?? $metaTitle));
         $ogDesc = trim((string)($input['og_description'] ?? $metaDesc));
         $ogUrl = trim((string)($input['og_url'] ?? $canonicalUrl));
-        $ogImage = trim((string)($input['og_image_url'] ?? 'https://hexalearn.com/wp-content/uploads/2022/05/socia_poster.jpg'));
+        $ogImage = trim((string)($input['og_image_url'] ?? 'https://hexalearn.com/live/hexalearn_solutions.png'));
         $ogImageAlt = trim((string)($input['og_image_alt'] ?? $pageName));
         $twitterCard = trim((string)($input['twitter_card'] ?? 'summary_large_image'));
         $twitterTitle = trim((string)($input['twitter_title'] ?? $metaTitle));

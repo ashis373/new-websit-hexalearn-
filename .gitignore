@@ -34,3 +34,11 @@ backend/.env.*.local
 backend/.env.dev
 .env.production
 backend/.env.production
+
+# Local builds, server backups & marketing screenshots
+dist_final/
+dist_new/
+dist_release/
+marketing_screenshots/
+marketing_screenshots_pages/
+server_distfile/

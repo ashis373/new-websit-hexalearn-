@@ -24,6 +24,7 @@ export interface BotDirectiveEntry {
 export interface PageSEOPayload {
   title: string;
   description: string;
+  keywords?: string;
   canonicalUrl: string;
   ogType?: string;
   ogTitle?: string;
@@ -31,6 +32,7 @@ export interface PageSEOPayload {
   ogUrl?: string;
   ogImage?: string;
   twitterCard?: 'summary' | 'summary_large_image';
+  twitterUrl?: string;
   twitterTitle?: string;
   twitterDescription?: string;
   twitterImage?: string;
@@ -39,6 +41,8 @@ export interface PageSEOPayload {
   botDirectives?: BotDirectiveEntry[];
   schema?: Record<string, any>;
   localBusinessSchema?: Record<string, any> | null;
+  productReviewSchema?: Record<string, any> | null;
+  faqSchema?: Record<string, any> | null;
   environment: 'development' | 'production';
   isDevelopmentBlocked: boolean;
 }
@@ -162,6 +166,7 @@ export function resolveRouteSEO(
 
   const title = fmt(adminOverride?.defaultTitle || adminOverride?.meta_title || fallback.defaultTitle);
   const description = fmt(adminOverride?.defaultDescription || adminOverride?.meta_description || fallback.defaultDescription);
+  const keywords = adminOverride?.keywords || fallback.keywords;
   
   // Environment-aware canonical resolution (respects editable Dev & Prod canonical URLs from MySQL)
   const isDev = activeConfig.environment === 'development';
@@ -250,6 +255,38 @@ export function resolveRouteSEO(
     } catch {}
   }
 
+  if (!localBusinessSchema && normRoute === '/why-hexalearn') {
+    localBusinessSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      name: 'HexaLearn',
+      image: 'https://hexalearn.com/live/hexalearn_solutions.png',
+      '@id': 'https://hexalearn.com/#localbusiness',
+      url: 'https://hexalearn.com/',
+      telephone: '+916742596874',
+      priceRange: '₹₹',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Ekamra Marg S, Forest Park, Bhubaneswar, Odisha 751009',
+        addressLocality: 'Bhubaneswar',
+        addressRegion: 'Odisha',
+        postalCode: '751009',
+        addressCountry: 'IN'
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 20.2549888,
+        longitude: 85.8260332
+      },
+      openingHoursSpecification: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map((day) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: day,
+        opens: '10:00',
+        closes: '19:00'
+      }))
+    };
+  }
+
   // Global bot directives apply across all 79 routes; page-level override only if explicitly enabled
   let botDirectives: BotDirectiveEntry[] = globalBotsCache;
   if (adminOverride?.schema_json) {
@@ -263,9 +300,72 @@ export function resolveRouteSEO(
     } catch {}
   }
 
+  const productReviewSchema: Record<string, any> | null = normRoute === '/why-hexalearn'
+    ? {
+        '@context': 'https://schema.org/',
+        '@type': 'Product',
+        name: 'HexaLearn',
+        image: 'https://hexalearn.com/live/hexalearn_solutions.png',
+        description: 'HexaLearn is a connected enterprise learning and technology solutions provider offering custom eLearning development, interactive learning experiences, LMS integration, gamified learning, SCORM and xAPI solutions, and digital learning technologies. It helps organizations improve employee training, learning engagement, and business performance through innovative and scalable learning solutions.',
+        brand: {
+          '@type': 'Brand',
+          name: 'HexaLearn'
+        },
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '5',
+          bestRating: '5',
+          worstRating: '1',
+          ratingCount: '5'
+        }
+      }
+    : null;
+
+  const faqSchema: Record<string, any> | null = normRoute === '/our-expertise'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: '1. What are the core areas of expertise at HexaLearn?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'HexaLearn specializes in eLearning and Learning Experience Design (LXD), software engineering, multimedia development, digital marketing, and quality assurance. We combine technology, creativity, and industry expertise to deliver scalable digital solutions that meet business objectives.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'How does HexaLearn help businesses with digital transformation?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'HexaLearn helps businesses accelerate digital transformation through custom software development, cloud-based applications, enterprise learning platforms, interactive multimedia, and digital growth strategies. Our solutions are designed to improve operational efficiency, user experience, and business performance.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Does HexaLearn provide custom eLearning development services?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes, HexaLearn provides custom eLearning development services, including instructional design, interactive learning modules, scenario-based learning, microlearning, gamification, and responsive eLearning solutions tailored to organizational training requirements.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'What technologies does HexaLearn use for software development?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'HexaLearn works with modern web technologies and development frameworks, including React, Node.js, JavaScript, PHP, MySQL, and cloud-based technologies. We select the appropriate technology stack based on project requirements, scalability, security, and performance needs.'
+            }
+          }
+        ]
+      }
+    : null;
+
   return {
     title,
     description,
+    keywords,
     canonicalUrl,
     robots: finalRobots,
     googlebot: finalGooglebot,
@@ -276,11 +376,14 @@ export function resolveRouteSEO(
     ogUrl,
     ogImage,
     twitterCard,
+    twitterUrl: normRoute === '/our-expertise' ? 'https://hexalearn.com/our-expertise' : undefined,
     twitterTitle,
     twitterDescription,
     twitterImage,
     schema,
     localBusinessSchema,
+    productReviewSchema,
+    faqSchema,
     environment: activeConfig.environment,
     isDevelopmentBlocked: isDev
   };
@@ -304,8 +407,11 @@ export function applySEOToHead(config: PageSEOPayload): void {
     el.setAttribute('content', content);
   };
 
-  // 2. Meta Description
+  // 2. Meta Description & Optional Route Keywords
   setMeta('name', 'description', config.description);
+  if (config.keywords) {
+    setMeta('name', 'keywords', config.keywords);
+  }
 
   // 3. Robots & Googlebot (Always preserved, never removed)
   const defaultRobots = 'index, follow';
@@ -348,6 +454,23 @@ export function applySEOToHead(config: PageSEOPayload): void {
   // 6. Twitter / X
   setMeta('name', 'twitter:card', config.twitterCard || 'summary_large_image');
   setMeta('name', 'twitter:site', '@hexalearn');
+  if (config.twitterUrl) {
+    let twitterUrlEl = document.querySelector('meta[name="twitter:url"]') as HTMLMetaElement | null;
+    if (!twitterUrlEl) {
+      twitterUrlEl = document.createElement('meta');
+      twitterUrlEl.setAttribute('name', 'twitter:url');
+      const twitterSiteEl = document.querySelector('meta[name="twitter:site"]');
+      if (twitterSiteEl && twitterSiteEl.parentNode) {
+        twitterSiteEl.parentNode.insertBefore(twitterUrlEl, twitterSiteEl.nextSibling);
+      } else {
+        document.head.appendChild(twitterUrlEl);
+      }
+    }
+    twitterUrlEl.setAttribute('content', config.twitterUrl);
+  } else {
+    const existingTwitterUrl = document.querySelector('meta[name="twitter:url"]');
+    if (existingTwitterUrl) existingTwitterUrl.remove();
+  }
   setMeta('name', 'twitter:title', config.twitterTitle || config.title);
   setMeta('name', 'twitter:description', config.twitterDescription || config.description);
   if (config.twitterImage) {
@@ -382,6 +505,36 @@ export function applySEOToHead(config: PageSEOPayload): void {
     localBizScript.textContent = JSON.stringify(config.localBusinessSchema, null, 2);
   } else if (localBizScript) {
     localBizScript.remove();
+  }
+
+  // 9. Product / AggregateRating Reviews JSON-LD (only for /why-hexalearn)
+  const productReviewId = 'product-review-json-ld';
+  let productReviewScript = document.getElementById(productReviewId) as HTMLScriptElement | null;
+  if (config.productReviewSchema) {
+    if (!productReviewScript) {
+      productReviewScript = document.createElement('script');
+      productReviewScript.id = productReviewId;
+      productReviewScript.type = 'application/ld+json';
+      document.head.appendChild(productReviewScript);
+    }
+    productReviewScript.textContent = JSON.stringify(config.productReviewSchema, null, 2);
+  } else if (productReviewScript) {
+    productReviewScript.remove();
+  }
+
+  // 10. FAQPage JSON-LD (only for /our-expertise)
+  const faqSchemaId = 'faq-page-json-ld';
+  let faqScript = document.getElementById(faqSchemaId) as HTMLScriptElement | null;
+  if (config.faqSchema) {
+    if (!faqScript) {
+      faqScript = document.createElement('script');
+      faqScript.id = faqSchemaId;
+      faqScript.type = 'application/ld+json';
+      document.head.appendChild(faqScript);
+    }
+    faqScript.textContent = JSON.stringify(config.faqSchema, null, 2);
+  } else if (faqScript) {
+    faqScript.remove();
   }
 }
 
