@@ -360,7 +360,54 @@ export function resolveRouteSEO(
           }
         ]
       }
-    : null;
+    : normRoute === '/services/elearning/custom-elearning'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: '1. What is custom eLearning development?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: "Custom eLearning development is the process of creating tailored online training courses based on an organization's specific learning objectives, business needs, and employee requirements. It includes interactive content, multimedia, assessments, and engaging learning experiences."
+              }
+            },
+            {
+              '@type': 'Question',
+              name: '2. What are the benefits of custom eLearning for businesses?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Custom eLearning helps businesses improve employee training, increase learner engagement, reduce training costs, maintain consistent learning experiences, and measure training performance. It also allows organizations to create learning programs aligned with their business goals.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: '3. What types of custom eLearning solutions does HexaLearn offer?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'HexaLearn offers customized eLearning solutions, including interactive training modules, scenario-based learning, microlearning, gamified learning, responsive eLearning courses, and multimedia-based training content.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: '4. How does custom eLearning differ from off-the-shelf training courses?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: "Custom eLearning is designed around an organization's specific requirements, branding, workflows, and learning objectives. Off-the-shelf courses provide ready-made content that may not fully address a company's unique training needs."
+              }
+            },
+            {
+              '@type': 'Question',
+              name: '5. Can custom eLearning courses work on mobile devices?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes, custom eLearning courses can be developed with responsive design to support desktops, laptops, tablets, and smartphones. This allows learners to access training materials across different devices.'
+              }
+            }
+          ]
+        }
+      : null;
 
   return {
     title,

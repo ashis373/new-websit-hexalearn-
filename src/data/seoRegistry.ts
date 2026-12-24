@@ -678,6 +678,7 @@ export const CANONICAL_SEO_REGISTRY: Record<string, CanonicalSEORecord> = {
     category: 'SERVICE',
     defaultTitle: 'Custom learning development | HexaLearn',
     defaultDescription: 'Turn organization processes and performance requirements into custom digital learning. HexaLearn combines instructional design, interactive development and technical LMS delivery.',
+    keywords: 'Top 5 e-Learning Company in India, Top 10 e-Learning Company In India, Best e-Learning Company In India, Top e-Learning management system In India, learning experience platform, e-Learning Company, best online e-Learning Company, best e-Learning management company, Lest Of eLearning Company, Best e-Learning lms Company, Top 1 eLearning management systems in Bhubaneswar, Learning companies, Top eLearning content development companies, Best eLearning websites for students, Top 10 online learning websites',
     canonicalPath: '/services/elearning/custom-elearning',
     robotsDirective: 'index, follow',
     googlebotDirective: 'index, follow',
