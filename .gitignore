@@ -38,7 +38,10 @@ backend/.env.production
 # Local builds, server backups & marketing screenshots
 dist_final/
 dist_new/
+dist_prod/
+dist_ready/
 dist_release/
 marketing_screenshots/
 marketing_screenshots_pages/
 server_distfile/
+latest website.zip

@@ -678,7 +678,7 @@ export const CANONICAL_SEO_REGISTRY: Record<string, CanonicalSEORecord> = {
     category: 'SERVICE',
     defaultTitle: 'Custom learning development | HexaLearn',
     defaultDescription: 'Turn organization processes and performance requirements into custom digital learning. HexaLearn combines instructional design, interactive development and technical LMS delivery.',
-    keywords: 'Top 5 e-Learning Company in India, Top 10 e-Learning Company In India, Best e-Learning Company In India, Top e-Learning management system In India, learning experience platform, e-Learning Company, best online e-Learning Company, best e-Learning management company, Lest Of eLearning Company, Best e-Learning lms Company, Top 1 eLearning management systems in Bhubaneswar, Learning companies, Top eLearning content development companies, Best eLearning websites for students, Top 10 online learning websites',
+    keywords: 'Top 5 e-Learning Company in India, Top 10 e-Learning Company In India, Best e-Learning Company In India, Top e-Learning management system In India, learning experience platform, e-Learning Company, best online e-Learning Company, best e-Learning management company, Lest Of eLearning Company, Best e-Learning lms Company, Top 1 eLearning management systems in Bhubaneswar, Learning companies, Top eLearning content development companies, Best eLearning websites for students, Top 10 online learning websites, eLearning company, eLearning for companies, Custom eLearning Development, elearning provider, custom eLearning services',
     canonicalPath: '/services/elearning/custom-elearning',
     robotsDirective: 'index, follow',
     googlebotDirective: 'index, follow',
@@ -692,6 +692,7 @@ export const CANONICAL_SEO_REGISTRY: Record<string, CanonicalSEORecord> = {
     category: 'SERVICE',
     defaultTitle: 'Learning Experience Design | HexaLearn',
     defaultDescription: 'Design learning around learner needs, workplace performance, and practical feedback. HexaLearn connects objectives, practice, and assessment into effective learning experiences.',
+    keywords: 'Best Learning Experience Design Company, Top Learning Experience Design Services, Leading Learning Experience Design Company, Professional Learning Experience Design Services, Expert Learning Experience Design Solutions, Trusted Learning Experience Design Provider, Custom Learning Experience Design Services, Enterprise Learning Experience Design Solutions, Affordable Learning Experience Design Services, Learning Experience Design Services for Businesses, Custom Learning Experience Design for Enterprises, Best Learning Experience Design Solutions for Corporate Training, Professional LXD Services for Employee Training, Digital Learning Experience Design Solutions, Learner-Centered eLearning Experience Design Services, Learning Experience Design for Online Training Programs',
     canonicalPath: '/services/elearning/learning-experience-design',
     robotsDirective: 'index, follow',
     googlebotDirective: 'index, follow',
@@ -705,6 +706,7 @@ export const CANONICAL_SEO_REGISTRY: Record<string, CanonicalSEORecord> = {
     category: 'SERVICE',
     defaultTitle: 'Blended Learning Solutions | HexaLearn',
     defaultDescription: 'Combine digital modules, facilitated sessions, and workplace application. HexaLearn designs connected learning journeys tailored to your objectives and delivery constraints.',
+    keywords: 'Blended Learning Solutions, Blended Learning Company, Best Blended Learning Company In India, Blended eLearning Solutions, Blended Training Company, Solution For Blended Learning, Best Blended Learning Solutions, Top Blended Learning Company, Leading Blended Learning Services, Professional Blended Learning Solutions, Custom Blended Learning Solutions, Enterprise Blended Learning Solutions, Best Blended Learning Services for Businesses, Trusted Blended Learning Provider, Corporate Blended Learning Solutions, Affordable Blended Learning Services',
     canonicalPath: '/services/elearning/blended-learning',
     robotsDirective: 'index, follow',
     googlebotDirective: 'index, follow',
@@ -718,6 +720,7 @@ export const CANONICAL_SEO_REGISTRY: Record<string, CanonicalSEORecord> = {
     category: 'SERVICE',
     defaultTitle: 'Scenario-Based eLearning | HexaLearn',
     defaultDescription: 'Help employees practise critical workplace decisions before facing them on the job with realistic scenario-based learning, branching pathways and consequence feedback.',
+    keywords: 'Best eLearning Scenarios Company In India, Top 5 scenario based learning solutions, Top 10 scenario learning In USA, scenarios for training, scenario based learning software, scenario based learning tools',
     canonicalPath: '/services/elearning/scenario-based',
     robotsDirective: 'index, follow',
     googlebotDirective: 'index, follow',
@@ -1154,6 +1157,19 @@ export const CANONICAL_SEO_REGISTRY: Record<string, CanonicalSEORecord> = {
     googlebotDirective: 'index, follow',
     schemaType: 'WebPage',
     isIndexable: true
+  },
+  '/cocraf': {
+    id: 'seo-cocraf',
+    route: '/cocraf',
+    pageName: 'CoCraf Authoring Studio',
+    category: 'CORE',
+    defaultTitle: 'CoCraf | Publish. Teach. Inspire. | HexaLearn',
+    defaultDescription: 'A powerful, intuitive course authoring platform to build engaging eLearning experiences — faster and easier.',
+    canonicalPath: '/cocraf',
+    robotsDirective: 'noindex, nofollow',
+    googlebotDirective: 'noindex, nofollow',
+    schemaType: 'WebPage',
+    isIndexable: false
   }
 };
 

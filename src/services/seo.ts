@@ -43,6 +43,7 @@ export interface PageSEOPayload {
   localBusinessSchema?: Record<string, any> | null;
   productReviewSchema?: Record<string, any> | null;
   faqSchema?: Record<string, any> | null;
+  websiteSearchSchema?: Record<string, any> | null;
   environment: 'development' | 'production';
   isDevelopmentBlocked: boolean;
 }
@@ -77,6 +78,183 @@ export const SEO_SITE_CONFIG: SEOEnvironmentConfig = {
   environment: 'production',
   globalRobotsOverride: undefined
 };
+
+interface FaqEntry {
+  name: string;
+  text: string;
+}
+
+const ROUTE_FAQ_ITEMS: Record<string, FaqEntry[]> = {
+  '/our-expertise': [
+    {
+      name: '1. What are the core areas of expertise at HexaLearn?',
+      text: 'HexaLearn specializes in eLearning and Learning Experience Design (LXD), software engineering, multimedia development, digital marketing, and quality assurance. We combine technology, creativity, and industry expertise to deliver scalable digital solutions that meet business objectives.'
+    },
+    {
+      name: 'How does HexaLearn help businesses with digital transformation?',
+      text: 'HexaLearn helps businesses accelerate digital transformation through custom software development, cloud-based applications, enterprise learning platforms, interactive multimedia, and digital growth strategies. Our solutions are designed to improve operational efficiency, user experience, and business performance.'
+    },
+    {
+      name: 'Does HexaLearn provide custom eLearning development services?',
+      text: 'Yes, HexaLearn provides custom eLearning development services, including instructional design, interactive learning modules, scenario-based learning, microlearning, gamification, and responsive eLearning solutions tailored to organizational training requirements.'
+    },
+    {
+      name: 'What technologies does HexaLearn use for software development?',
+      text: 'HexaLearn works with modern web technologies and development frameworks, including React, Node.js, JavaScript, PHP, MySQL, and cloud-based technologies. We select the appropriate technology stack based on project requirements, scalability, security, and performance needs.'
+    }
+  ],
+  '/services/elearning/custom-elearning': [
+    {
+      name: '1. What is custom eLearning development?',
+      text: "Custom eLearning development is the process of creating tailored online training courses based on an organization's specific learning objectives, business needs, and employee requirements. It includes interactive content, multimedia, assessments, and engaging learning experiences."
+    },
+    {
+      name: '2. What are the benefits of custom eLearning for businesses?',
+      text: 'Custom eLearning helps businesses improve employee training, increase learner engagement, reduce training costs, maintain consistent learning experiences, and measure training performance. It also allows organizations to create learning programs aligned with their business goals.'
+    },
+    {
+      name: '3. What types of custom eLearning solutions does HexaLearn offer?',
+      text: 'HexaLearn offers customized eLearning solutions, including interactive training modules, scenario-based learning, microlearning, gamified learning, responsive eLearning courses, and multimedia-based training content.'
+    },
+    {
+      name: '4. How does custom eLearning differ from off-the-shelf training courses?',
+      text: "Custom eLearning is designed around an organization's specific requirements, branding, workflows, and learning objectives. Off-the-shelf courses provide ready-made content that may not fully address a company's unique training needs."
+    },
+    {
+      name: '5. Can custom eLearning courses work on mobile devices?',
+      text: 'Yes, custom eLearning courses can be developed with responsive design to support desktops, laptops, tablets, and smartphones. This allows learners to access training materials across different devices.'
+    }
+  ],
+  '/services/elearning/scenario-based': [
+    {
+      name: 'What is scenario-based eLearning?',
+      text: 'Scenario-based eLearning is an interactive training approach that places learners in realistic situations where they make decisions, solve problems, and experience the outcomes of their choices. It helps improve practical knowledge, critical thinking, and decision-making skills.'
+    },
+    {
+      name: '2. What are the benefits of scenario-based eLearning?',
+      text: 'Scenario-based eLearning improves learner engagement, critical thinking, problem-solving, decision-making, and knowledge retention. It allows employees to practice real-world situations in a safe and controlled learning environment.'
+    },
+    {
+      name: '3. How does scenario-based learning work?',
+      text: 'Scenario-based learning presents learners with realistic workplace situations, challenges, and decision-making opportunities. Learners select different responses, receive feedback, and understand the consequences of their decisions.'
+    },
+    {
+      name: '4. What industries can benefit from scenario-based eLearning?',
+      text: 'Industries such as healthcare, banking, manufacturing, retail, education, and information technology can benefit from scenario-based eLearning. It helps employees develop practical skills and handle industry-specific workplace challenges.'
+    }
+  ],
+  '/services/elearning/learning-experience-design': [
+    {
+      name: '1. What is Learning Experience Design (LXD)?',
+      text: 'Learning Experience Design (LXD) is a learner-centered approach to creating engaging, effective, and meaningful learning experiences. It combines instructional design, user experience (UX), learning psychology, and technology to help learners achieve better learning outcomes.'
+    },
+    {
+      name: '2. What are the benefits of Learning Experience Design?',
+      text: 'Learning Experience Design improves learner engagement, knowledge retention, motivation, and overall training effectiveness. It creates structured and interactive learning experiences that make complex information easier to understand and apply.'
+    },
+    {
+      name: '3. How is Learning Experience Design different from instructional design?',
+      text: 'Instructional design primarily focuses on developing effective learning content and achieving instructional objectives. Learning Experience Design takes a broader approach by considering the entire learner journey, including usability, accessibility, engagement, interaction, and emotional experience.'
+    },
+    {
+      name: '4. Why is Learning Experience Design important for corporate training?',
+      text: 'LXD makes corporate training more engaging, relevant, and accessible. It helps organizations create employee training programs that support skill development, improve knowledge retention, and align learning activities with business objectives.'
+    }
+  ],
+  '/services/elearning/blended-learning': [
+    {
+      name: 'What are blended learning solutions?',
+      text: 'Blended learning solutions combine traditional face-to-face training with digital learning methods such as online courses, virtual classrooms, interactive modules, and multimedia content. This approach provides learners with flexible and engaging learning experiences.'
+    },
+    {
+      name: '2. What are the benefits of blended learning for businesses?',
+      text: 'Blended learning helps businesses improve employee engagement, increase knowledge retention, reduce training costs, and provide flexible learning opportunities. It also allows organizations to combine instructor-led training with self-paced digital learning.'
+    },
+    {
+      name: '3. How does blended learning work?',
+      text: 'Blended learning combines classroom sessions, online learning modules, virtual instructor-led training, assessments, and collaborative activities. Learners can study digital content independently while participating in instructor-led sessions for discussions and practical activities.'
+    },
+    {
+      name: '4. What are the different types of blended learning models?',
+      text: 'Common blended learning models include the flipped classroom, rotation model, flex model, enriched virtual model, and self-blended model. Organizations can select the appropriate approach based on their training objectives and learner requirements.'
+    }
+  ]
+};
+
+const ROUTE_WEBSITE_SEARCH_CONFIG: Record<string, { name: string; url: string }> = {
+  '/services/elearning/custom-elearning': {
+    name: 'Custom learning',
+    url: 'https://hexalearn.com/services/elearning/custom-elearning'
+  },
+  '/services/elearning/scenario-based': {
+    name: 'Scenario-based eLearning',
+    url: 'https://hexalearn.com/services/elearning/scenario-based'
+  },
+  '/services/elearning/learning-experience-design': {
+    name: 'Learning Experience Design (LXD)',
+    url: 'https://hexalearn.com/services/elearning/learning-experience-design'
+  },
+  '/services/elearning/blended-learning': {
+    name: 'Blended learning solutions',
+    url: 'https://hexalearn.com/services/elearning/blended-learning'
+  }
+};
+
+const TWITTER_URL_ROUTES: Record<string, string> = {
+  '/our-expertise': 'https://hexalearn.com/our-expertise',
+  '/services/elearning/custom-elearning': 'https://hexalearn.com/services/elearning/custom-elearning'
+};
+
+/** Build FAQPage JSON-LD structure for routes with configured FAQ entries. */
+function buildFaqSchema(route: string): Record<string, any> | null {
+  const entries = ROUTE_FAQ_ITEMS[route];
+  if (!entries || entries.length === 0) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.name,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.text
+      }
+    }))
+  };
+}
+
+/** Build WebSite SearchAction JSON-LD structure for routes with site search schema config. */
+function buildWebsiteSearchSchema(route: string): Record<string, any> | null {
+  const cfg = ROUTE_WEBSITE_SEARCH_CONFIG[route];
+  if (!cfg) return null;
+  return {
+    '@context': 'https://schema.org/',
+    '@type': 'WebSite',
+    name: cfg.name,
+    url: cfg.url,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: '{search_term_string}',
+      'query-input': 'required name=search_term_string'
+    }
+  };
+}
+
+/** Create, update, or remove a head JSON-LD script element cleanly by ID. */
+function syncJsonLdScript(id: string, payload: Record<string, any> | null | undefined): void {
+  let scriptEl = document.getElementById(id) as HTMLScriptElement | null;
+  if (payload) {
+    if (!scriptEl) {
+      scriptEl = document.createElement('script');
+      scriptEl.id = id;
+      scriptEl.type = 'application/ld+json';
+      document.head.appendChild(scriptEl);
+    }
+    scriptEl.textContent = JSON.stringify(payload, null, 2);
+  } else if (scriptEl) {
+    scriptEl.remove();
+  }
+}
 
 /**
  * Clean & normalize logical route path
@@ -321,93 +499,9 @@ export function resolveRouteSEO(
       }
     : null;
 
-  const faqSchema: Record<string, any> | null = normRoute === '/our-expertise'
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: '1. What are the core areas of expertise at HexaLearn?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'HexaLearn specializes in eLearning and Learning Experience Design (LXD), software engineering, multimedia development, digital marketing, and quality assurance. We combine technology, creativity, and industry expertise to deliver scalable digital solutions that meet business objectives.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How does HexaLearn help businesses with digital transformation?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'HexaLearn helps businesses accelerate digital transformation through custom software development, cloud-based applications, enterprise learning platforms, interactive multimedia, and digital growth strategies. Our solutions are designed to improve operational efficiency, user experience, and business performance.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Does HexaLearn provide custom eLearning development services?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes, HexaLearn provides custom eLearning development services, including instructional design, interactive learning modules, scenario-based learning, microlearning, gamification, and responsive eLearning solutions tailored to organizational training requirements.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What technologies does HexaLearn use for software development?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'HexaLearn works with modern web technologies and development frameworks, including React, Node.js, JavaScript, PHP, MySQL, and cloud-based technologies. We select the appropriate technology stack based on project requirements, scalability, security, and performance needs.'
-            }
-          }
-        ]
-      }
-    : normRoute === '/services/elearning/custom-elearning'
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: '1. What is custom eLearning development?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: "Custom eLearning development is the process of creating tailored online training courses based on an organization's specific learning objectives, business needs, and employee requirements. It includes interactive content, multimedia, assessments, and engaging learning experiences."
-              }
-            },
-            {
-              '@type': 'Question',
-              name: '2. What are the benefits of custom eLearning for businesses?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Custom eLearning helps businesses improve employee training, increase learner engagement, reduce training costs, maintain consistent learning experiences, and measure training performance. It also allows organizations to create learning programs aligned with their business goals.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: '3. What types of custom eLearning solutions does HexaLearn offer?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'HexaLearn offers customized eLearning solutions, including interactive training modules, scenario-based learning, microlearning, gamified learning, responsive eLearning courses, and multimedia-based training content.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: '4. How does custom eLearning differ from off-the-shelf training courses?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: "Custom eLearning is designed around an organization's specific requirements, branding, workflows, and learning objectives. Off-the-shelf courses provide ready-made content that may not fully address a company's unique training needs."
-              }
-            },
-            {
-              '@type': 'Question',
-              name: '5. Can custom eLearning courses work on mobile devices?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Yes, custom eLearning courses can be developed with responsive design to support desktops, laptops, tablets, and smartphones. This allows learners to access training materials across different devices.'
-              }
-            }
-          ]
-        }
-      : null;
+  const faqSchema = buildFaqSchema(normRoute);
+  const websiteSearchSchema = buildWebsiteSearchSchema(normRoute);
+  const twitterUrl = TWITTER_URL_ROUTES[normRoute];
 
   return {
     title,
@@ -423,7 +517,7 @@ export function resolveRouteSEO(
     ogUrl,
     ogImage,
     twitterCard,
-    twitterUrl: normRoute === '/our-expertise' ? 'https://hexalearn.com/our-expertise' : undefined,
+    twitterUrl,
     twitterTitle,
     twitterDescription,
     twitterImage,
@@ -431,6 +525,7 @@ export function resolveRouteSEO(
     localBusinessSchema,
     productReviewSchema,
     faqSchema,
+    websiteSearchSchema,
     environment: activeConfig.environment,
     isDevelopmentBlocked: isDev
   };
@@ -467,15 +562,25 @@ export function applySEOToHead(config: PageSEOPayload): void {
   setMeta('name', 'robots', robotsVal);
   setMeta('name', 'googlebot', googlebotVal);
 
-  // 3b. Optional Additional Bot Directives (only modify/remove if explicitly configured in Global/Page Bot Settings)
+  // 3b. Optional Additional Bot Directives (sync to noindex if page is non-indexable)
+  const isNoIndexPage = robotsVal.toLowerCase().includes('noindex');
   const configuredBots = config.botDirectives || [];
-  for (const bot of configuredBots) {
-    if (!bot.name || bot.name.toLowerCase() === 'robots' || bot.name.toLowerCase() === 'googlebot') continue;
-    if (bot.enabled) {
-      setMeta('name', bot.name, bot.content || robotsVal);
-    } else {
-      const existingEl = document.querySelector(`meta[name="${bot.name}"]`);
-      if (existingEl) existingEl.remove();
+  if (configuredBots.length > 0) {
+    for (const bot of configuredBots) {
+      if (!bot.name || bot.name.toLowerCase() === 'robots' || bot.name.toLowerCase() === 'googlebot') continue;
+      if (bot.enabled) {
+        setMeta('name', bot.name, isNoIndexPage ? robotsVal : (bot.content || robotsVal));
+      } else {
+        const existingEl = document.querySelector(`meta[name="${bot.name}"]`);
+        if (existingEl) existingEl.remove();
+      }
+    }
+  } else {
+    for (const fallbackBot of ['bingbot', 'Yandexbot', 'DuckDuckbot']) {
+      const el = document.querySelector(`meta[name="${fallbackBot}"]`) as HTMLMetaElement | null;
+      if (el) {
+        el.setAttribute('content', isNoIndexPage ? robotsVal : 'index, follow');
+      }
     }
   }
 
@@ -540,49 +645,16 @@ export function applySEOToHead(config: PageSEOPayload): void {
   }
 
   // 8. LocalBusiness JSON-LD (if enabled for this route)
-  const localBizId = 'local-business-json-ld';
-  let localBizScript = document.getElementById(localBizId) as HTMLScriptElement | null;
-  if (config.localBusinessSchema) {
-    if (!localBizScript) {
-      localBizScript = document.createElement('script');
-      localBizScript.id = localBizId;
-      localBizScript.type = 'application/ld+json';
-      document.head.appendChild(localBizScript);
-    }
-    localBizScript.textContent = JSON.stringify(config.localBusinessSchema, null, 2);
-  } else if (localBizScript) {
-    localBizScript.remove();
-  }
+  syncJsonLdScript('local-business-json-ld', config.localBusinessSchema);
 
-  // 9. Product / AggregateRating Reviews JSON-LD (only for /why-hexalearn)
-  const productReviewId = 'product-review-json-ld';
-  let productReviewScript = document.getElementById(productReviewId) as HTMLScriptElement | null;
-  if (config.productReviewSchema) {
-    if (!productReviewScript) {
-      productReviewScript = document.createElement('script');
-      productReviewScript.id = productReviewId;
-      productReviewScript.type = 'application/ld+json';
-      document.head.appendChild(productReviewScript);
-    }
-    productReviewScript.textContent = JSON.stringify(config.productReviewSchema, null, 2);
-  } else if (productReviewScript) {
-    productReviewScript.remove();
-  }
+  // 9. Product / AggregateRating Reviews JSON-LD (for /why-hexalearn)
+  syncJsonLdScript('product-review-json-ld', config.productReviewSchema);
 
-  // 10. FAQPage JSON-LD (only for /our-expertise)
-  const faqSchemaId = 'faq-page-json-ld';
-  let faqScript = document.getElementById(faqSchemaId) as HTMLScriptElement | null;
-  if (config.faqSchema) {
-    if (!faqScript) {
-      faqScript = document.createElement('script');
-      faqScript.id = faqSchemaId;
-      faqScript.type = 'application/ld+json';
-      document.head.appendChild(faqScript);
-    }
-    faqScript.textContent = JSON.stringify(config.faqSchema, null, 2);
-  } else if (faqScript) {
-    faqScript.remove();
-  }
+  // 10. FAQPage JSON-LD (configured routes in ROUTE_FAQ_ITEMS)
+  syncJsonLdScript('faq-page-json-ld', config.faqSchema);
+
+  // 11. WebSite SearchAction JSON-LD (configured routes in ROUTE_WEBSITE_SEARCH_CONFIG)
+  syncJsonLdScript('website-search-json-ld', config.websiteSearchSchema);
 }
 
 /**

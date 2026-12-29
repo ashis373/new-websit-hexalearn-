@@ -1,0 +1,2614 @@
+/* ========================================================================== 
+   CoCraf Standalone Hero Landing Page (Scoped strictly under .cocraf-root)
+   Uses HexaLearn calibrated digital green (#3E8F2A / #49A429 / #67C84A)
+   & deep navy (#001738 / #000c22) tokens with zero leakage to global styles.
+   ========================================================================== */
+
+.cocraf-root {
+  --cc-primary: var(--brand-primary, #3E8F2A);
+  --cc-accent: var(--brand-accent, #49A429);
+  --cc-vibrant: var(--brand-accent-vibrant, #67C84A);
+  --cc-soft-green: var(--brand-cyan-100, #ebfbeb);
+  --cc-navy: var(--brand-navy-900, #001738);
+  --cc-navy-dark: var(--brand-navy-950, #000c22);
+  --cc-gold: var(--brand-gold-400, #ffcd26);
+  --cc-ink: #0f172a;
+  --cc-muted: #475569;
+  --cc-subtle: #64748b;
+  --cc-border: #e2e8f0;
+  --cc-border-soft: #eef2f6;
+  --cc-card: #ffffff;
+
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(103, 200, 74, 0.16), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 88% 18%, rgba(73, 164, 41, 0.10), transparent 65%),
+    radial-gradient(ellipse 40% 35% at 10% 32%, rgba(0, 23, 56, 0.05), transparent 65%),
+    linear-gradient(180deg, #f8fcf8 0%, #ffffff 38%, #f6f9fc 100%);
+  color: var(--cc-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.cocraf-root *,
+.cocraf-root *::before,
+.cocraf-root *::after {
+  box-sizing: border-box;
+}
+
+/* Subtle dot-grid texture behind hero */
+.cocraf-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 23, 56, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 20%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Minimal standalone product header */
+.cocraf-nav {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  background: var(--brand-navy-950, #000c22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px max(28px, calc((100% - 1240px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cocraf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.cocraf-logo-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--cc-navy) 0%, #0f3b1f 55%, var(--cc-primary) 100%);
+  border: 1px solid rgba(103, 200, 74, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px -6px rgba(62, 143, 42, 0.45);
+  flex-shrink: 0;
+}
+
+.cocraf-brand-name {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.cocraf-brand-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d9f99d;
+  background: rgba(73, 164, 41, 0.22);
+  border: 1px solid rgba(103, 200, 74, 0.42);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.cocraf-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cocraf-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.cocraf-nav-pill:hover {
+  border-color: var(--cc-vibrant);
+  background: rgba(73, 164, 41, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Main Hero / Studio Section Container */
+.cocraf-hero {
+  position: relative;
+  z-index: 10;
+  max-width: var(--container-wide, 1440px);
+  margin: 0 auto;
+  padding: 72px 1.5rem 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+}
+
+.cocraf-studio-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 44px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.cocraf-studio-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Coming Soon Eyebrow */
+.cocraf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 16px 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(73, 164, 41, 0.30);
+  box-shadow: 0 8px 24px -10px rgba(62, 143, 42, 0.28);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cc-navy);
+  margin-bottom: 20px;
+}
+
+.cocraf-eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--cc-primary), var(--cc-accent));
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.cocraf-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d9f99d;
+  box-shadow: 0 0 0 0 rgba(217, 249, 157, 0.7);
+  animation: cocrafPulse 2s infinite;
+}
+
+@keyframes cocrafPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 249, 157, 0.8);
+  }
+
+  70% {
+    box-shadow: 0 0 0 7px rgba(217, 249, 157, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 249, 157, 0);
+  }
+}
+
+/* Headline */
+.cocraf-headline {
+  font-family: 'Plus Jakarta Sans', 'Outfit', 'Inter', sans-serif;
+  font-size: clamp(2.35rem, 4.4vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  color: var(--cc-navy);
+  margin: 0 0 16px;
+}
+
+.cocraf-headline-accent {
+  background: linear-gradient(115deg, var(--cc-primary) 0%, var(--cc-accent) 48%, #22c55e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtitle */
+.cocraf-subtitle {
+  font-size: clamp(1rem, 1.5vw, 1.14rem);
+  line-height: 1.62;
+  color: var(--cc-muted);
+  max-width: 580px;
+  margin: 0 0 22px;
+  font-weight: 400;
+}
+
+/* Highlights Row */
+.cocraf-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px 10px;
+  margin-bottom: 26px;
+}
+
+.cocraf-highlight-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--cc-border);
+  box-shadow: 0 2px 8px rgba(0, 23, 56, 0.04);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cc-navy);
+}
+
+.cocraf-highlight-icon {
+  color: var(--cc-accent);
+  display: inline-flex;
+}
+
+/* CTA Buttons */
+.cocraf-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.cocraf-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 30px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--cc-primary) 0%, var(--cc-accent) 100%);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -10px rgba(62, 143, 42, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.cocraf-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -10px rgba(62, 143, 42, 0.65);
+  filter: brightness(1.03);
+}
+
+.cocraf-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 26px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--cc-navy);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px -10px rgba(0, 23, 56, 0.14);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cocraf-btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--cc-accent);
+  box-shadow: 0 12px 24px -12px rgba(62, 143, 42, 0.28);
+}
+
+.cocraf-micro-trust {
+  font-size: 0.8rem;
+  color: var(--cc-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 22px;
+  margin-bottom: 0;
+}
+
+.cocraf-micro-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ==========================================================================
+   Hero Showcase Stage + Interactive CoCraf Authoring Studio Mockup
+   ========================================================================== */
+.cocraf-stage {
+  position: relative;
+  width: 100%;
+  max-width: var(--container-wide, 1440px);
+  margin: 0 auto;
+  padding: 10px 0 16px;
+}
+
+.cocraf-stage-glow {
+  position: absolute;
+  inset: 28px 48px -10px;
+  background: radial-gradient(ellipse 65% 60% at 50% 45%, rgba(73, 164, 41, 0.20), rgba(0, 23, 56, 0.08) 55%, transparent 75%);
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cocraf-app-frame {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 23, 56, 0.10);
+  box-shadow:
+    0 34px 70px -24px rgba(0, 23, 56, 0.22),
+    0 12px 26px -12px rgba(62, 143, 42, 0.12),
+    0 0 0 6px rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+  text-align: left;
+}
+
+/* App Window Top Bar */
+.cocraf-app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--cc-border);
+  flex-wrap: wrap;
+}
+
+.cocraf-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cocraf-window-dots {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cocraf-window-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: block;
+}
+
+.cocraf-course-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--cc-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cocraf-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cc-primary);
+  background: var(--cc-soft-green);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.cocraf-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cocraf-device-switch {
+  display: inline-flex;
+  background: #eef2f6;
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.cocraf-device-btn {
+  border: none;
+  background: transparent;
+  color: var(--cc-subtle);
+  padding: 5px 9px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.cocraf-device-btn.is-active {
+  background: #ffffff;
+  color: var(--cc-navy);
+  box-shadow: 0 1px 3px rgba(0, 23, 56, 0.12);
+}
+
+.cocraf-publish-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, var(--cc-primary), var(--cc-accent));
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 3-Column Studio Workspace */
+.cocraf-workspace {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr) 300px;
+  min-height: 455px;
+}
+
+/* Left Rail: Lessons Outline */
+.cocraf-outline {
+  background: #fbfdfe;
+  border-right: 1px solid var(--cc-border);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cocraf-panel-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #64748b;
+  padding: 0 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cocraf-lesson-btn {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 10px;
+  padding: 10px 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.cocraf-lesson-btn:hover {
+  background: #f1f5f9;
+}
+
+.cocraf-lesson-btn.is-active {
+  background: var(--cc-soft-green);
+  border-color: rgba(73, 164, 41, 0.35);
+}
+
+.cocraf-lesson-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.cocraf-lesson-btn.is-active .cocraf-lesson-num {
+  background: var(--cc-primary);
+  color: #ffffff;
+}
+
+.cocraf-lesson-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.cocraf-lesson-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cc-navy);
+  line-height: 1.3;
+  display: block;
+}
+
+.cocraf-lesson-sub {
+  font-size: 0.68rem;
+  color: var(--cc-subtle);
+  margin-top: 2px;
+  display: block;
+}
+
+.cocraf-outline-progress {
+  margin-top: auto;
+  padding: 12px 10px 4px;
+  border-top: 1px solid var(--cc-border-soft);
+}
+
+.cocraf-progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.cocraf-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cc-primary), var(--cc-vibrant));
+  transition: width 0.3s ease;
+}
+
+/* Center Column: Modular Block Editor */
+.cocraf-editor {
+  padding: 18px 20px;
+  background: #f4f7fb;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cocraf-block-card {
+  background: #ffffff;
+  border: 1px solid var(--cc-border);
+  border-radius: 13px;
+  padding: 14px 15px;
+  box-shadow: 0 3px 10px -4px rgba(0, 23, 56, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cocraf-block-card:hover {
+  border-color: rgba(73, 164, 41, 0.42);
+  box-shadow: 0 8px 18px -10px rgba(62, 143, 42, 0.22);
+}
+
+.cocraf-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.cocraf-block-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cc-primary);
+  background: var(--cc-soft-green);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.cocraf-block-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--cc-navy);
+  margin: 0 0 5px;
+  letter-spacing: -0.01em;
+}
+
+.cocraf-block-copy {
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--cc-muted);
+  margin: 0;
+}
+
+.cocraf-media-strip {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.cocraf-media-thumb {
+  height: 54px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--cc-navy) 0%, #123d20 58%, var(--cc-accent) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.cocraf-add-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1.5px dashed rgba(73, 164, 41, 0.38);
+  background: rgba(235, 251, 235, 0.55);
+}
+
+.cocraf-add-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--cc-navy);
+  background: #ffffff;
+  border: 1px solid var(--cc-border);
+  padding: 4px 9px;
+  border-radius: 7px;
+}
+
+/* Right Column: Live Learner Preview */
+.cocraf-preview {
+  background: #ffffff;
+  border-left: 1px solid var(--cc-border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cocraf-preview-shell {
+  flex: 1;
+  border: 1px solid var(--cc-border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transition: max-width 0.25s ease, margin 0.25s ease;
+  width: 100%;
+}
+
+.cocraf-preview-shell.is-mobile {
+  max-width: 215px;
+  margin: 0 auto;
+  border-radius: 22px;
+  border-width: 2px;
+  border-color: var(--cc-navy);
+  box-shadow: 0 12px 24px -14px rgba(0, 23, 56, 0.35);
+}
+
+.cocraf-preview-banner {
+  border-radius: 10px;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--cc-navy) 0%, #123d20 70%, var(--cc-primary) 100%);
+  color: #ffffff;
+}
+
+.cocraf-preview-quiz-opt {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--cc-border);
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--cc-navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.cocraf-preview-quiz-opt:hover {
+  border-color: var(--cc-accent);
+  background: #f6fcf6;
+}
+
+.cocraf-preview-quiz-opt.is-selected {
+  border-color: var(--cc-accent);
+  background: var(--cc-soft-green);
+  color: #123d20;
+}
+
+.cocraf-preview-quiz-opt.is-wrong {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+/* 2x2 Bento Capability Metrics */
+.cocraf-bento-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cocraf-bento-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 23, 56, 0.09);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 12px 28px -18px rgba(0, 23, 56, 0.22);
+  text-align: left;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cocraf-bento-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(73, 164, 41, 0.45);
+  box-shadow: 0 18px 34px -18px rgba(62, 143, 42, 0.28);
+}
+
+.cocraf-bento-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cocraf-bento-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cocraf-bento-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--cc-navy);
+  line-height: 1.25;
+}
+
+.cocraf-bento-sub {
+  font-size: 0.78rem;
+  color: var(--cc-subtle);
+  margin-top: 3px;
+}
+
+.cocraf-sparkline {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+
+.cocraf-sparkline span {
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--cc-vibrant), var(--cc-primary));
+}
+
+/* Modal */
+.cocraf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 12, 34, 0.58);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cocraf-modal {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid var(--cc-border);
+  box-shadow: 0 32px 64px -20px rgba(0, 12, 34, 0.42);
+  padding: 26px;
+  position: relative;
+  text-align: left;
+}
+
+.cocraf-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--cc-border);
+  background: #f8fafc;
+  color: var(--cc-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cocraf-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--cc-border);
+  font-size: 0.92rem;
+  color: var(--cc-navy);
+  outline: none;
+  margin: 12px 0;
+  transition: border-color 0.16s ease;
+}
+
+.cocraf-input:focus {
+  border-color: var(--cc-accent);
+}
+
+/* ==========================================================================
+   Section 1 (Top Banner): Matches HexaLearn /services/elearning/custom-elearning
+   authority banner style — deep navy #000c22 -> #001738 + 48px grid + aura
+   ========================================================================== */
+.cocraf-control-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--brand-navy-950, #000c22) 0%, var(--brand-navy-900, #001738) 100%);
+  border-bottom: 1px solid rgba(0, 210, 212, 0.2);
+  color: #ffffff;
+  padding: clamp(56px, 7vw, 88px) 1.5rem;
+}
+
+.cocraf-control-section:first-of-type {
+  padding-top: calc(118px + clamp(2rem, 3.8vw, 3.25rem));
+}
+
+.cocraf-control-section::before {
+  content: '';
+  position: absolute;
+  top: -15%;
+  right: -5%;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 69, 147, 0.35) 0%, rgba(103, 200, 74, 0.1) 45%, transparent 70%);
+  opacity: 0.4;
+  filter: blur(75px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cocraf-control-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 210, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 210, 212, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cocraf-control-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: calc(var(--container-wide, 1440px) - 3rem);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.cocraf-control-heading {
+  font-family: 'Plus Jakarta Sans', 'Outfit', 'Inter', sans-serif;
+  font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0 0 20px;
+}
+
+.cocraf-control-heading span {
+  display: block;
+  color: var(--cc-vibrant);
+}
+
+.cocraf-control-copy {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 470px;
+  margin: 0 0 30px;
+}
+
+.cocraf-control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--cc-primary) 0%, var(--cc-accent) 100%);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -10px rgba(103, 200, 74, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.cocraf-control-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -10px rgba(103, 200, 74, 0.62);
+  filter: brightness(1.06);
+}
+
+/* ==========================================================================
+   Section 4: The CoCraf Ecosystem (Scoped to .cocraf-root)
+   ========================================================================== */
+.cocraf-ecosystem {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(ellipse at 80% 50%, rgba(17, 117, 135, 0.18), transparent 42%),
+    linear-gradient(120deg, #06172e, #071d37 65%, #062b3a);
+  color: #ffffff;
+  padding: 100px 1.5rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.cocraf-ecosystem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 55px 55px;
+  pointer-events: none;
+}
+
+.eco-container {
+  width: 100%;
+  max-width: calc(var(--container-wide, 1440px) - 3rem);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 65px;
+  position: relative;
+  z-index: 1;
+}
+
+.eco-content {
+  max-width: 590px;
+}
+
+.eco-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px;
+  border: 1px solid rgba(91, 220, 118, 0.3);
+  background: rgba(54, 185, 91, 0.09);
+  border-radius: 30px;
+  color: #8de69b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 27px;
+}
+
+.eco-label span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #55d878;
+  box-shadow: 0 0 12px #55d878;
+}
+
+.eco-content h2 {
+  font-family: 'Plus Jakarta Sans', 'Outfit', 'Inter', sans-serif;
+  font-size: clamp(36px, 4.2vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  margin: 0 0 24px;
+  color: #ffffff;
+}
+
+.eco-content h2 strong {
+  color: #63d879;
+  font-weight: 800;
+}
+
+.eco-content>p {
+  font-size: 16px;
+  color: #b6c8d9;
+  line-height: 1.85;
+  max-width: 490px;
+  margin: 0 0 32px;
+}
+
+.eco-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border: none;
+  color: #ffffff;
+  background: linear-gradient(110deg, #38b84e, #55d45f);
+  padding: 16px 26px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(54, 200, 85, 0.22);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.eco-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(54, 200, 85, 0.38);
+}
+
+.eco-visual {
+  min-height: 470px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.eco-links-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.eco-link-path {
+  stroke: rgba(93, 211, 220, 0.36);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+  animation: ecoDashFlow 14s linear infinite;
+}
+
+@keyframes ecoDashFlow {
+  to {
+    stroke-dashoffset: -110;
+  }
+}
+
+.eco-glow {
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  background: rgba(25, 196, 157, 0.11);
+  filter: blur(55px);
+  position: absolute;
+}
+
+.eco-orbit {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px dashed rgba(93, 211, 220, 0.28);
+  border-radius: 50%;
+  animation: rotateOrbit 35s linear infinite;
+}
+
+.eco-orbit.inner {
+  width: 255px;
+  height: 255px;
+  border: 1px solid rgba(79, 210, 140, 0.23);
+  animation-direction: reverse;
+  animation-duration: 25s;
+}
+
+@keyframes rotateOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.eco-core {
+  width: 175px;
+  height: 175px;
+  border-radius: 38px;
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(145deg, #123e53, #08283c);
+  border: 1px solid rgba(82, 219, 163, 0.55);
+  box-shadow:
+    0 0 45px rgba(40, 211, 151, 0.18),
+    inset 0 0 35px rgba(63, 206, 150, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-5deg);
+}
+
+.eco-core-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 19px;
+  background: linear-gradient(135deg, #65e486, #25a94d);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  color: #062b25;
+  font-weight: 800;
+  box-shadow: 0 0 30px rgba(68, 226, 120, 0.35);
+}
+
+.eco-core h3 {
+  margin: 15px 0 0;
+  font-size: 17px;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.eco-core p {
+  margin: 5px 0 0;
+  color: #83dca7;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.eco-card {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 162px;
+  padding: 14px 17px;
+  background: rgba(12, 39, 61, 0.94);
+  border: 1px solid rgba(95, 202, 220, 0.3);
+  border-radius: 15px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+  animation: floatCard 4s ease-in-out infinite;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.eco-card:hover {
+  border-color: rgba(95, 232, 142, 0.85);
+  box-shadow: 0 14px 34px rgba(54, 200, 85, 0.2);
+}
+
+.eco-card-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(70, 218, 127, 0.13);
+  color: #68e68d;
+  flex-shrink: 0;
+}
+
+.eco-card b {
+  font-size: 12px;
+  display: block;
+  color: #ffffff;
+}
+
+.eco-card small {
+  font-size: 10px;
+  display: block;
+  color: #91aabd;
+  margin-top: 4px;
+}
+
+.card-one {
+  top: 28px;
+  left: 4%;
+}
+
+.card-two {
+  top: 28px;
+  right: 1%;
+  animation-delay: 0.7s;
+}
+
+.card-three {
+  top: 43%;
+  left: -3%;
+  animation-delay: 1.2s;
+}
+
+.card-four {
+  top: 43%;
+  right: -3%;
+  animation-delay: 0.5s;
+}
+
+.card-five {
+  bottom: 24px;
+  left: 7%;
+  animation-delay: 1.5s;
+}
+
+.card-six {
+  bottom: 24px;
+  right: 2%;
+  animation-delay: 1s;
+}
+
+@keyframes floatCard {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 1050px) {
+  .eco-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .eco-content {
+    max-width: 700px;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .eco-content>p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .eco-visual {
+    min-height: 470px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cocraf-ecosystem {
+    padding: 72px 18px;
+  }
+
+  .eco-content h2 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+  }
+
+  .eco-content>p {
+    font-size: 14px;
+  }
+
+  .eco-visual {
+    min-height: 420px;
+    transform: scale(0.82);
+    margin: -25px -35px;
+  }
+
+  .eco-orbit {
+    width: 290px;
+    height: 290px;
+  }
+
+  .eco-orbit.inner {
+    width: 220px;
+    height: 220px;
+  }
+
+  .eco-core {
+    width: 140px;
+    height: 140px;
+  }
+
+  .eco-core-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .eco-card {
+    min-width: 125px;
+    padding: 10px;
+    gap: 7px;
+  }
+
+  .eco-card-icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .eco-card b {
+    font-size: 10px;
+  }
+
+  .eco-card small {
+    font-size: 8px;
+  }
+
+  .card-three {
+    left: -1%;
+  }
+
+  .card-four {
+    right: -1%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .eco-orbit,
+  .eco-card,
+  .eco-link-path {
+    animation: none;
+  }
+
+  .eco-signal-dot {
+    display: none;
+  }
+}
+
+/* High-Quality CoCraf Top Banner Visual Image */
+.cocraf-hero-img-wrap {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(103, 200, 74, 0.34);
+  box-shadow:
+    0 32px 68px -20px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(34, 211, 238, 0.14),
+    0 0 42px -12px rgba(73, 164, 41, 0.28);
+  animation: cocrafShotFloat 6.5s ease-in-out infinite;
+}
+
+.cocraf-hero-img-wrap:hover {
+  animation-play-state: paused;
+}
+
+.cocraf-hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transform-origin: center center;
+  animation: cocrafShotPan 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cocraf-hero-img-wrap:hover .cocraf-hero-img {
+  animation-play-state: paused;
+}
+
+.cocraf-hero-img-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cocraf-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 12, 34, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Original CoCraf Smart Pipeline Card Stack (Zero competitor resemblance)
+   ========================================================================== */
+.cocraf-pipeline-card {
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(103, 200, 74, 0.28);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow:
+    0 28px 60px -20px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cocraf-pipeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.cocraf-pipeline-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #67C84A;
+  box-shadow: 0 0 0 4px rgba(103, 200, 74, 0.2);
+}
+
+.cocraf-pipeline-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.cocraf-pipeline-live {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #98e882;
+  background: rgba(73, 164, 41, 0.18);
+  border: 1px solid rgba(103, 200, 74, 0.32);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.cocraf-pipeline-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 16px;
+}
+
+.cocraf-pipeline-rail {
+  position: absolute;
+  left: 3px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(103, 200, 74, 0.2), rgba(103, 200, 74, 0.55), rgba(103, 200, 74, 0.2));
+  border-radius: 999px;
+}
+
+.cocraf-pipeline-pulse {
+  position: absolute;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #67C84A;
+  box-shadow: 0 0 12px rgba(103, 200, 74, 0.95);
+  animation: cocrafRailMove 2.8s ease-in-out infinite;
+}
+
+.cocraf-pipeline-pulse-2 {
+  background: #d9f99d;
+  animation-delay: -1.4s;
+}
+
+@keyframes cocrafRailMove {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    top: 96%;
+    opacity: 0;
+  }
+}
+
+.cocraf-pipeline-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 15px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.cocraf-pipeline-step:hover,
+.cocraf-pipeline-step.is-highlight {
+  background: rgba(73, 164, 41, 0.14);
+  border-color: rgba(103, 200, 74, 0.48);
+  transform: translateX(4px);
+}
+
+.cocraf-pipeline-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d9f99d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cocraf-pipeline-icon.is-green {
+  background: linear-gradient(135deg, var(--cc-primary), var(--cc-accent));
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.cocraf-pipeline-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cocraf-pipeline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.cocraf-pipeline-row strong {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.cocraf-pipeline-chip {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.cocraf-pipeline-chip.is-green {
+  color: #052e16;
+  background: #67C84A;
+}
+
+.cocraf-pipeline-body p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.cocraf-pipeline-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  text-align: center;
+}
+
+.cocraf-pm-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 3px;
+}
+
+.cocraf-pm-val {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Section 6: How CoCraf Works (Feature Flow + Real Demo Video)
+   ========================================================================== */
+.cocraf-video-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #001738 0%, #000c22 100%);
+  border-top: 1px solid rgba(103, 200, 74, 0.22);
+  color: #ffffff;
+  padding: 88px 1.5rem;
+}
+
+.cocraf-video-inner {
+  width: 100%;
+  max-width: calc(var(--container-wide, 1440px) - 3rem);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 54px;
+  align-items: center;
+}
+
+.cocraf-wf-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+.cocraf-wf-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.cocraf-wf-step:hover {
+  transform: translateX(4px);
+  background: rgba(73, 164, 41, 0.14);
+  border-color: rgba(103, 200, 74, 0.45);
+}
+
+.cocraf-wf-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--cc-primary), var(--cc-accent));
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cocraf-wf-step h3 {
+  margin: 0 0 3px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.cocraf-wf-step p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: #cbd5e1;
+}
+
+.cocraf-video-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #061830;
+  border: 1px solid rgba(103, 200, 74, 0.36);
+  box-shadow:
+    0 32px 68px -20px rgba(0, 0, 0, 0.65),
+    0 0 38px -12px rgba(73, 164, 41, 0.28);
+}
+
+.cocraf-video-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.cocraf-video-url {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.cocraf-video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000c22;
+}
+
+@media (max-width: 1024px) {
+  .cocraf-video-inner {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+}
+
+/* ==========================================================================
+   Section 4: Software Screenshot Showcase (Left Copy + Right Image Frame)
+   ========================================================================== */
+.cocraf-shot-section {
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  padding: 88px 1.5rem;
+  border-top: 1px solid #e6edf5;
+}
+
+.cocraf-shot-inner {
+  width: 100%;
+  max-width: calc(var(--container-wide, 1440px) - 3rem);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.cocraf-shot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.cocraf-shot-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--cc-navy);
+}
+
+.cocraf-shot-frame {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 23, 56, 0.12);
+  box-shadow:
+    0 30px 64px -22px rgba(0, 23, 56, 0.22),
+    0 10px 24px -10px rgba(62, 143, 42, 0.12);
+  overflow: hidden;
+  animation: cocrafShotFloat 6.5s ease-in-out infinite;
+  transition: box-shadow 0.3s ease;
+}
+
+.cocraf-shot-frame:hover {
+  animation-play-state: paused;
+  box-shadow:
+    0 36px 72px -22px rgba(0, 23, 56, 0.28),
+    0 14px 28px -10px rgba(62, 143, 42, 0.22);
+}
+
+.cocraf-shot-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--cc-border);
+}
+
+.cocraf-shot-url {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cc-subtle);
+  background: #eef2f6;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.cocraf-shot-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@keyframes cocrafShotFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes cocrafShotPan {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+
+  33% {
+    transform: scale(1.045) translate3d(-1%, -0.8%, 0);
+  }
+
+  66% {
+    transform: scale(1.045) translate3d(1%, -0.5%, 0);
+  }
+
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+}
+
+.cocraf-shot-placeholder {
+  aspect-ratio: 16 / 10;
+  background:
+    radial-gradient(ellipse 60% 60% at 50% 40%, rgba(103, 200, 74, 0.14), transparent 70%),
+    linear-gradient(145deg, #f4faf4 0%, #eef4fb 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  gap: 10px;
+}
+
+.cocraf-shot-ph-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--cc-primary), var(--cc-accent));
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 24px -10px rgba(62, 143, 42, 0.5);
+}
+
+.cocraf-shot-ph-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--cc-navy);
+}
+
+.cocraf-shot-ph-sub {
+  font-size: 0.82rem;
+  color: var(--cc-muted);
+  max-width: 340px;
+  line-height: 1.5;
+}
+
+.cocraf-shot-ph-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--cc-primary);
+  background: #ffffff;
+  border: 1px dashed rgba(73, 164, 41, 0.5);
+  padding: 5px 12px;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+@media (max-width: 1024px) {
+  .cocraf-shot-inner {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+}
+
+/* ==========================================================================
+   Section 1b: Highlights Strip & Horizontal 6-Step Course Creation Flow
+   ========================================================================== */
+.cocraf-studio-band {
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbf8 100%);
+  border-bottom: 1px solid #e6edf5;
+}
+
+.cocraf-strip-bar {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #eef2f7;
+  padding: 22px 1.5rem;
+}
+
+.cocraf-strip-inner {
+  width: 100%;
+  max-width: calc(var(--container-wide, 1440px) - 3rem);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 28px;
+  align-items: center;
+}
+
+.cocraf-strip-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cocraf-strip-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: #dcfce7;
+  color: #16a34a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cocraf-strip-title {
+  margin: 0 0 2px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--cc-navy);
+  line-height: 1.25;
+}
+
+.cocraf-strip-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--cc-subtle);
+  line-height: 1.35;
+}
+
+.cocraf-flowband-inner {
+  width: 100%;
+  max-width: var(--container-wide, 1440px);
+  margin: 0 auto;
+  padding: 62px 1.5rem 68px;
+  text-align: center;
+}
+
+.cocraf-flowband-pill {
+  display: inline-block;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  margin-bottom: 18px;
+}
+
+.cocraf-flowband-heading {
+  font-family: 'Plus Jakarta Sans', 'Outfit', 'Inter', sans-serif;
+  font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--cc-navy);
+  margin: 0 0 16px;
+}
+
+.cocraf-flowband-desc {
+  margin: 0 auto 10px;
+  font-size: 0.98rem;
+  color: var(--cc-muted);
+  line-height: 1.62;
+  max-width: 820px;
+}
+
+.cocraf-flowband-desc.is-secondary {
+  margin-bottom: 42px;
+  color: var(--cc-subtle);
+}
+
+.cocraf-flowband-steps {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.cocraf-flowband-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.cocraf-flowband-circle {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #e6f6ec;
+  color: #16a34a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  animation: cocrafFlowCirclePulse 7.7s ease-in-out infinite;
+  animation-delay: var(--step-delay, 0s);
+}
+
+.cocraf-flowband-circle::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid rgba(73, 164, 41, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  animation: cocrafFlowRingRipple 7.7s ease-out infinite;
+  animation-delay: var(--step-delay, 0s);
+}
+
+.cocraf-flowband-step:hover .cocraf-flowband-circle {
+  transform: translateY(-4px);
+  background: #dcfce7;
+  box-shadow: 0 12px 24px -10px rgba(22, 163, 74, 0.28);
+}
+
+.cocraf-flowband-label {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--cc-navy);
+}
+
+.cocraf-flowband-sub {
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: var(--cc-subtle);
+  max-width: 185px;
+}
+
+.cocraf-flowband-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 48px;
+  min-width: 24px;
+  margin-top: 27px;
+  color: #86efac;
+}
+
+.cocraf-flowband-track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(90deg,
+      rgba(73, 164, 41, 0.35) 0 4px,
+      transparent 4px 8px);
+  margin-right: -3px;
+}
+
+.cocraf-flowband-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #49A429;
+  box-shadow: 0 0 10px rgba(103, 200, 74, 0.95);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: cocrafFlowDotTravel 7.7s linear infinite;
+  animation-delay: var(--step-delay, 0s);
+}
+
+.cocraf-flowband-arrowhead {
+  color: #49A429;
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+@keyframes cocrafFlowCirclePulse {
+
+  0%,
+  17%,
+  100% {
+    transform: translateY(0) scale(1);
+    background: #e6f6ec;
+    box-shadow: none;
+  }
+
+  7% {
+    transform: translateY(-4px) scale(1.06);
+    background: #d5f5e0;
+    box-shadow: 0 10px 24px -8px rgba(73, 164, 41, 0.36);
+  }
+}
+
+@keyframes cocrafFlowRingRipple {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  4% {
+    opacity: 0.75;
+  }
+
+  16%,
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes cocrafFlowDotTravel {
+
+  0%,
+  5% {
+    left: 0%;
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  20% {
+    left: 100%;
+    opacity: 1;
+  }
+
+  23%,
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cocraf-flowband-circle,
+  .cocraf-flowband-circle::after,
+  .cocraf-flowband-dot {
+    animation: none;
+  }
+
+  .cocraf-flowband-dot {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1180px) {
+  .cocraf-flowband-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .cocraf-flowband-arrow {
+    display: none;
+  }
+
+  .cocraf-flowband-step {
+    width: auto;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cocraf-strip-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cocraf-strip-inner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cocraf-flowband-inner {
+    padding: 46px 1rem 50px;
+  }
+
+  .cocraf-flowband-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+}
+
+/* ==========================================================================
+   Section 3: Light "ONE PLATFORM" Content Lifecycle Section
+   ========================================================================== */
+.cocraf-lifecycle-section {
+  width: 100%;
+  background:
+    radial-gradient(ellipse 50% 60% at 82% 50%, rgba(73, 164, 41, 0.08), transparent 65%),
+    linear-gradient(180deg, #f4f7fb 0%, #f8fafc 100%);
+  padding: 92px 1.5rem;
+  border-top: 1px solid #e6edf5;
+}
+
+.cocraf-lifecycle-inner {
+  width: 100%;
+  max-width: calc(var(--container-wide, 1440px) - 3rem);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.cocraf-lc-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cc-primary);
+  margin-bottom: 14px;
+}
+
+.cocraf-lc-heading {
+  font-family: 'Plus Jakarta Sans', 'Outfit', 'Inter', sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--cc-navy);
+  margin: 0 0 14px;
+}
+
+.cocraf-lc-heading strong {
+  font-weight: 800;
+  color: var(--cc-navy);
+}
+
+.cocraf-lc-sub {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--cc-muted);
+  margin: 0 0 34px;
+  max-width: 500px;
+}
+
+.cocraf-lc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cocraf-lc-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 15px 16px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -16px rgba(0, 23, 56, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cocraf-lc-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(73, 164, 41, 0.45);
+  box-shadow: 0 14px 28px -16px rgba(0, 23, 56, 0.22);
+}
+
+.cocraf-lc-item.is-active {
+  background: linear-gradient(180deg, #ffffff 0%, #f3fbf3 100%);
+  border-color: var(--cc-accent);
+  box-shadow:
+    0 14px 30px -16px rgba(62, 143, 42, 0.34),
+    0 0 0 3px rgba(73, 164, 41, 0.12);
+}
+
+.cocraf-lc-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cocraf-lc-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cocraf-lc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.cocraf-lc-card-num {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.cocraf-lc-item.is-active .cocraf-lc-card-num {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.cocraf-lc-item-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--cc-navy);
+  margin: 0;
+}
+
+.cocraf-lc-item.is-active .cocraf-lc-item-title {
+  color: var(--cc-primary);
+}
+
+.cocraf-lc-item-desc {
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--cc-muted);
+  margin: 0;
+}
+
+/* Interactive Circular Orbit Diagram */
+.cocraf-orbit-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.cocraf-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cocraf-orbit-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #0b2d5f 0%, #001738 62%, #000c22 100%);
+  border: 2px solid rgba(103, 200, 74, 0.55);
+  box-shadow:
+    0 22px 46px -14px rgba(0, 23, 56, 0.48),
+    0 0 0 10px rgba(73, 164, 41, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  z-index: 3;
+}
+
+.cocraf-orbit-hub-brand {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.cocraf-orbit-hub-sub {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cc-vibrant);
+  margin-top: 2px;
+}
+
+.cocraf-orbit-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  min-width: 96px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  color: var(--cc-navy);
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px -10px rgba(0, 23, 56, 0.16);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cocraf-orbit-node:hover {
+  border-color: var(--cc-accent);
+  color: var(--cc-primary);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.cocraf-orbit-node.is-active {
+  background: linear-gradient(135deg, var(--cc-primary), var(--cc-accent));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 14px 28px -10px rgba(62, 143, 42, 0.52);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .cocraf-studio-head {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .cocraf-workspace {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .cocraf-preview {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid var(--cc-border);
+  }
+
+  .cocraf-preview-shell {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .cocraf-control-inner,
+  .cocraf-lifecycle-inner {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .cocraf-control-copy,
+  .cocraf-lc-sub {
+    max-width: 620px;
+  }
+}
+
+@media (max-width: 720px) {
+  .cocraf-nav {
+    padding: 16px 18px 6px;
+  }
+
+  .cocraf-brand-tag {
+    display: none;
+  }
+
+  .cocraf-hero {
+    padding: 44px 16px 56px;
+  }
+
+  .cocraf-bento-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .cocraf-control-section,
+  .cocraf-lifecycle-section {
+    padding: 64px 18px;
+  }
+
+  .cocraf-lc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cocraf-orbit-wrap {
+    max-width: 320px;
+  }
+
+  .cocraf-orbit-hub {
+    width: 112px;
+    height: 112px;
+  }
+
+  .cocraf-orbit-hub-brand {
+    font-size: 1rem;
+  }
+
+  .cocraf-orbit-node {
+    min-width: 76px;
+    padding: 7px 11px;
+    font-size: 0.74rem;
+  }
+
+  .cocraf-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .cocraf-outline {
+    border-right: none;
+    border-bottom: 1px solid var(--cc-border);
+  }
+
+  .cocraf-cta-row {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .cocraf-btn-primary,
+  .cocraf-btn-secondary {
+    width: 100%;
+  }
+
+  .cocraf-media-strip {
+    grid-template-columns: 1fr;
+  }
+}

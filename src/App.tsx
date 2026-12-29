@@ -31,6 +31,7 @@ const RouteSeoSynchronizer: React.FC<{ route: string }> = ({ route }) => {
 
 // P0.1 Optimization: Lazy-load secondary pages and heavy administrative tooling
 const AdminControlCenter = lazy(() => import('./components/admin/AdminControlCenter').then(m => ({ default: m.AdminControlCenter })));
+const CoCrafLandingPage = lazy(() => import('./pages/cocraf/CoCrafLandingPage').then(m => ({ default: m.CoCrafLandingPage })));
 const ExperimentalHomepage = lazy(() => import('./components/ExperimentalHomepage').then(m => ({ default: m.ExperimentalHomepage })));
 const ServicePageTemplate = lazy(() => import('./components/templates/ServicePageTemplate').then(m => ({ default: m.ServicePageTemplate })));
 const CaseStudyPageTemplate = lazy(() => import('./components/templates/CaseStudyPageTemplate').then(m => ({ default: m.CaseStudyPageTemplate })));
@@ -149,14 +150,14 @@ export const App: React.FC = () => {
   }
 
   // Subdirectory normalization for live server deployment
-  const isLiveSubdirectory = 
+  const isLiveSubdirectory =
     window.location.pathname.startsWith('/dev/website-transformation') ||
     window.location.pathname.startsWith('/website-transformation');
   const basePath = window.location.pathname.startsWith('/dev/website-transformation')
     ? '/dev/website-transformation'
     : window.location.pathname.startsWith('/website-transformation')
-    ? '/website-transformation'
-    : '';
+      ? '/website-transformation'
+      : '';
 
   // Clean path: strip query strings, hashes, and trailing slashes
   const cleanPathWithoutQueryOrHash = currentPath.split('#')[0].split('?')[0];
@@ -291,6 +292,40 @@ export const App: React.FC = () => {
     }
   };
 
+  // CoCraf product landing page (direct URL only — uses global Header/Footer + RouteSeoSynchronizer, not in nav menu)
+  if (normalizedPath === '/cocraf' || normalizedPath.startsWith('/cocraf/')) {
+    return (
+      <BusinessFactsProvider>
+        <RouteSeoSynchronizer route={normalizedPath} />
+        <div className="hexalearn-app-root">
+          <Header
+            currentPath={currentPath}
+            onOpenConsultation={() => handleOpenConsultation('CoCraf Inquiry')}
+            onNavigateSection={handleNavigateSection}
+            onNavigate={handleNavigate}
+          />
+          <Suspense fallback={<div style={{ minHeight: '100vh', backgroundColor: '#000c22' }} />}>
+            <CoCrafLandingPage />
+          </Suspense>
+          <Footer
+            onOpenConsultation={() => handleOpenConsultation('CoCraf Footer Inquiry')}
+            onNavigate={handleNavigate}
+          />
+          <Modal
+            isOpen={isConsultationModalOpen}
+            onClose={() => setIsConsultationModalOpen(false)}
+          >
+            <ConsultationForm
+              initialDepartment={consultationTopic}
+              sourceRoute={normalizedPath}
+              sourceSection={consultationTopic}
+            />
+          </Modal>
+        </div>
+      </BusinessFactsProvider>
+    );
+  }
+
   // Route Parsing based on normalized path
   const pathParts = normalizedPath.split('/').filter(Boolean);
 
@@ -344,21 +379,21 @@ export const App: React.FC = () => {
   }
   const currentJobData = jobSlug
     ? JOB_OPENINGS_DATA[jobSlug] || {
-        id: jobSlug,
-        slug: jobSlug,
-        title: jobSlug.replace(/-/g, ' '),
-        department: 'Enterprise Practice',
-        location: 'Bhubaneswar',
-        type: 'Full-Time',
-        experience: '',
-        summary: '',
-        aboutRole: '',
-        responsibilities: [],
-        requiredSkills: [],
-        preferredSkills: [],
-        whatWeOffer: [],
-        status: 'ACTIVE' as const
-      }
+      id: jobSlug,
+      slug: jobSlug,
+      title: jobSlug.replace(/-/g, ' '),
+      department: 'Enterprise Practice',
+      location: 'Bhubaneswar',
+      type: 'Full-Time',
+      experience: '',
+      summary: '',
+      aboutRole: '',
+      responsibilities: [],
+      requiredSkills: [],
+      preferredSkills: [],
+      whatWeOffer: [],
+      status: 'ACTIVE' as const
+    }
     : null;
 
   // 5. Static Route Checks
@@ -418,10 +453,10 @@ export const App: React.FC = () => {
   const isMultimediaDemos = normalizedPath === '/multimedia/demos' || normalizedPath === '/services/multimedia/demos' || (pathParts.length === 2 && pathParts[0] === 'multimedia' && pathParts[1] === 'demos') || (pathParts.length === 3 && pathParts[0] === 'services' && pathParts[1] === 'multimedia' && pathParts[2] === 'demos') || normalizedPath.startsWith('/multimedia/demos') || normalizedPath.includes('multimedia/demos');
   const isDigitalMarketingDemos = normalizedPath === '/digital-marketing/demos' || normalizedPath === '/services/digital-marketing/demos' || normalizedPath === '/digital-growth/demos' || normalizedPath === '/services/digital-growth/demos' || (pathParts.length === 2 && (pathParts[0] === 'digital-marketing' || pathParts[0] === 'digital-growth') && pathParts[1] === 'demos') || (pathParts.length === 3 && pathParts[0] === 'services' && (pathParts[1] === 'digital-marketing' || pathParts[1] === 'digital-growth') && pathParts[2] === 'demos') || normalizedPath.startsWith('/digital-marketing/demos') || normalizedPath.startsWith('/digital-growth/demos');
   const isQaDemos = normalizedPath === '/qa/demos' || normalizedPath === '/services/qa/demos' || (pathParts.length === 2 && pathParts[0] === 'qa' && pathParts[1] === 'demos') || (pathParts.length === 3 && pathParts[0] === 'services' && pathParts[1] === 'qa' && pathParts[2] === 'demos') || normalizedPath.startsWith('/qa/demos');
-  const isVideoPlayer = 
-    normalizedPath === '/demos/video-player' || 
-    normalizedPath === '/demo-player' || 
-    normalizedPath === '/demos/player' || 
+  const isVideoPlayer =
+    normalizedPath === '/demos/video-player' ||
+    normalizedPath === '/demo-player' ||
+    normalizedPath === '/demos/player' ||
     (pathParts.length >= 2 && pathParts[0] === 'demos' && (pathParts[1] === 'video-player' || pathParts[1] === 'player')) ||
     normalizedPath.startsWith('/demos/video-player') ||
     normalizedPath.startsWith('/demo-player');
@@ -435,23 +470,23 @@ export const App: React.FC = () => {
   const isLifeAtHexaLearn = normalizedPath === '/life-at-hexalearn' || normalizedPath === '/company/life-at-hexalearn' || normalizedPath.includes('life-at-hexalearn');
   const isExpertise = normalizedPath === '/our-expertise' || normalizedPath === '/expertise' || normalizedPath === '/services' || normalizedPath.includes('our-expertise');
   const isContact = normalizedPath === '/contact';
-  const isPrivacyPolicy = 
-    normalizedPath === '/privacy-policy' || 
-    normalizedPath.startsWith('/privacy') || 
+  const isPrivacyPolicy =
+    normalizedPath === '/privacy-policy' ||
+    normalizedPath.startsWith('/privacy') ||
     normalizedPath.includes('privacy-policy');
-  const isTerms = 
-    normalizedPath === '/terms' || 
-    normalizedPath.startsWith('/terms') || 
+  const isTerms =
+    normalizedPath === '/terms' ||
+    normalizedPath.startsWith('/terms') ||
     normalizedPath.includes('terms-of-service') ||
     normalizedPath.includes('terms-and-conditions');
-  const isDisclaimer = 
-    normalizedPath === '/disclaimer' || 
+  const isDisclaimer =
+    normalizedPath === '/disclaimer' ||
     normalizedPath.startsWith('/disclaimer') ||
     normalizedPath.includes('disclaimer');
-  const isSitemap = 
-    normalizedPath === '/sitemap' || 
-    normalizedPath === '/site-map' || 
-    normalizedPath.startsWith('/sitemap') || 
+  const isSitemap =
+    normalizedPath === '/sitemap' ||
+    normalizedPath === '/site-map' ||
+    normalizedPath.startsWith('/sitemap') ||
     normalizedPath.startsWith('/site-map') ||
     normalizedPath.includes('sitemap') ||
     normalizedPath.includes('site-map');
@@ -460,832 +495,832 @@ export const App: React.FC = () => {
     <BusinessFactsProvider>
       <RouteSeoSynchronizer route={normalizedPath} />
       <div className="hexalearn-app-root">
-      {/* 01. Enterprise Navigation Header */}
-      <Header
-        currentPath={currentPath}
-        onOpenConsultation={() => handleOpenConsultation('Header Action')}
-        onNavigateSection={handleNavigateSection}
-        onNavigate={handleNavigate}
-      />
-
-      {/* Main Content: Dynamic Enterprise Route Rendering or Frozen Homepage */}
-      {isContact ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <ContactPage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isPrivacyPolicy ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <LegalPageTemplate
-              type="privacy-policy"
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isTerms ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <LegalPageTemplate
-              type="terms"
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isDisclaimer ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <LegalPageTemplate
-              type="disclaimer"
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isSitemap ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <LegalPageTemplate
-              type="sitemap"
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isExpertise ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <ExpertisePage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : currentIndustryData ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <IndustryPageTemplate
-              data={currentIndustryData}
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isIndustriesListing ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <IndustriesListing
-              onSelectIndustry={(slug) => handleNavigate(`/industries/${slug}`)}
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : currentCaseStudyData ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <CaseStudyPageTemplate
-              data={currentCaseStudyData}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isBrochures ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <BrochuresPage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isInsights ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <InsightsPage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isGlossary ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <GlossaryPage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isCaseStudiesListing ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <CaseStudiesListing
-              onSelectCaseStudy={(slug) => handleNavigate(`/case-studies/${slug}`)}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isAboutHexaLearn ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <AboutHexaLearnPage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isLeadership ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <LeadershipPage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isWhyHexaLearn ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <WhyHexaLearnPage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isQualitySecurity ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <QualitySecurityPage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isGlobalPresence ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <GlobalPresencePage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isHowWeWork ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <HowWeWorkPage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : currentJobData ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <JobDetailPage
-              job={currentJobData}
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isCareers ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <CareersPage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isLifeAtHexaLearn ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <LifeAtHexaLearnPage
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isElearningDemos ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <ElearningDemosPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isSoftwareDemos ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <SoftwareDemosPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isVideoPlayer ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh', backgroundColor: '#030a1a' }} />}>
-            <VideoDemoPlayerPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isMultimediaDemos ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <MultimediaDemosPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isDigitalMarketingDemos ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <DigitalMarketingDemosPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isQaDemos ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <QaDemosPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isElearningLanding ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <ElearningLandingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isCustomSoftware ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <CustomSoftwarePage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isWebsiteDesignDev ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <WebsiteDesignDevelopmentPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isWebApplication ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <WebApplicationPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isEnterpriseApps ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <EnterpriseApplicationsPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isSaasDevelopment ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <SaasDevelopmentPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isLearningTechnology ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <LearningTechnologyPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isLmsDevelopment ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <LmsDevelopmentPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isMoodle ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <MoodlePage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isAuthoringTools ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <AuthoringToolsPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isAiApplications ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <AiApplicationsPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isMobileApps ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <MobileAppsPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isApis ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <ApisPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isAwsCloud ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <AwsCloudPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isModernization ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <ModernizationPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isSoftwareLanding ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <SoftwareLandingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isEnterpriseSeo ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <EnterpriseSeoPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isAiSearchGeo ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <AiSearchGeoPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isContentStrategy ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <ContentStrategyPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isPaidSearch ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <PaidSearchPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isSocialMarketing ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <SocialMarketingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isMarketingAutomation ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <MarketingAutomationPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isCro ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <CroPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isDigitalMarketingLanding ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <DigitalMarketingLandingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isMultimediaLanding ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <MultimediaLandingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isGraphicDesign ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <GraphicDesignPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isBrandIdentity ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <BrandIdentityPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isUiUxDesign ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <UiUxDesignPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isElearningMedia ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <ElearningMediaPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isMotionGraphics ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <MotionGraphicsPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isExplainerVideos ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <ExplainerVideosPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isTwoDAnimation ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <TwoDAnimationPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isThreeDAnimation ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <ThreeDAnimationPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isCorporateVideo ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <CorporateVideoPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isAiVideo ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <AiVideoPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isPostProduction ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <PostProductionPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isQaLanding ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <QaLandingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isTestAutomation ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <TestAutomationPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isFunctionalTesting ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <FunctionalTestingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isAppTesting ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <AppTestingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isAiTesting ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <AiTestingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isPerformanceTesting ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <PerformanceTestingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isUiUxTesting ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <UiUxTestingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isAccessibilityTesting ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <AccessibilityTestingPage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : isUatGovernance ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <UatGovernancePage
-              onNavigate={handleNavigate}
-              onOpenConsultation={handleOpenConsultation}
-            />
-          </Suspense>
-        </main>
-      ) : currentServiceData ? (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <ServicePageTemplate
-              data={currentServiceData}
-              onOpenConsultation={handleOpenConsultation}
-              onNavigate={handleNavigate}
-            />
-          </Suspense>
-        </main>
-      ) : isHome ? (
-        <main>
-          {/* 01. Who is HexaLearn?: Hero & Strategic Differentiator */}
-          <Hero
-            onOpenConsultation={() => handleOpenConsultation('Header Action')}
-            onNavigate={handleNavigate}
-            contentMode={contentMode}
-          />
-
-          {/* 02. Why should I trust HexaLearn?: Enterprise Credibility & ISO Strip */}
-          <CredibilityStrip />
-
-          {/* 03. What enterprise problems can HexaLearn solve?: Enterprise Problems We Solve */}
-          <EnterpriseProblems
-            onOpenConsultation={handleOpenConsultation}
-            contentMode={contentMode}
-          />
-
-          {/* 04. Why can HexaLearn solve them?: Integrated Capability Ecosystem */}
-          <CapabilityEcosystem
-            onOpenConsultation={handleOpenConsultation}
-            onExploreDepartment={(deptId) => handleNavigateSection(deptId)}
-            onNavigate={handleNavigate}
-            contentMode={contentMode}
-          />
-
-          {/* 05. How does HexaLearn deliver & how do clients engage?: How We Work & Flexible Engagement */}
-          <HowWeWork
-            onOpenConsultation={handleOpenConsultation}
-            contentMode={contentMode}
-          />
-
-          {/* 06. What technology & innovation differentiates HexaLearn?: Monolithic Layered Technology Stack (Phase 2P) */}
-          <LayeredTechnologyArchitecture
-            onOpenConsultation={handleOpenConsultation}
-            onNavigate={handleNavigate}
-            contentMode={contentMode}
-          />
-
-          {/* 07. What has HexaLearn actually delivered?: Proven Enterprise Delivery & Case Studies */}
-          <CaseStudies
-            onOpenConsultation={handleOpenConsultation}
-            onNavigate={handleNavigate}
-            contentMode={contentMode}
-          />
-
-          {/* 08. Proof, Not Promises: Enterprise Audit Ledger & Quantified Testimonial Bento */}
-          <TestimonialsLedgerProof onOpenConsultation={handleOpenConsultation} />
-
-          {/* 09. Where does HexaLearn operate?: Cross-Sector Depth & Global Delivery */}
-          <GlobalIntelligenceField
-            onOpenConsultation={handleOpenConsultation}
-            onNavigate={handleNavigate}
-            contentMode={contentMode}
-          />
-
-          {/* 10. What should the enterprise do next?: Consultative Enterprise CTA */}
-          <EnterpriseCTA
-            onOpenConsultation={() => handleOpenConsultation('Enterprise Challenge Form')}
-            onNavigate={handleNavigate}
-            contentMode={contentMode}
-          />
-        </main>
-      ) : (
-        <main>
-          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
-            <NotFoundPage onNavigate={handleNavigate} />
-          </Suspense>
-        </main>
-      )}
-
-      {/* 11. Enterprise Footer */}
-      <Footer
-        onOpenConsultation={() => handleOpenConsultation('Footer Inquiry')}
-        onNavigate={handleNavigate}
-      />
-
-      {/* Floating Free Consultation Quick Action Trigger */}
-      <button
-        className="floating-consultation-btn"
-        onClick={() => handleOpenConsultation('Quick Floating Consultation')}
-        style={{
-          position: 'fixed',
-          right: '0',
-          top: '50%',
-          transform: 'translateY(-50%) rotate(-90deg)',
-          transformOrigin: 'bottom right',
-          zIndex: 99,
-          background: 'linear-gradient(135deg, var(--brand-navy-950, #000c22) 0%, var(--brand-blue-600, #004593) 100%)',
-          color: '#ffffff',
-          padding: '10px 22px',
-          border: '1.5px solid var(--border-accent)',
-          borderBottom: 'none',
-          borderRadius: '8px 8px 0 0',
-          fontSize: '13px',
-          fontWeight: 800,
-          letterSpacing: '0.04em',
-          textTransform: 'uppercase',
-          cursor: 'pointer',
-          whiteSpace: 'nowrap',
-          boxShadow: '-4px 0 20px rgba(0, 18, 56, 0.35)',
-          transition: 'all 0.25s ease',
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '8px'
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.background = 'linear-gradient(135deg, var(--brand-navy-950, #000c22) 0%, var(--brand-blue-700, #003370) 100%)';
-          e.currentTarget.style.color = '#ffffff';
-          e.currentTarget.style.borderColor = 'var(--brand-accent-vibrant, #67C84A)';
-          e.currentTarget.style.boxShadow = '-6px 0 25px rgba(103, 200, 74, 0.35)';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.background = 'linear-gradient(135deg, var(--brand-navy-950, #000c22) 0%, var(--brand-blue-600, #004593) 100%)';
-          e.currentTarget.style.color = '#ffffff';
-          e.currentTarget.style.borderColor = 'var(--border-accent)';
-          e.currentTarget.style.boxShadow = '-4px 0 20px rgba(0, 18, 56, 0.35)';
-        }}
-      >
-        <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-vibrant, #67C84A)', boxShadow: '0 0 8px #67C84A', flexShrink: 0 }} />
-        <span>Talk to an Expert</span>
-      </button>
-
-      {/* Interactive Consultation Modal */}
-      <Modal
-        isOpen={isConsultationModalOpen}
-        onClose={() => setIsConsultationModalOpen(false)}
-      >
-        <ConsultationForm
-          initialDepartment={consultationTopic}
-          sourceRoute={normalizedPath}
-          sourceSection={consultationTopic}
-          serviceContext={currentServiceData?.title || undefined}
-          industryContext={currentIndustryData?.name || undefined}
-          caseStudyId={currentCaseStudyData?.slug || undefined}
-          onSuccess={() => setIsConsultationModalOpen(false)}
-          isModal={true}
+        {/* 01. Enterprise Navigation Header */}
+        <Header
+          currentPath={currentPath}
+          onOpenConsultation={() => handleOpenConsultation('Header Action')}
+          onNavigateSection={handleNavigateSection}
+          onNavigate={handleNavigate}
         />
-      </Modal>
 
-      {/* Official HexaLearn AI Chatbot Widget (Removed per user issue sheet request) */}
-      {/* <ChatbotWidget /> */}
-    </div>
+        {/* Main Content: Dynamic Enterprise Route Rendering or Frozen Homepage */}
+        {isContact ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <ContactPage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isPrivacyPolicy ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <LegalPageTemplate
+                type="privacy-policy"
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isTerms ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <LegalPageTemplate
+                type="terms"
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isDisclaimer ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <LegalPageTemplate
+                type="disclaimer"
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isSitemap ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <LegalPageTemplate
+                type="sitemap"
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isExpertise ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <ExpertisePage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : currentIndustryData ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <IndustryPageTemplate
+                data={currentIndustryData}
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isIndustriesListing ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <IndustriesListing
+                onSelectIndustry={(slug) => handleNavigate(`/industries/${slug}`)}
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : currentCaseStudyData ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <CaseStudyPageTemplate
+                data={currentCaseStudyData}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isBrochures ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <BrochuresPage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isInsights ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <InsightsPage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isGlossary ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <GlossaryPage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isCaseStudiesListing ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <CaseStudiesListing
+                onSelectCaseStudy={(slug) => handleNavigate(`/case-studies/${slug}`)}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isAboutHexaLearn ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <AboutHexaLearnPage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isLeadership ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <LeadershipPage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isWhyHexaLearn ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <WhyHexaLearnPage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isQualitySecurity ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <QualitySecurityPage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isGlobalPresence ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <GlobalPresencePage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isHowWeWork ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <HowWeWorkPage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : currentJobData ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <JobDetailPage
+                job={currentJobData}
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isCareers ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <CareersPage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isLifeAtHexaLearn ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <LifeAtHexaLearnPage
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isElearningDemos ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <ElearningDemosPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isSoftwareDemos ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <SoftwareDemosPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isVideoPlayer ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh', backgroundColor: '#030a1a' }} />}>
+              <VideoDemoPlayerPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isMultimediaDemos ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <MultimediaDemosPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isDigitalMarketingDemos ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <DigitalMarketingDemosPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isQaDemos ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <QaDemosPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isElearningLanding ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <ElearningLandingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isCustomSoftware ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <CustomSoftwarePage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isWebsiteDesignDev ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <WebsiteDesignDevelopmentPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isWebApplication ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <WebApplicationPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isEnterpriseApps ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <EnterpriseApplicationsPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isSaasDevelopment ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <SaasDevelopmentPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isLearningTechnology ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <LearningTechnologyPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isLmsDevelopment ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <LmsDevelopmentPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isMoodle ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <MoodlePage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isAuthoringTools ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <AuthoringToolsPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isAiApplications ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <AiApplicationsPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isMobileApps ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <MobileAppsPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isApis ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <ApisPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isAwsCloud ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <AwsCloudPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isModernization ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <ModernizationPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isSoftwareLanding ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <SoftwareLandingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isEnterpriseSeo ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <EnterpriseSeoPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isAiSearchGeo ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <AiSearchGeoPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isContentStrategy ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <ContentStrategyPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isPaidSearch ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <PaidSearchPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isSocialMarketing ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <SocialMarketingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isMarketingAutomation ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <MarketingAutomationPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isCro ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <CroPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isDigitalMarketingLanding ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <DigitalMarketingLandingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isMultimediaLanding ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <MultimediaLandingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isGraphicDesign ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <GraphicDesignPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isBrandIdentity ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <BrandIdentityPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isUiUxDesign ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <UiUxDesignPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isElearningMedia ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <ElearningMediaPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isMotionGraphics ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <MotionGraphicsPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isExplainerVideos ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <ExplainerVideosPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isTwoDAnimation ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <TwoDAnimationPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isThreeDAnimation ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <ThreeDAnimationPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isCorporateVideo ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <CorporateVideoPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isAiVideo ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <AiVideoPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isPostProduction ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <PostProductionPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isQaLanding ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <QaLandingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isTestAutomation ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <TestAutomationPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isFunctionalTesting ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <FunctionalTestingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isAppTesting ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <AppTestingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isAiTesting ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <AiTestingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isPerformanceTesting ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <PerformanceTestingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isUiUxTesting ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <UiUxTestingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isAccessibilityTesting ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <AccessibilityTestingPage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : isUatGovernance ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <UatGovernancePage
+                onNavigate={handleNavigate}
+                onOpenConsultation={handleOpenConsultation}
+              />
+            </Suspense>
+          </main>
+        ) : currentServiceData ? (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <ServicePageTemplate
+                data={currentServiceData}
+                onOpenConsultation={handleOpenConsultation}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
+          </main>
+        ) : isHome ? (
+          <main>
+            {/* 01. Who is HexaLearn?: Hero & Strategic Differentiator */}
+            <Hero
+              onOpenConsultation={() => handleOpenConsultation('Header Action')}
+              onNavigate={handleNavigate}
+              contentMode={contentMode}
+            />
+
+            {/* 02. Why should I trust HexaLearn?: Enterprise Credibility & ISO Strip */}
+            <CredibilityStrip />
+
+            {/* 03. What enterprise problems can HexaLearn solve?: Enterprise Problems We Solve */}
+            <EnterpriseProblems
+              onOpenConsultation={handleOpenConsultation}
+              contentMode={contentMode}
+            />
+
+            {/* 04. Why can HexaLearn solve them?: Integrated Capability Ecosystem */}
+            <CapabilityEcosystem
+              onOpenConsultation={handleOpenConsultation}
+              onExploreDepartment={(deptId) => handleNavigateSection(deptId)}
+              onNavigate={handleNavigate}
+              contentMode={contentMode}
+            />
+
+            {/* 05. How does HexaLearn deliver & how do clients engage?: How We Work & Flexible Engagement */}
+            <HowWeWork
+              onOpenConsultation={handleOpenConsultation}
+              contentMode={contentMode}
+            />
+
+            {/* 06. What technology & innovation differentiates HexaLearn?: Monolithic Layered Technology Stack (Phase 2P) */}
+            <LayeredTechnologyArchitecture
+              onOpenConsultation={handleOpenConsultation}
+              onNavigate={handleNavigate}
+              contentMode={contentMode}
+            />
+
+            {/* 07. What has HexaLearn actually delivered?: Proven Enterprise Delivery & Case Studies */}
+            <CaseStudies
+              onOpenConsultation={handleOpenConsultation}
+              onNavigate={handleNavigate}
+              contentMode={contentMode}
+            />
+
+            {/* 08. Proof, Not Promises: Enterprise Audit Ledger & Quantified Testimonial Bento */}
+            <TestimonialsLedgerProof onOpenConsultation={handleOpenConsultation} />
+
+            {/* 09. Where does HexaLearn operate?: Cross-Sector Depth & Global Delivery */}
+            <GlobalIntelligenceField
+              onOpenConsultation={handleOpenConsultation}
+              onNavigate={handleNavigate}
+              contentMode={contentMode}
+            />
+
+            {/* 10. What should the enterprise do next?: Consultative Enterprise CTA */}
+            <EnterpriseCTA
+              onOpenConsultation={() => handleOpenConsultation('Enterprise Challenge Form')}
+              onNavigate={handleNavigate}
+              contentMode={contentMode}
+            />
+          </main>
+        ) : (
+          <main>
+            <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+              <NotFoundPage onNavigate={handleNavigate} />
+            </Suspense>
+          </main>
+        )}
+
+        {/* 11. Enterprise Footer */}
+        <Footer
+          onOpenConsultation={() => handleOpenConsultation('Footer Inquiry')}
+          onNavigate={handleNavigate}
+        />
+
+        {/* Floating Free Consultation Quick Action Trigger */}
+        <button
+          className="floating-consultation-btn"
+          onClick={() => handleOpenConsultation('Quick Floating Consultation')}
+          style={{
+            position: 'fixed',
+            right: '0',
+            top: '50%',
+            transform: 'translateY(-50%) rotate(-90deg)',
+            transformOrigin: 'bottom right',
+            zIndex: 99,
+            background: 'linear-gradient(135deg, var(--brand-navy-950, #000c22) 0%, var(--brand-blue-600, #004593) 100%)',
+            color: '#ffffff',
+            padding: '10px 22px',
+            border: '1.5px solid var(--border-accent)',
+            borderBottom: 'none',
+            borderRadius: '8px 8px 0 0',
+            fontSize: '13px',
+            fontWeight: 800,
+            letterSpacing: '0.04em',
+            textTransform: 'uppercase',
+            cursor: 'pointer',
+            whiteSpace: 'nowrap',
+            boxShadow: '-4px 0 20px rgba(0, 18, 56, 0.35)',
+            transition: 'all 0.25s ease',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = 'linear-gradient(135deg, var(--brand-navy-950, #000c22) 0%, var(--brand-blue-700, #003370) 100%)';
+            e.currentTarget.style.color = '#ffffff';
+            e.currentTarget.style.borderColor = 'var(--brand-accent-vibrant, #67C84A)';
+            e.currentTarget.style.boxShadow = '-6px 0 25px rgba(103, 200, 74, 0.35)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = 'linear-gradient(135deg, var(--brand-navy-950, #000c22) 0%, var(--brand-blue-600, #004593) 100%)';
+            e.currentTarget.style.color = '#ffffff';
+            e.currentTarget.style.borderColor = 'var(--border-accent)';
+            e.currentTarget.style.boxShadow = '-4px 0 20px rgba(0, 18, 56, 0.35)';
+          }}
+        >
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-vibrant, #67C84A)', boxShadow: '0 0 8px #67C84A', flexShrink: 0 }} />
+          <span>Talk to an Expert</span>
+        </button>
+
+        {/* Interactive Consultation Modal */}
+        <Modal
+          isOpen={isConsultationModalOpen}
+          onClose={() => setIsConsultationModalOpen(false)}
+        >
+          <ConsultationForm
+            initialDepartment={consultationTopic}
+            sourceRoute={normalizedPath}
+            sourceSection={consultationTopic}
+            serviceContext={currentServiceData?.title || undefined}
+            industryContext={currentIndustryData?.name || undefined}
+            caseStudyId={currentCaseStudyData?.slug || undefined}
+            onSuccess={() => setIsConsultationModalOpen(false)}
+            isModal={true}
+          />
+        </Modal>
+
+        {/* Official HexaLearn AI Chatbot Widget (Removed per user issue sheet request) */}
+        {/* <ChatbotWidget /> */}
+      </div>
     </BusinessFactsProvider>
   );
 };
