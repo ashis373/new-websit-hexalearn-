@@ -178,10 +178,56 @@ const ROUTE_FAQ_ITEMS: Record<string, FaqEntry[]> = {
       name: '4. What are the different types of blended learning models?',
       text: 'Common blended learning models include the flipped classroom, rotation model, flex model, enriched virtual model, and self-blended model. Organizations can select the appropriate approach based on their training objectives and learner requirements.'
     }
+  ],
+  '/services/elearning/microlearning': [
+    {
+      name: 'What is microlearning?',
+      text: 'Microlearning is a learning approach that delivers information through short, focused, and easy-to-understand learning modules. It helps learners acquire specific knowledge or skills in less time through videos, interactive content, quizzes, infographics, and short digital lessons.'
+    },
+    {
+      name: '2. What are the benefits of microlearning for businesses?',
+      text: 'Microlearning helps businesses improve employee engagement, knowledge retention, and training flexibility. It allows employees to learn at their own pace, access information quickly, and develop skills without spending long hours in traditional training sessions.'
+    },
+    {
+      name: '3. What is bite-sized learning content?',
+      text: 'Bite-sized learning content refers to small, focused learning materials designed to communicate one specific concept or skill at a time. Examples include short videos, interactive presentations, quick quizzes, infographics, and brief training modules.'
+    },
+    {
+      name: '4. How does microlearning improve employee training?',
+      text: 'Microlearning improves employee training by breaking complex topics into smaller and manageable lessons. Employees can focus on individual learning objectives, revisit important information, and apply their knowledge more effectively in real workplace situations.'
+    },
+    {
+      name: '5. What types of content are used in microlearning?',
+      text: 'Microlearning can include short educational videos, animated presentations, interactive quizzes, infographics, flashcards, podcasts, scenario-based activities, and mobile-friendly learning modules. The content format depends on the learning objectives and target audience.'
+    }
+  ],
+  '/services/elearning/gamified-learning': [
+    {
+      name: '1. What is gamified learning?',
+      text: 'Gamified learning is an educational approach that uses game elements such as points, badges, leaderboards, challenges, rewards, and progress tracking to make learning more interactive and engaging. It encourages learners to participate actively and achieve learning objectives.'
+    },
+    {
+      name: '2. What are serious games in eLearning?',
+      text: 'Serious games are interactive games designed primarily for educational, training, or skill-development purposes rather than entertainment alone. They allow learners to practice real-world situations, solve problems, and develop practical skills in an engaging environment.'
+    },
+    {
+      name: '3. What are the benefits of gamified learning for businesses?',
+      text: 'Gamified learning helps businesses increase employee engagement, encourage active participation, improve knowledge retention, and motivate employees to complete training programs. It also makes workplace learning more interactive and enjoyable.'
+    },
+    {
+      name: '4. How does gamification improve employee training?',
+      text: 'Gamification improves employee training by introducing challenges, rewards, competition, and interactive activities. These elements encourage employees to participate in training, track their progress, and apply their knowledge through practical learning experiences.'
+    }
   ]
 };
 
-const ROUTE_WEBSITE_SEARCH_CONFIG: Record<string, { name: string; url: string }> = {
+interface WebsiteSearchConfig {
+  name: string;
+  url: string;
+  target?: string;
+}
+
+const ROUTE_WEBSITE_SEARCH_CONFIG: Record<string, WebsiteSearchConfig> = {
   '/services/elearning/custom-elearning': {
     name: 'Custom learning',
     url: 'https://hexalearn.com/services/elearning/custom-elearning'
@@ -197,6 +243,16 @@ const ROUTE_WEBSITE_SEARCH_CONFIG: Record<string, { name: string; url: string }>
   '/services/elearning/blended-learning': {
     name: 'Blended learning solutions',
     url: 'https://hexalearn.com/services/elearning/blended-learning'
+  },
+  '/services/elearning/microlearning': {
+    name: 'Microlearning & bite-sized content',
+    url: 'https://hexalearn.com/services/elearning/microlearning',
+    target: 'https://hexalearn.com/services/elearning/microlearning{search_term_string}'
+  },
+  '/services/elearning/gamified-learning': {
+    name: 'Gamified learning & serious games',
+    url: 'https://hexalearn.com/services/elearning/gamified-learning',
+    target: 'https://hexalearn.com/services/elearning/gamified-learning{search_term_string}'
   }
 };
 
@@ -234,7 +290,7 @@ function buildWebsiteSearchSchema(route: string): Record<string, any> | null {
     url: cfg.url,
     potentialAction: {
       '@type': 'SearchAction',
-      target: '{search_term_string}',
+      target: cfg.target || '{search_term_string}',
       'query-input': 'required name=search_term_string'
     }
   };

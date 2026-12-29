@@ -139,41 +139,149 @@
   z-index: 10;
   max-width: var(--container-wide, 1440px);
   margin: 0 auto;
-  padding: 72px 1.5rem 80px;
+  padding: 68px 1.5rem 80px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   text-align: left;
 }
 
-.cocraf-studio-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: 44px;
-  align-items: center;
-  margin-bottom: 40px;
+.cocraf-coming-banner {
+  position: relative;
+  width: 100%;
+  padding: 72px 1.5rem;
+  margin: 0;
+  background: linear-gradient(135deg, var(--brand-navy-950, #000c22) 0%, var(--cc-navy) 62%, #0a2e1a 100%);
+  border-top: 1px solid rgba(103, 200, 74, 0.24);
+  overflow: hidden;
+  text-align: left;
 }
 
-.cocraf-studio-copy {
+.cocraf-coming-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 210, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 210, 212, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.cocraf-coming-glow {
+  position: absolute;
+  top: -120px;
+  right: 8%;
+  width: 520px;
+  height: 320px;
+  background: radial-gradient(ellipse at center, rgba(103, 200, 74, 0.22), transparent 70%);
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+.cocraf-coming-grid {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-wide, 1440px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 36px;
+}
+
+.cocraf-coming-inner {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+}
+
+.cocraf-coming-graphic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cocraf-coming-svg {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  display: block;
+}
+
+.cocraf-coming-orbit {
+  transform-origin: 230px 150px;
+  animation: rotateOrbit 36s linear infinite;
+}
+
+.cocraf-coming-orbit-inner {
+  transform-origin: 230px 150px;
+  animation: rotateOrbit 24s linear infinite reverse;
+}
+
+.cocraf-coming-emblem {
+  animation: cocrafComingLevitate 4.8s ease-in-out infinite;
+}
+
+.cocraf-coming-pill-float {
+  animation: cocrafComingLevitate 4.2s ease-in-out infinite;
+}
+
+.cocraf-coming-progress-ring {
+  filter: drop-shadow(0 0 8px rgba(103, 200, 74, 0.45));
+  animation: cocrafComingGlowPulse 3.4s ease-in-out infinite;
+}
+
+.cocraf-coming-trace {
+  animation: ecoCircuitFlow 1.8s linear infinite;
+}
+
+@keyframes cocrafComingLevitate {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes cocrafComingGlowPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(103, 200, 74, 0.35));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 14px rgba(103, 200, 74, 0.72));
+  }
+}
+
+@keyframes cocrafHeadlineShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 /* Coming Soon Eyebrow */
 .cocraf-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 6px 16px 6px 8px;
+  padding: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(73, 164, 41, 0.30);
-  box-shadow: 0 8px 24px -10px rgba(62, 143, 42, 0.28);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--cc-navy);
-  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(103, 200, 74, 0.36);
+  backdrop-filter: blur(8px);
+  margin-bottom: 18px;
 }
 
 .cocraf-eyebrow-badge {
@@ -220,25 +328,52 @@
   font-weight: 800;
   line-height: 1.07;
   letter-spacing: -0.035em;
-  color: var(--cc-navy);
+  color: #ffffff;
   margin: 0 0 16px;
 }
 
 .cocraf-headline-accent {
-  background: linear-gradient(115deg, var(--cc-primary) 0%, var(--cc-accent) 48%, #22c55e 100%);
+  background: linear-gradient(115deg, #98e882 0%, var(--cc-vibrant) 40%, #00D2D4 70%, #98e882 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: cocrafHeadlineShimmer 6s ease-in-out infinite;
 }
 
 /* Subtitle */
 .cocraf-subtitle {
   font-size: clamp(1rem, 1.5vw, 1.14rem);
   line-height: 1.62;
-  color: var(--cc-muted);
-  max-width: 580px;
-  margin: 0 0 22px;
+  color: #cbd5e1;
+  max-width: 600px;
+  margin: 0 0 24px;
   font-weight: 400;
+}
+
+.cocraf-coming-banner .cocraf-highlights {
+  justify-content: flex-start;
+}
+
+.cocraf-coming-banner .cocraf-highlight-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(103, 200, 74, 0.30);
+  color: #f1f5f9;
+}
+
+.cocraf-coming-banner .cocraf-cta-row {
+  justify-content: flex-start;
+}
+
+.cocraf-btn-secondary-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.cocraf-btn-secondary-dark:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--cc-vibrant);
 }
 
 /* Highlights Row */
@@ -772,11 +907,12 @@
   color: #92400e;
 }
 
-/* 2x2 Bento Capability Metrics */
+/* 4-Column Capability Metrics */
 .cocraf-bento-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
 }
 
 .cocraf-bento-card {
@@ -999,13 +1135,15 @@
 }
 
 /* ==========================================================================
-   Section 4: The CoCraf Ecosystem (Scoped to .cocraf-root)
+   Section 2: The CoCraf Ecosystem (Aligned to HexaLearn Navy & Digital Green)
    ========================================================================== */
 .cocraf-ecosystem {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background:
-    radial-gradient(ellipse at 80% 50%, rgba(17, 117, 135, 0.18), transparent 42%),
-    linear-gradient(120deg, #06172e, #071d37 65%, #062b3a);
+    radial-gradient(ellipse at 80% 50%, rgba(73, 164, 41, 0.14), transparent 46%),
+    linear-gradient(180deg, var(--brand-navy-950, #000c22) 0%, var(--brand-navy-900, #001738) 100%);
+  border-top: 1px solid rgba(103, 200, 74, 0.22);
+  border-bottom: 1px solid rgba(0, 210, 212, 0.2);
   color: #ffffff;
   padding: 100px 1.5rem;
   overflow: hidden;
@@ -1016,11 +1154,10 @@
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.12;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 55px 55px;
+    linear-gradient(to right, rgba(0, 210, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 210, 212, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
   pointer-events: none;
 }
 
@@ -1044,123 +1181,96 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 9px 15px;
-  border: 1px solid rgba(91, 220, 118, 0.3);
-  background: rgba(54, 185, 91, 0.09);
-  border-radius: 30px;
-  color: #8de69b;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  margin-bottom: 27px;
+  padding: 7px 15px;
+  border: 1px solid rgba(103, 200, 74, 0.38);
+  background: rgba(73, 164, 41, 0.14);
+  border-radius: 999px;
+  color: #d9f99d;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
 }
 
 .eco-label span {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #55d878;
-  box-shadow: 0 0 12px #55d878;
+  background: var(--cc-vibrant);
+  box-shadow: 0 0 12px var(--cc-vibrant);
 }
 
 .eco-content h2 {
   font-family: 'Plus Jakarta Sans', 'Outfit', 'Inter', sans-serif;
-  font-size: clamp(36px, 4.2vw, 58px);
-  line-height: 1.12;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+  line-height: 1.09;
+  letter-spacing: -0.03em;
   font-weight: 800;
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   color: #ffffff;
 }
 
 .eco-content h2 strong {
-  color: #63d879;
+  color: var(--cc-vibrant);
   font-weight: 800;
 }
 
 .eco-content>p {
-  font-size: 16px;
-  color: #b6c8d9;
-  line-height: 1.85;
+  font-size: 1.02rem;
+  color: #cbd5e1;
+  line-height: 1.65;
   max-width: 490px;
-  margin: 0 0 32px;
-}
-
-.eco-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  border: none;
-  color: #ffffff;
-  background: linear-gradient(110deg, #38b84e, #55d45f);
-  padding: 16px 26px;
-  border-radius: 40px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(54, 200, 85, 0.22);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.eco-button:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 35px rgba(54, 200, 85, 0.38);
+  margin: 0 0 30px;
 }
 
 .eco-visual {
-  min-height: 470px;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+  background: transparent;
 }
 
-.eco-links-svg {
-  position: absolute;
-  inset: 0;
+.eco-schematic-svg {
   width: 100%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
+  height: auto;
+  display: block;
+  overflow: visible;
 }
 
-.eco-link-path {
-  stroke: rgba(93, 211, 220, 0.36);
-  stroke-width: 1.5;
-  stroke-dasharray: 5 6;
-  animation: ecoDashFlow 14s linear infinite;
-}
+@keyframes ecoCircuitFlow {
+  from {
+    stroke-dashoffset: 40;
+  }
 
-@keyframes ecoDashFlow {
   to {
-    stroke-dashoffset: -110;
+    stroke-dashoffset: 0;
   }
 }
 
-.eco-glow {
-  width: 330px;
-  height: 330px;
-  border-radius: 50%;
-  background: rgba(25, 196, 157, 0.11);
-  filter: blur(55px);
-  position: absolute;
+@keyframes ecoLaptopFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
 }
 
-.eco-orbit {
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  border: 1px dashed rgba(93, 211, 220, 0.28);
-  border-radius: 50%;
-  animation: rotateOrbit 35s linear infinite;
-}
+@keyframes ecoBeaconPing {
 
-.eco-orbit.inner {
-  width: 255px;
-  height: 255px;
-  border: 1px solid rgba(79, 210, 140, 0.23);
-  animation-direction: reverse;
-  animation-duration: 25s;
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes rotateOrbit {
@@ -1169,148 +1279,28 @@
   }
 }
 
-.eco-core {
-  width: 175px;
-  height: 175px;
-  border-radius: 38px;
-  position: relative;
-  z-index: 3;
-  background: linear-gradient(145deg, #123e53, #08283c);
-  border: 1px solid rgba(82, 219, 163, 0.55);
-  box-shadow:
-    0 0 45px rgba(40, 211, 151, 0.18),
-    inset 0 0 35px rgba(63, 206, 150, 0.1);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transform: rotate(-5deg);
+.eco-halo-orbit {
+  transform-origin: 340px 215px;
+  animation: rotateOrbit 48s linear infinite;
 }
 
-.eco-core-icon {
-  width: 65px;
-  height: 65px;
-  border-radius: 19px;
-  background: linear-gradient(135deg, #65e486, #25a94d);
-  display: grid;
-  place-items: center;
-  font-size: 32px;
-  color: #062b25;
-  font-weight: 800;
-  box-shadow: 0 0 30px rgba(68, 226, 120, 0.35);
+.eco-circuit-trace {
+  stroke-dasharray: 6 6;
+  animation: ecoCircuitFlow 1.6s linear infinite;
 }
 
-.eco-core h3 {
-  margin: 15px 0 0;
-  font-size: 17px;
-  letter-spacing: 2px;
-  color: #ffffff;
+.eco-core-float {
+  animation: ecoLaptopFloat 5s ease-in-out infinite;
 }
 
-.eco-core p {
-  margin: 5px 0 0;
-  color: #83dca7;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-.eco-card {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 162px;
-  padding: 14px 17px;
-  background: rgba(12, 39, 61, 0.94);
-  border: 1px solid rgba(95, 202, 220, 0.3);
-  border-radius: 15px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(12px);
-  animation: floatCard 4s ease-in-out infinite;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.eco-card:hover {
-  border-color: rgba(95, 232, 142, 0.85);
-  box-shadow: 0 14px 34px rgba(54, 200, 85, 0.2);
-}
-
-.eco-card-icon {
-  width: 39px;
-  height: 39px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: rgba(70, 218, 127, 0.13);
-  color: #68e68d;
-  flex-shrink: 0;
-}
-
-.eco-card b {
-  font-size: 12px;
-  display: block;
-  color: #ffffff;
-}
-
-.eco-card small {
-  font-size: 10px;
-  display: block;
-  color: #91aabd;
-  margin-top: 4px;
-}
-
-.card-one {
-  top: 28px;
-  left: 4%;
-}
-
-.card-two {
-  top: 28px;
-  right: 1%;
-  animation-delay: 0.7s;
-}
-
-.card-three {
-  top: 43%;
-  left: -3%;
-  animation-delay: 1.2s;
-}
-
-.card-four {
-  top: 43%;
-  right: -3%;
-  animation-delay: 0.5s;
-}
-
-.card-five {
-  bottom: 24px;
-  left: 7%;
-  animation-delay: 1.5s;
-}
-
-.card-six {
-  bottom: 24px;
-  right: 2%;
-  animation-delay: 1s;
-}
-
-@keyframes floatCard {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
+.eco-beacon {
+  animation: ecoBeaconPing 2.4s ease-in-out infinite;
 }
 
 @media (max-width: 1050px) {
   .eco-container {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 36px;
   }
 
   .eco-content {
@@ -1323,103 +1313,36 @@
     margin-left: auto;
     margin-right: auto;
   }
-
-  .eco-visual {
-    min-height: 470px;
-  }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .cocraf-ecosystem {
     padding: 72px 18px;
   }
 
   .eco-content h2 {
-    font-size: 36px;
+    font-size: 34px;
     letter-spacing: -1.5px;
   }
 
   .eco-content>p {
     font-size: 14px;
   }
-
-  .eco-visual {
-    min-height: 420px;
-    transform: scale(0.82);
-    margin: -25px -35px;
-  }
-
-  .eco-orbit {
-    width: 290px;
-    height: 290px;
-  }
-
-  .eco-orbit.inner {
-    width: 220px;
-    height: 220px;
-  }
-
-  .eco-core {
-    width: 140px;
-    height: 140px;
-  }
-
-  .eco-core-icon {
-    width: 52px;
-    height: 52px;
-  }
-
-  .eco-card {
-    min-width: 125px;
-    padding: 10px;
-    gap: 7px;
-  }
-
-  .eco-card-icon {
-    width: 31px;
-    height: 31px;
-  }
-
-  .eco-card b {
-    font-size: 10px;
-  }
-
-  .eco-card small {
-    font-size: 8px;
-  }
-
-  .card-three {
-    left: -1%;
-  }
-
-  .card-four {
-    right: -1%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-  .eco-orbit,
-  .eco-card,
-  .eco-link-path {
-    animation: none;
-  }
-
-  .eco-signal-dot {
-    display: none;
+  .eco-halo-orbit,
+  .eco-circuit-trace,
+  .eco-core-float,
+  .eco-beacon {
+    animation: none !important;
   }
 }
 
 /* High-Quality CoCraf Top Banner Visual Image */
 .cocraf-hero-img-wrap {
   position: relative;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid rgba(103, 200, 74, 0.34);
-  box-shadow:
-    0 32px 68px -20px rgba(0, 0, 0, 0.62),
-    0 0 0 1px rgba(34, 211, 238, 0.14),
-    0 0 42px -12px rgba(73, 164, 41, 0.28);
   animation: cocrafShotFloat 6.5s ease-in-out infinite;
 }
 
@@ -1433,7 +1356,7 @@
   height: auto;
   object-fit: cover;
   transform-origin: center center;
-  animation: cocrafShotPan 16s ease-in-out infinite;
+  animation: cocrafHeroBreath 10s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -1887,6 +1810,17 @@
   }
 }
 
+@keyframes cocrafHeroBreath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.022);
+  }
+}
+
 @keyframes cocrafShotPan {
   0% {
     transform: scale(1.01) translate3d(0, 0, 0);
@@ -1998,8 +1932,8 @@
   width: 46px;
   height: 46px;
   border-radius: 13px;
-  background: #dcfce7;
-  color: #16a34a;
+  background: var(--cc-soft-green);
+  color: var(--cc-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2033,8 +1967,8 @@
   display: inline-block;
   padding: 9px 22px;
   border-radius: 999px;
-  background: #dcfce7;
-  color: #15803d;
+  background: var(--cc-soft-green);
+  color: var(--cc-primary);
   font-size: 0.94rem;
   font-weight: 800;
   letter-spacing: 0.015em;
@@ -2087,8 +2021,9 @@
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: #e6f6ec;
-  color: #16a34a;
+  background: var(--step-bg, var(--cc-soft-green));
+  color: var(--step-color, var(--cc-primary));
+  border: 1px solid color-mix(in srgb, var(--step-color, var(--cc-primary)) 22%, transparent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2103,7 +2038,7 @@
   position: absolute;
   inset: -5px;
   border-radius: 50%;
-  border: 2px solid rgba(73, 164, 41, 0.45);
+  border: 2px solid color-mix(in srgb, var(--step-color, var(--cc-primary)) 45%, transparent);
   opacity: 0;
   pointer-events: none;
   animation: cocrafFlowRingRipple 7.7s ease-out infinite;
@@ -2112,8 +2047,8 @@
 
 .cocraf-flowband-step:hover .cocraf-flowband-circle {
   transform: translateY(-4px);
-  background: #dcfce7;
-  box-shadow: 0 12px 24px -10px rgba(22, 163, 74, 0.28);
+  background: var(--step-bg, #dff7df);
+  box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--step-color, var(--cc-primary)) 35%, transparent);
 }
 
 .cocraf-flowband-label {
@@ -2136,7 +2071,7 @@
   flex: 0 1 48px;
   min-width: 24px;
   margin-top: 27px;
-  color: #86efac;
+  color: #98e882;
 }
 
 .cocraf-flowband-track {
@@ -2176,14 +2111,14 @@
   17%,
   100% {
     transform: translateY(0) scale(1);
-    background: #e6f6ec;
+    background: var(--step-bg, var(--cc-soft-green));
     box-shadow: none;
   }
 
   7% {
     transform: translateY(-4px) scale(1.06);
-    background: #d5f5e0;
-    box-shadow: 0 10px 24px -8px rgba(73, 164, 41, 0.36);
+    background: var(--step-bg, #dff7df);
+    box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--step-color, var(--cc-primary)) 36%, transparent);
   }
 }
 
@@ -2402,8 +2337,8 @@
 }
 
 .cocraf-lc-item.is-active .cocraf-lc-card-num {
-  background: #dcfce7;
-  color: #15803d;
+  background: var(--cc-soft-green);
+  color: var(--cc-primary);
 }
 
 .cocraf-lc-item-title {
@@ -2512,9 +2447,23 @@
 
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
-  .cocraf-studio-head {
+  .cocraf-coming-grid {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 28px;
+  }
+
+  .cocraf-coming-inner {
+    align-items: center;
+    text-align: center;
+  }
+
+  .cocraf-coming-banner .cocraf-highlights,
+  .cocraf-coming-banner .cocraf-cta-row {
+    justify-content: center;
+  }
+
+  .cocraf-bento-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cocraf-workspace {

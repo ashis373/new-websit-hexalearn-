@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Blocks,
+  Bot,
   CheckCircle2,
   FileCode2,
   Film,
@@ -128,8 +129,8 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
     desc: 'Add interactive quizzes, scenarios, and media with zero coding.',
     xPct: 83,
     yPct: 31,
-    accentBg: '#dcfce7',
-    accentColor: '#16a34a',
+    accentBg: '#ebfbeb',
+    accentColor: '#3E8F2A',
     Icon: Blocks,
   },
   {
@@ -206,13 +207,13 @@ const HERO_HIGHLIGHT_STRIP = [
 ] as const;
 
 const STUDIO_FLOW_STEPS = [
-  { id: 'simple-ui', label: 'Simple UI', subtitle: 'Author with drag-and-drop ease.', Icon: Blocks },
-  { id: 'cloud-sync', label: 'Cloud Sync', subtitle: 'Update live & distribute fast.', Icon: RefreshCw },
-  { id: 'ai-assisted', label: 'AI Assisted', subtitle: 'Generate & refine lesson copy.', Icon: Sparkles },
-  { id: 'global-ready', label: 'Global Ready', subtitle: 'Multi-language auto-translation.', Icon: Globe },
-  { id: 'brand-themes', label: 'Brand Themes', subtitle: 'Preset or custom visual styles.', Icon: Palette },
-  { id: 'any-device', label: 'Any Device', subtitle: 'Responsive on every screen.', Icon: Smartphone },
-  { id: 'lms-ready', label: 'LMS Ready', subtitle: 'Export SCORM and xAPI courses.', Icon: UploadCloud },
+  { id: 'simple-ui', label: 'Simple UI', subtitle: 'Author with drag-and-drop ease.', Icon: Blocks, iconBg: '#ebfbeb', iconColor: '#3E8F2A' },
+  { id: 'cloud-sync', label: 'Cloud Sync', subtitle: 'Update live & distribute fast.', Icon: RefreshCw, iconBg: '#e0f2fe', iconColor: '#0284c7' },
+  { id: 'ai-assisted', label: 'AI Assisted', subtitle: 'Generate & refine lesson copy.', Icon: Bot, iconBg: '#f3e8ff', iconColor: '#7c3aed' },
+  { id: 'global-ready', label: 'Global Ready', subtitle: 'Multi-language auto-translation.', Icon: Globe, iconBg: '#ccfbf1', iconColor: '#0d9488' },
+  { id: 'brand-themes', label: 'Brand Themes', subtitle: 'Preset or custom visual styles.', Icon: Palette, iconBg: '#fef3c7', iconColor: '#d97706' },
+  { id: 'any-device', label: 'Any Device', subtitle: 'Responsive on every screen.', Icon: Smartphone, iconBg: '#e0e7ff', iconColor: '#4338ca' },
+  { id: 'lms-ready', label: 'LMS Ready', subtitle: 'Export SCORM and xAPI courses.', Icon: UploadCloud, iconBg: '#dcfce7', iconColor: '#15803d' },
 ] as const;
 
 const STUDIO_HIGHLIGHT_PILLS = [
@@ -235,8 +236,8 @@ const STUDIO_BENTO_METRICS = [
     id: 'completion',
     title: '94% Completion',
     sub: 'Avg. learner engagement',
-    iconBg: '#ecfdf5',
-    iconColor: '#16a34a',
+    iconBg: '#ebfbeb',
+    iconColor: '#3E8F2A',
     Icon: CheckCircle2,
     hasSparkline: true,
   },
@@ -257,75 +258,6 @@ const STUDIO_BENTO_METRICS = [
     iconColor: '#b45309',
     Icon: ShieldCheck,
     hasSparkline: false,
-  },
-] as const;
-
-const ECOSYSTEM_CARDS = [
-  {
-    id: 'design',
-    posClass: 'card-one',
-    title: 'Course Design',
-    sub: 'Build your ideas',
-    Icon: PenLine,
-    pathD: 'M 120 66 Q 235 88 320 235',
-    dotColor: '#63d879',
-    dotBegin: '0s',
-    dotDur: '2.6s',
-  },
-  {
-    id: 'blocks',
-    posClass: 'card-two',
-    title: 'Smart Blocks',
-    sub: 'Create lessons',
-    Icon: Blocks,
-    pathD: 'M 520 66 Q 405 88 320 235',
-    dotColor: '#5dd3dc',
-    dotBegin: '0.5s',
-    dotDur: '2.8s',
-  },
-  {
-    id: 'assessments',
-    posClass: 'card-three',
-    title: 'Assessments',
-    sub: 'Test knowledge',
-    Icon: CheckCircle2,
-    pathD: 'M 75 235 Q 195 215 320 235',
-    dotColor: '#63d879',
-    dotBegin: '1s',
-    dotDur: '2.4s',
-  },
-  {
-    id: 'collab',
-    posClass: 'card-four',
-    title: 'Collaboration',
-    sub: 'Create together',
-    Icon: Users,
-    pathD: 'M 320 235 Q 445 215 565 235',
-    dotColor: '#5dd3dc',
-    dotBegin: '0.3s',
-    dotDur: '2.5s',
-  },
-  {
-    id: 'scorm',
-    posClass: 'card-five',
-    title: 'SCORM / xAPI',
-    sub: 'Ready to publish',
-    Icon: UploadCloud,
-    pathD: 'M 320 235 Q 235 375 130 408',
-    dotColor: '#63d879',
-    dotBegin: '1.4s',
-    dotDur: '2.9s',
-  },
-  {
-    id: 'delivery',
-    posClass: 'card-six',
-    title: 'LMS Delivery',
-    sub: 'Reach your learners',
-    Icon: ArrowUpRight,
-    pathD: 'M 320 235 Q 405 375 520 408',
-    dotColor: '#5dd3dc',
-    dotBegin: '0.9s',
-    dotDur: '2.7s',
   },
 ] as const;
 
@@ -352,6 +284,12 @@ export const CoCrafLandingPage: React.FC = () => {
   const closeModal = () => {
     setModalMode(null);
     setSubmitted(false);
+  };
+
+  const scrollToComingSoon = () => {
+    document
+      .getElementById('cocraf-coming-soon')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -408,30 +346,35 @@ export const CoCrafLandingPage: React.FC = () => {
               interactive, mobile-ready eLearning courses in minutes — with zero
               coding required.
             </p>
-            <button
-              type="button"
-              className="cocraf-control-btn"
-              onClick={() => setModalMode('early-access')}
-            >
-              Join Early Access
-              <ArrowRight size={16} />
-            </button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
+              <button
+                type="button"
+                className="cocraf-control-btn"
+                onClick={() => setModalMode('early-access')}
+              >
+                Join Early Access
+                <ArrowRight size={16} />
+              </button>
+              <button
+                type="button"
+                className="cocraf-btn-secondary cocraf-btn-secondary-dark"
+                style={{ padding: '13px 22px', borderRadius: '999px', fontSize: '0.9rem' }}
+                onClick={scrollToComingSoon}
+              >
+                <span className="cocraf-pulse-dot" style={{ background: '#67C84A' }} />
+                Coming Soon
+                <ArrowRight size={15} />
+              </button>
+            </div>
           </div>
 
-          {/* High-Quality Custom CoCraf Hero Visual with Crisp Glass Overlay Badges */}
+          {/* High-Quality Custom CoCraf Hero Visual */}
           <div className="cocraf-hero-img-wrap">
             <img
               src="/images/CoCraf/cocraf-hero-illustration.png"
               alt="CoCraf interactive eLearning hero illustration"
               className="cocraf-hero-img"
             />
-            <div className="cocraf-hero-img-top">
-              <span className="cocraf-hero-pill">
-                <span className="cocraf-pipeline-dot" aria-hidden="true" />
-                CoCraf Studio
-              </span>
-              <span className="cocraf-pipeline-live">● Live Sync</span>
-            </div>
           </div>
         </div>
       </section>
@@ -471,13 +414,17 @@ export const CoCrafLandingPage: React.FC = () => {
           </p>
 
           <div className="cocraf-flowband-steps" role="list">
-            {STUDIO_FLOW_STEPS.map(({ id, label, subtitle, Icon }, index) => {
-              const stepStyle = { '--step-delay': `${index * 1.1}s` } as React.CSSProperties;
+            {STUDIO_FLOW_STEPS.map(({ id, label, subtitle, Icon, iconBg, iconColor }, index) => {
+              const stepStyle = {
+                '--step-delay': `${index * 1.1}s`,
+                '--step-bg': iconBg,
+                '--step-color': iconColor,
+              } as React.CSSProperties;
               return (
                 <React.Fragment key={id}>
                   <div className="cocraf-flowband-step" role="listitem" style={stepStyle}>
                     <span className="cocraf-flowband-circle" aria-hidden="true">
-                      <Icon size={25} strokeWidth={1.9} />
+                      <Icon size={25} strokeWidth={1.9} color={iconColor} />
                     </span>
                     <span className="cocraf-flowband-label">{label}</span>
                     <span className="cocraf-flowband-sub">{subtitle}</span>
@@ -519,74 +466,247 @@ export const CoCrafLandingPage: React.FC = () => {
 
             <button
               type="button"
-              className="eco-button"
+              className="cocraf-control-btn"
               onClick={() => setModalMode('early-access')}
             >
               Explore Early Access
-              <ArrowRight size={17} />
+              <ArrowRight size={16} />
             </button>
           </div>
 
           <div className="eco-visual">
-            <div className="eco-glow" aria-hidden="true" />
-            <div className="eco-orbit" aria-hidden="true" />
-            <div className="eco-orbit inner" aria-hidden="true" />
-
             <svg
-              className="eco-links-svg"
-              viewBox="0 0 640 470"
-              preserveAspectRatio="none"
+              className="eco-schematic-svg"
+              viewBox="0 0 680 430"
               fill="none"
-              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="CoCraf Authoring Studio radial hub connected to Course Design, Smart Blocks, Assessments, Collaboration, SCORM / xAPI, and LMS Delivery"
             >
               <defs>
-                <filter id="ecoDotGlow" x="-60%" y="-60%" width="220%" height="220%">
-                  <feGaussianBlur stdDeviation="3.2" result="blur" />
+                <filter id="eco-neon-cyan" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
                   <feMerge>
                     <feMergeNode in="blur" />
                     <feMergeNode in="SourceGraphic" />
                   </feMerge>
                 </filter>
+
+                <filter id="eco-neon-green" x="-35%" y="-35%" width="170%" height="170%">
+                  <feGaussianBlur stdDeviation="4.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+
+                <filter id="eco-card-shadow" x="-15%" y="-15%" width="130%" height="135%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#000714" floodOpacity="0.82" />
+                </filter>
+
+                <radialGradient id="eco-ambient-glow" cx="50%" cy="50%" r="45%">
+                  <stop offset="0%" stopColor="#67C84A" stopOpacity="0.16" />
+                  <stop offset="45%" stopColor="#00D2D4" stopOpacity="0.10" />
+                  <stop offset="100%" stopColor="#000c22" stopOpacity="0" />
+                </radialGradient>
+
+                <linearGradient id="eco-hub-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#021E42" />
+                  <stop offset="100%" stopColor="#000B1E" />
+                </linearGradient>
+
+                <linearGradient id="eco-node-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#011A3E" />
+                  <stop offset="100%" stopColor="#000B1C" />
+                </linearGradient>
+
+                <linearGradient id="eco-green-badge" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#3E8F2A" />
+                  <stop offset="100%" stopColor="#67C84A" />
+                </linearGradient>
+
+                <pattern id="eco-blueprint-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M 28,0 L 0,0 0,28" fill="none" stroke="rgba(0, 210, 212, 0.05)" strokeWidth="0.8" />
+                </pattern>
               </defs>
 
-              {ECOSYSTEM_CARDS.map(({ id, pathD, dotColor, dotBegin, dotDur }) => (
-                <React.Fragment key={`link-${id}`}>
-                  <path
-                    id={`eco-path-${id}`}
-                    d={pathD}
-                    className="eco-link-path"
-                  />
-                  <circle
-                    r="4.2"
-                    fill={dotColor}
-                    filter="url(#ecoDotGlow)"
-                    className="eco-signal-dot"
-                  >
-                    <animateMotion dur={dotDur} repeatCount="indefinite" begin={dotBegin}>
-                      <mpath href={`#eco-path-${id}`} />
-                    </animateMotion>
-                  </circle>
-                </React.Fragment>
-              ))}
+              {/* Subtle Blueprint Grid & Center Radial Glow */}
+              <rect width="680" height="430" rx="20" fill="url(#eco-blueprint-grid)" />
+              <circle cx="340" cy="215" r="220" fill="url(#eco-ambient-glow)" />
+
+              {/* Concentric Orbit Rings around Center Hub */}
+              <g className="eco-halo-orbit" opacity="0.45">
+                <circle cx="340" cy="215" r="136" fill="none" stroke="#00D2D4" strokeWidth="1.1" strokeDasharray="6 8" />
+                <circle cx="204" cy="215" r="3.2" fill="#67C84A" />
+                <circle cx="476" cy="215" r="3.2" fill="#00D2D4" />
+              </g>
+              <circle cx="340" cy="215" r="102" fill="none" stroke="rgba(103, 200, 74, 0.24)" strokeWidth="1" />
+
+              {/* 45-degree PCB Circuit Traces (Left Authoring -> Center -> Right Delivery) */}
+              <g strokeLinecap="round" strokeLinejoin="round">
+                {/* 1. Course Design (Top-Left) */}
+                <path d="M 140,82 L 210,82 L 270,142" stroke="rgba(0, 210, 212, 0.28)" strokeWidth="1.7" />
+                <path d="M 140,82 L 210,82 L 270,142" stroke="#00D2D4" strokeWidth="1.7" className="eco-circuit-trace" />
+                <circle cx="140" cy="82" r="3" fill="#67C84A" filter="url(#eco-neon-green)" className="eco-beacon" />
+
+                {/* 2. Smart Blocks (Mid-Left) */}
+                <path d="M 110,215 L 252,215" stroke="rgba(103, 200, 74, 0.34)" strokeWidth="1.9" />
+                <path d="M 110,215 L 252,215" stroke="#67C84A" strokeWidth="2" className="eco-circuit-trace" />
+                <circle cx="110" cy="215" r="3.4" fill="#67C84A" filter="url(#eco-neon-green)" className="eco-beacon" />
+
+                {/* 3. Assessments (Bot-Left) */}
+                <path d="M 140,348 L 210,348 L 270,288" stroke="rgba(0, 210, 212, 0.28)" strokeWidth="1.7" />
+                <path d="M 140,348 L 210,348 L 270,288" stroke="#00D2D4" strokeWidth="1.7" className="eco-circuit-trace" />
+                <circle cx="140" cy="348" r="3" fill="#67C84A" filter="url(#eco-neon-green)" className="eco-beacon" />
+
+                {/* 4. Collaboration (Top-Right) */}
+                <path d="M 410,142 L 470,82 L 540,82" stroke="rgba(0, 210, 212, 0.28)" strokeWidth="1.7" />
+                <path d="M 410,142 L 470,82 L 540,82" stroke="#00D2D4" strokeWidth="1.7" className="eco-circuit-trace" />
+                <circle cx="540" cy="82" r="3" fill="#67C84A" filter="url(#eco-neon-green)" className="eco-beacon" />
+
+                {/* 5. SCORM / xAPI (Mid-Right) */}
+                <path d="M 428,215 L 570,215" stroke="rgba(103, 200, 74, 0.34)" strokeWidth="1.9" />
+                <path d="M 428,215 L 570,215" stroke="#67C84A" strokeWidth="2" className="eco-circuit-trace" />
+                <circle cx="570" cy="215" r="3.4" fill="#67C84A" filter="url(#eco-neon-green)" className="eco-beacon" />
+
+                {/* 6. LMS Delivery (Bot-Right) */}
+                <path d="M 410,288 L 470,348 L 540,348" stroke="rgba(0, 210, 212, 0.28)" strokeWidth="1.7" />
+                <path d="M 410,288 L 470,348 L 540,348" stroke="#00D2D4" strokeWidth="1.7" className="eco-circuit-trace" />
+                <circle cx="540" cy="348" r="3" fill="#67C84A" filter="url(#eco-neon-green)" className="eco-beacon" />
+              </g>
+
+              {/* Center CoCraf Authoring Studio Computer Workstation */}
+              <g className="eco-core-float" filter="url(#eco-card-shadow)">
+                {/* Monitor / Laptop Screen Frame */}
+                <rect
+                  x="244"
+                  y="142"
+                  width="192"
+                  height="126"
+                  rx="12"
+                  fill="url(#eco-hub-bg)"
+                  stroke="#67C84A"
+                  strokeWidth="2"
+                  filter="url(#eco-neon-green)"
+                />
+                {/* Top Bezel Dots */}
+                <circle cx="258" cy="153" r="2.1" fill="#EF4444" opacity="0.9" />
+                <circle cx="265" cy="153" r="2.1" fill="#F59E0B" opacity="0.9" />
+                <circle cx="272" cy="153" r="2.1" fill="#10B981" opacity="0.9" />
+
+                {/* Inner Display Screen */}
+                <rect
+                  x="253"
+                  y="162"
+                  width="174"
+                  height="97"
+                  rx="6"
+                  fill="#00091A"
+                  stroke="rgba(0, 210, 212, 0.42)"
+                  strokeWidth="1"
+                />
+
+                {/* Brand C Mark + Title inside Screen */}
+                <rect x="264" y="172" width="34" height="34" rx="9" fill="url(#eco-green-badge)" filter="url(#eco-neon-green)" />
+                <text x="281" y="196" fill="#FFFFFF" fontSize="19" fontWeight="800" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle">
+                  C
+                </text>
+                <text x="306" y="186" fill="#FFFFFF" fontSize="13.5" fontWeight="800" fontFamily="Inter, system-ui, sans-serif" letterSpacing="0.03em">
+                  CoCraf
+                </text>
+                <text x="306" y="199" fill="#98e882" fontSize="7" fontWeight="700" fontFamily="Inter, system-ui, sans-serif" letterSpacing="0.14em">
+                  AUTHORING STUDIO
+                </text>
+
+                {/* Mini Interactive Block & Progress inside Screen */}
+                <rect x="264" y="214" width="72" height="34" rx="4.5" fill="rgba(0, 210, 212, 0.08)" stroke="rgba(0, 210, 212, 0.34)" strokeWidth="1" />
+                <polygon points="296,223 296,234 306,228.5" fill="#67C84A" />
+                <line x1="272" y1="241" x2="328" y2="241" stroke="rgba(255,255,255,0.22)" strokeWidth="2" strokeLinecap="round" />
+                <line x1="272" y1="241" x2="308" y2="241" stroke="#00D2D4" strokeWidth="2" strokeLinecap="round" />
+
+                <rect x="344" y="214" width="72" height="34" rx="4.5" fill="rgba(2, 30, 66, 0.55)" stroke="rgba(103, 200, 74, 0.30)" strokeWidth="1" />
+                <path d="M 352,225 L 354.5,227.5 L 359,222.5" stroke="#67C84A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                <line x1="364" y1="225" x2="408" y2="225" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.85" />
+                <path d="M 352,237 L 354.5,239.5 L 359,234.5" stroke="#67C84A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                <line x1="364" y1="237" x2="400" y2="237" stroke="#00D2D4" strokeWidth="1.8" strokeLinecap="round" opacity="0.85" />
+
+                {/* Computer / Laptop Base */}
+                <path
+                  d="M 226,268 L 454,268 L 464,280 C 465,282 463,284 460,284 L 220,284 C 217,284 215,282 216,280 Z"
+                  fill="url(#eco-hub-bg)"
+                  stroke="#00D2D4"
+                  strokeWidth="1.5"
+                />
+                <rect x="315" y="272" width="50" height="3.5" rx="1.75" fill="rgba(0, 210, 212, 0.45)" />
+              </g>
+
+              {/* ── LEFT ARC: AUTHORING INPUT NODES ── */}
+              {/* 1. COURSE DESIGN */}
+              <g transform="translate(105, 82)" filter="url(#eco-card-shadow)">
+                <rect x="-27" y="-27" width="54" height="54" rx="15" fill="url(#eco-node-bg)" stroke="#00D2D4" strokeWidth="1.7" filter="url(#eco-neon-cyan)" />
+                <rect x="-21" y="-21" width="42" height="42" rx="11" fill="none" stroke="rgba(0, 210, 212, 0.25)" strokeWidth="1" />
+                <rect x="-10" y="-10" width="20" height="20" rx="3" fill="none" stroke="#FFFFFF" strokeWidth="1.8" />
+                <line x1="-10" y1="-3" x2="10" y2="-3" stroke="#00D2D4" strokeWidth="1.5" />
+                <line x1="-3" y1="-3" x2="-3" y2="10" stroke="#67C84A" strokeWidth="1.5" />
+                <text x="0" y="43" fill="#FFFFFF" fontSize="9.5" fontWeight="800" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle" letterSpacing="0.04em">COURSE DESIGN</text>
+                <text x="0" y="56" fill="#94a3b8" fontSize="7.8" fontWeight="600" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle">Structure modules</text>
+              </g>
+
+              {/* 2. SMART BLOCKS */}
+              <g transform="translate(75, 215)" filter="url(#eco-card-shadow)">
+                <rect x="-27" y="-27" width="54" height="54" rx="15" fill="url(#eco-node-bg)" stroke="#67C84A" strokeWidth="1.9" filter="url(#eco-neon-green)" />
+                <rect x="-21" y="-21" width="42" height="42" rx="11" fill="none" stroke="rgba(103, 200, 74, 0.30)" strokeWidth="1" />
+                <rect x="-11" y="-10" width="9" height="9" rx="2" fill="none" stroke="#FFFFFF" strokeWidth="1.8" />
+                <rect x="2" y="-10" width="9" height="9" rx="2" fill="none" stroke="#67C84A" strokeWidth="1.8" />
+                <rect x="-11" y="2" width="22" height="8" rx="2" fill="none" stroke="#00D2D4" strokeWidth="1.8" />
+                <text x="0" y="43" fill="#FFFFFF" fontSize="9.5" fontWeight="800" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle" letterSpacing="0.04em">SMART BLOCKS</text>
+                <text x="0" y="56" fill="#98e882" fontSize="7.8" fontWeight="600" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle">Interactive lessons</text>
+              </g>
+
+              {/* 3. ASSESSMENTS */}
+              <g transform="translate(105, 348)" filter="url(#eco-card-shadow)">
+                <rect x="-27" y="-27" width="54" height="54" rx="15" fill="url(#eco-node-bg)" stroke="#00D2D4" strokeWidth="1.7" filter="url(#eco-neon-cyan)" />
+                <rect x="-21" y="-21" width="42" height="42" rx="11" fill="none" stroke="rgba(0, 210, 212, 0.25)" strokeWidth="1" />
+                <rect x="-10" y="-11" width="20" height="22" rx="3" fill="none" stroke="#FFFFFF" strokeWidth="1.8" />
+                <path d="M -5,-2 L -2,1 L 4,-5" fill="none" stroke="#67C84A" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+                <line x1="-5" y1="6" x2="5" y2="6" stroke="#00D2D4" strokeWidth="1.8" strokeLinecap="round" />
+                <text x="0" y="43" fill="#FFFFFF" fontSize="9.5" fontWeight="800" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle" letterSpacing="0.04em">ASSESSMENTS</text>
+                <text x="0" y="56" fill="#94a3b8" fontSize="7.8" fontWeight="600" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle">Measure mastery</text>
+              </g>
+
+              {/* ── RIGHT ARC: COLLABORATE & DELIVER NODES ── */}
+              {/* 4. COLLABORATION */}
+              <g transform="translate(575, 82)" filter="url(#eco-card-shadow)">
+                <rect x="-27" y="-27" width="54" height="54" rx="15" fill="url(#eco-node-bg)" stroke="#00D2D4" strokeWidth="1.7" filter="url(#eco-neon-cyan)" />
+                <rect x="-21" y="-21" width="42" height="42" rx="11" fill="none" stroke="rgba(0, 210, 212, 0.25)" strokeWidth="1" />
+                <circle cx="-4" cy="-5" r="4" fill="none" stroke="#FFFFFF" strokeWidth="1.8" />
+                <path d="M -11,8 C -11,3 -8,1 -4,1 C 0,1 3,3 3,8" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+                <circle cx="6" cy="-4" r="3" fill="none" stroke="#67C84A" strokeWidth="1.6" />
+                <path d="M 5,2 C 9,2 11,4 11,8" fill="none" stroke="#67C84A" strokeWidth="1.6" strokeLinecap="round" />
+                <text x="0" y="43" fill="#FFFFFF" fontSize="9.5" fontWeight="800" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle" letterSpacing="0.04em">COLLABORATION</text>
+                <text x="0" y="56" fill="#94a3b8" fontSize="7.8" fontWeight="600" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle">Co-author live</text>
+              </g>
+
+              {/* 5. SCORM / xAPI */}
+              <g transform="translate(605, 215)" filter="url(#eco-card-shadow)">
+                <rect x="-27" y="-27" width="54" height="54" rx="15" fill="url(#eco-node-bg)" stroke="#67C84A" strokeWidth="1.9" filter="url(#eco-neon-green)" />
+                <rect x="-21" y="-21" width="42" height="42" rx="11" fill="none" stroke="rgba(103, 200, 74, 0.30)" strokeWidth="1" />
+                <path d="M -8,6 C -11,6 -13,4 -13,1 C -13,-2 -10,-4 -7,-4 C -6,-8 -2,-10 2,-9 C 6,-8 8,-5 8,-2 C 11,-2 13,0 13,3 C 13,5 11,6 8,6 Z" fill="none" stroke="#FFFFFF" strokeWidth="1.7" strokeLinejoin="round" />
+                <path d="M 0,10 L 0,-1 M -3.5,2.5 L 0,-1 L 3.5,2.5" fill="none" stroke="#67C84A" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+                <text x="0" y="43" fill="#FFFFFF" fontSize="9.5" fontWeight="800" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle" letterSpacing="0.04em">SCORM / xAPI</text>
+                <text x="0" y="56" fill="#98e882" fontSize="7.8" fontWeight="600" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle">1-click export</text>
+              </g>
+
+              {/* 6. LMS DELIVERY */}
+              <g transform="translate(575, 348)" filter="url(#eco-card-shadow)">
+                <rect x="-27" y="-27" width="54" height="54" rx="15" fill="url(#eco-node-bg)" stroke="#00D2D4" strokeWidth="1.7" filter="url(#eco-neon-cyan)" />
+                <rect x="-21" y="-21" width="42" height="42" rx="11" fill="none" stroke="rgba(0, 210, 212, 0.25)" strokeWidth="1" />
+                <path d="M -8,8 L 8,-8 M 1,-8 L 8,-8 L 8,-1" fill="none" stroke="#67C84A" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+                <rect x="-11" y="-11" width="22" height="22" rx="4" fill="none" stroke="#FFFFFF" strokeWidth="1.6" opacity="0.85" />
+                <text x="0" y="43" fill="#FFFFFF" fontSize="9.5" fontWeight="800" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle" letterSpacing="0.04em">LMS DELIVERY</text>
+                <text x="0" y="56" fill="#94a3b8" fontSize="7.8" fontWeight="600" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle">Any device</text>
+              </g>
             </svg>
-
-            <div className="eco-core">
-              <div className="eco-core-icon" aria-hidden="true">C</div>
-              <h3>CoCraf</h3>
-              <p>AUTHORING STUDIO</p>
-            </div>
-
-            {ECOSYSTEM_CARDS.map(({ id, posClass, title, sub, Icon }) => (
-              <div key={id} className={`eco-card ${posClass}`}>
-                <div className="eco-card-icon" aria-hidden="true">
-                  <Icon size={19} strokeWidth={2} />
-                </div>
-                <div>
-                  <b>{title}</b>
-                  <small>{sub}</small>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -867,93 +987,35 @@ export const CoCrafLandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 6 (Last): Bento Capabilities Header + Unobstructed Interactive Studio */}
+      {/* Section 6: 4-Column Highlights + Interactive Studio + Coming Soon Launch Banner at End */}
       <main className="cocraf-hero">
-        <div className="cocraf-studio-head">
-          <div className="cocraf-studio-copy">
-            {/* Eyebrow / Coming Soon Badge */}
-            <div className="cocraf-eyebrow">
-              <span className="cocraf-eyebrow-badge">
-                <span className="cocraf-pulse-dot" />
-                Coming Soon
-              </span>
-              <span>Early access opening soon for learning teams</span>
-            </div>
-
-            {/* Exact Headline */}
-            <h2 className="cocraf-headline">
-              Publish. Teach.{' '}
-              <span className="cocraf-headline-accent">Inspire.</span>
-            </h2>
-
-            {/* Exact Subtitle */}
-            <p className="cocraf-subtitle">
-              A powerful, intuitive course authoring platform to build engaging
-              eLearning experiences — faster and easier.
-            </p>
-
-            {/* Key Highlights */}
-            <div className="cocraf-highlights" aria-label="Key highlights">
-              {STUDIO_HIGHLIGHT_PILLS.map(({ id, label, Icon }) => (
-                <span key={id} className="cocraf-highlight-chip">
-                  <span className="cocraf-highlight-icon">
-                    <Icon size={15} />
-                  </span>
-                  {label}
+        {/* 4-Column Capability Metrics */}
+        <div className="cocraf-bento-stats" aria-label="CoCraf platform highlights">
+          {STUDIO_BENTO_METRICS.map(({ id, title, sub, iconBg, iconColor, Icon, hasSparkline }) => (
+            <div key={id} className="cocraf-bento-card">
+              <div className="cocraf-bento-top">
+                <span
+                  className="cocraf-bento-icon"
+                  style={{ background: iconBg, color: iconColor }}
+                  aria-hidden="true"
+                >
+                  <Icon size={18} />
                 </span>
-              ))}
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="cocraf-cta-row">
-              <button
-                type="button"
-                className="cocraf-btn-primary"
-                onClick={() => setModalMode('early-access')}
-              >
-                Start Creating Free
-                <ArrowRight size={17} />
-              </button>
-
-              <button
-                type="button"
-                className="cocraf-btn-secondary"
-                onClick={() => setModalMode('demo')}
-              >
-                <Play size={16} fill="#3E8F2A" color="#3E8F2A" />
-                Watch Demo
-              </button>
-            </div>
-          </div>
-
-          {/* 2x2 Bento Capability Metrics */}
-          <div className="cocraf-bento-stats" aria-label="CoCraf platform highlights">
-            {STUDIO_BENTO_METRICS.map(({ id, title, sub, iconBg, iconColor, Icon, hasSparkline }) => (
-              <div key={id} className="cocraf-bento-card">
-                <div className="cocraf-bento-top">
-                  <span
-                    className="cocraf-bento-icon"
-                    style={{ background: iconBg, color: iconColor }}
-                    aria-hidden="true"
-                  >
-                    <Icon size={18} />
-                  </span>
-                  {hasSparkline && (
-                    <div className="cocraf-sparkline" aria-hidden="true">
-                      <span style={{ height: '38%' }} />
-                      <span style={{ height: '55%' }} />
-                      <span style={{ height: '48%' }} />
-                      <span style={{ height: '72%' }} />
-                      <span style={{ height: '84%' }} />
-                      <span style={{ height: '100%' }} />
-                    </div>
-                  )}
-                </div>
-                <div className="cocraf-bento-title">{title}</div>
-                <div className="cocraf-bento-sub">{sub}</div>
+                {hasSparkline && (
+                  <div className="cocraf-sparkline" aria-hidden="true">
+                    <span style={{ height: '38%' }} />
+                    <span style={{ height: '55%' }} />
+                    <span style={{ height: '48%' }} />
+                    <span style={{ height: '72%' }} />
+                    <span style={{ height: '84%' }} />
+                    <span style={{ height: '100%' }} />
+                  </div>
+                )}
               </div>
-            ))}
-          </div>
+              <div className="cocraf-bento-title">{title}</div>
+              <div className="cocraf-bento-sub">{sub}</div>
+            </div>
+          ))}
         </div>
 
         {/* Centerpiece Realistic CoCraf Dashboard Mockup */}
@@ -1228,6 +1290,193 @@ export const CoCrafLandingPage: React.FC = () => {
           </div>
         </section>
       </main>
+
+      {/* Final Full-Width Coming Soon Section */}
+      <section
+        id="cocraf-coming-soon"
+        className="cocraf-coming-banner"
+        aria-label="CoCraf Coming Soon"
+      >
+        <div className="cocraf-coming-glow" aria-hidden="true" />
+        <div className="cocraf-coming-grid">
+          <div className="cocraf-coming-inner">
+            <div className="cocraf-eyebrow">
+              <span className="cocraf-eyebrow-badge">
+                <span className="cocraf-pulse-dot" />
+                CoCraf · Coming Soon
+              </span>
+            </div>
+
+            <h2 className="cocraf-headline">
+              CoCraf is{' '}
+              <span className="cocraf-headline-accent">Coming Soon.</span>
+            </h2>
+
+            <p className="cocraf-subtitle">
+              <strong style={{ color: '#ffffff', fontWeight: 700 }}>
+                Publish. Teach. Inspire.
+              </strong>{' '}
+              Create, collaborate, and launch interactive eLearning courses faster — reserve your team&apos;s early access today.
+            </p>
+
+            <div className="cocraf-cta-row">
+              <button
+                type="button"
+                className="cocraf-btn-primary"
+                onClick={() => setModalMode('early-access')}
+              >
+                Get Early Access
+                <ArrowRight size={17} />
+              </button>
+
+              <button
+                type="button"
+                className="cocraf-btn-secondary cocraf-btn-secondary-dark"
+                onClick={() => setModalMode('demo')}
+              >
+                <Play size={16} fill="#67C84A" color="#67C84A" />
+                Watch Studio Demo
+              </button>
+            </div>
+          </div>
+
+          {/* Right: Clean Coming Soon Graphic */}
+          <div className="cocraf-coming-graphic" aria-hidden="true">
+            <svg
+              className="cocraf-coming-svg"
+              viewBox="0 0 460 300"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <radialGradient id="coming-core-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#67C84A" stopOpacity="0.26" />
+                  <stop offset="55%" stopColor="#00D2D4" stopOpacity="0.10" />
+                  <stop offset="100%" stopColor="#000c22" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient id="coming-ring-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#67C84A" />
+                  <stop offset="100%" stopColor="#00D2D4" />
+                </linearGradient>
+                <linearGradient id="coming-pill-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#021E42" />
+                  <stop offset="100%" stopColor="#000D22" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="230" cy="150" r="145" fill="url(#coming-core-glow)" />
+
+              <g className="cocraf-coming-orbit">
+                <circle cx="230" cy="150" r="118" stroke="rgba(0, 210, 212, 0.28)" strokeWidth="1.2" strokeDasharray="6 8" />
+                <circle cx="112" cy="150" r="3.5" fill="#67C84A" />
+                <circle cx="348" cy="150" r="3.5" fill="#00D2D4" />
+              </g>
+
+              <g className="cocraf-coming-orbit-inner">
+                <circle cx="230" cy="150" r="102" stroke="rgba(103, 200, 74, 0.24)" strokeWidth="1" strokeDasharray="3 7" />
+                <circle cx="230" cy="48" r="2.8" fill="#98e882" />
+                <circle cx="230" cy="252" r="2.8" fill="#67C84A" />
+              </g>
+
+              <circle cx="230" cy="150" r="88" stroke="rgba(255, 255, 255, 0.08)" strokeWidth="7" />
+              <circle
+                cx="230"
+                cy="150"
+                r="88"
+                stroke="url(#coming-ring-grad)"
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeDasharray="490 553"
+                transform="rotate(-90 230 150)"
+                className="cocraf-coming-progress-ring"
+              />
+
+              <g className="cocraf-coming-emblem">
+                <circle cx="230" cy="150" r="68" fill="url(#coming-pill-bg)" stroke="rgba(103, 200, 74, 0.50)" strokeWidth="1.6" />
+                <rect x="206" y="108" width="48" height="48" rx="14" fill="url(#eco-green-badge)" />
+                <text x="230" y="141" fill="#FFFFFF" fontSize="26" fontWeight="800" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle">
+                  C
+                </text>
+                <text x="230" y="174" fill="#FFFFFF" fontSize="13" fontWeight="800" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle" letterSpacing="0.06em">
+                  COMING SOON
+                </text>
+                <text x="230" y="190" fill="#98e882" fontSize="8.5" fontWeight="700" fontFamily="Inter, system-ui, sans-serif" textAnchor="middle" letterSpacing="0.12em">
+                  EARLY ACCESS
+                </text>
+              </g>
+
+              {/* Animated Connectors from Pills to Orbit */}
+              <path id="coming-link-tl" d="M 146,51 L 166,70" stroke="rgba(103, 200, 74, 0.45)" strokeWidth="1.3" strokeDasharray="3 3" className="cocraf-coming-trace" />
+              <circle r="3" fill="#67C84A" className="eco-signal-dot">
+                <animateMotion dur="2s" repeatCount="indefinite" begin="0s">
+                  <mpath href="#coming-link-tl" />
+                </animateMotion>
+              </circle>
+
+              <path id="coming-link-tr" d="M 314,51 L 294,70" stroke="rgba(0, 210, 212, 0.45)" strokeWidth="1.3" strokeDasharray="3 3" className="cocraf-coming-trace" />
+              <circle r="3" fill="#00D2D4" className="eco-signal-dot">
+                <animateMotion dur="2s" repeatCount="indefinite" begin="0.5s">
+                  <mpath href="#coming-link-tr" />
+                </animateMotion>
+              </circle>
+
+              <path id="coming-link-bl" d="M 146,249 L 166,230" stroke="rgba(0, 210, 212, 0.45)" strokeWidth="1.3" strokeDasharray="3 3" className="cocraf-coming-trace" />
+              <circle r="3" fill="#00D2D4" className="eco-signal-dot">
+                <animateMotion dur="2s" repeatCount="indefinite" begin="1s">
+                  <mpath href="#coming-link-bl" />
+                </animateMotion>
+              </circle>
+
+              <path id="coming-link-br" d="M 314,249 L 294,230" stroke="rgba(103, 200, 74, 0.45)" strokeWidth="1.3" strokeDasharray="3 3" className="cocraf-coming-trace" />
+              <circle r="3" fill="#67C84A" className="eco-signal-dot">
+                <animateMotion dur="2s" repeatCount="indefinite" begin="1.5s">
+                  <mpath href="#coming-link-br" />
+                </animateMotion>
+              </circle>
+
+              {/* Top-Left Pill: Block Studio */}
+              <g className="cocraf-coming-pill-float" style={{ animationDelay: '0s' }}>
+                <g transform="translate(14, 32)">
+                  <rect width="132" height="38" rx="10" fill="url(#coming-pill-bg)" stroke="rgba(103, 200, 74, 0.45)" strokeWidth="1.2" />
+                  <circle cx="19" cy="19" r="7.5" fill="rgba(73, 164, 41, 0.22)" />
+                  <path d="M 15.8,19 L 18.2,21.4 L 22.8,16.8" stroke="#67C84A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <text x="34" y="23" fill="#FFFFFF" fontSize="10" fontWeight="700" fontFamily="Inter, system-ui, sans-serif">Block Studio</text>
+                </g>
+              </g>
+
+              {/* Top-Right Pill: AI Co-Author */}
+              <g className="cocraf-coming-pill-float" style={{ animationDelay: '0.7s' }}>
+                <g transform="translate(314, 32)">
+                  <rect width="132" height="38" rx="10" fill="url(#coming-pill-bg)" stroke="rgba(0, 210, 212, 0.42)" strokeWidth="1.2" />
+                  <circle cx="19" cy="19" r="7.5" fill="rgba(0, 210, 212, 0.16)" />
+                  <path d="M 15.8,19 L 18.2,21.4 L 22.8,16.8" stroke="#00D2D4" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <text x="34" y="23" fill="#FFFFFF" fontSize="10" fontWeight="700" fontFamily="Inter, system-ui, sans-serif">AI Co-Author</text>
+                </g>
+              </g>
+
+              {/* Bottom-Left Pill: Team Review */}
+              <g className="cocraf-coming-pill-float" style={{ animationDelay: '1.4s' }}>
+                <g transform="translate(14, 230)">
+                  <rect width="132" height="38" rx="10" fill="url(#coming-pill-bg)" stroke="rgba(0, 210, 212, 0.42)" strokeWidth="1.2" />
+                  <circle cx="19" cy="19" r="7.5" fill="rgba(0, 210, 212, 0.16)" />
+                  <path d="M 15.8,19 L 18.2,21.4 L 22.8,16.8" stroke="#00D2D4" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <text x="34" y="23" fill="#FFFFFF" fontSize="10" fontWeight="700" fontFamily="Inter, system-ui, sans-serif">Team Review</text>
+                </g>
+              </g>
+
+              {/* Bottom-Right Pill: SCORM / xAPI */}
+              <g className="cocraf-coming-pill-float" style={{ animationDelay: '2.1s' }}>
+                <g transform="translate(314, 230)">
+                  <rect width="132" height="38" rx="10" fill="url(#coming-pill-bg)" stroke="rgba(103, 200, 74, 0.45)" strokeWidth="1.2" />
+                  <circle cx="19" cy="19" r="7.5" fill="rgba(73, 164, 41, 0.22)" />
+                  <path d="M 15.8,19 L 18.2,21.4 L 22.8,16.8" stroke="#67C84A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <text x="34" y="23" fill="#FFFFFF" fontSize="10" fontWeight="700" fontFamily="Inter, system-ui, sans-serif">SCORM / xAPI</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
 
       {/* Early Access / Demo Modal */}
       {modalMode && (
