@@ -652,7 +652,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onNavigate }
           color: 'var(--text-inverse-muted, #94a3b8)'
         }}>
           <div>
-            © 2011–2026 HexaLearn Solutions Private Limited. All Rights Reserved.
+            © 2011–{Math.max(2027, new Date().getFullYear())} HexaLearn Solutions Private Limited. All Rights Reserved.
           </div>
 
           <nav aria-label="Legal and utility links" style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>

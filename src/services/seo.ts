@@ -218,6 +218,74 @@ const ROUTE_FAQ_ITEMS: Record<string, FaqEntry[]> = {
       name: '4. How does gamification improve employee training?',
       text: 'Gamification improves employee training by introducing challenges, rewards, competition, and interactive activities. These elements encourage employees to participate in training, track their progress, and apply their knowledge through practical learning experiences.'
     }
+  ],
+  '/services/elearning/360-degree': [
+    {
+      name: '1. What is 360-degree interactive eLearning?',
+      text: '360-degree interactive eLearning is an immersive digital learning approach that uses panoramic visuals, interactive hotspots, and virtual environments to create engaging training experiences. It allows learners to explore realistic environments and interact with learning content from different viewing angles.'
+    },
+    {
+      name: '2. What are the benefits of 360-degree interactive eLearning?',
+      text: '360-degree interactive eLearning improves learner engagement, spatial understanding, knowledge retention, and practical learning. It allows learners to explore real-world environments virtually without needing to visit physical locations.'
+    },
+    {
+      name: '3. How does 360-degree eLearning work?',
+      text: '360-degree eLearning uses panoramic images or videos to create an interactive virtual environment. Learners can navigate through different areas, select interactive hotspots, view additional information, and complete learning activities within the environment.'
+    },
+    {
+      name: '4. What industries can benefit from 360-degree interactive eLearning?',
+      text: 'Industries such as healthcare, manufacturing, construction, hospitality, education, retail, and aviation can benefit from 360-degree interactive eLearning. It can support workplace safety, equipment familiarization, facility orientation, and operational training.'
+    }
+  ],
+  '/services/elearning/scorm-xapi': [
+    {
+      name: '1. What is SCORM in eLearning?',
+      text: 'SCORM (Sharable Content Object Reference Model) is a set of technical standards that allows eLearning courses to communicate with compatible Learning Management Systems (LMS). It helps track learner progress, course completion, assessment scores, and learning activity.'
+    },
+    {
+      name: '2. What is xAPI in eLearning?',
+      text: 'xAPI (Experience API), also known as Tin Can API, is a learning technology standard that records and tracks learning experiences across different platforms and environments. It allows organizations to collect learning activity data beyond traditional LMS-based courses.'
+    },
+    {
+      name: '3. What is the difference between SCORM and xAPI?',
+      text: 'SCORM mainly tracks learning activities within compatible LMS platforms, such as course completion, scores, and time spent. xAPI offers more flexible tracking of learning experiences across multiple environments, including mobile applications, simulations, offline learning, and workplace activities.'
+    }
+  ],
+  '/services/elearning/lms-integration': [
+    {
+      name: '1. What is a Learning Management System (LMS)?',
+      text: 'A Learning Management System (LMS) is a digital platform used to create, manage, deliver, and track online training programs. It helps organizations manage employee learning, monitor course progress, conduct assessments, and evaluate training performance from a centralized system.'
+    },
+    {
+      name: '2. Why is LMS selection important for businesses?',
+      text: 'Choosing the right LMS helps businesses manage training activities efficiently, improve employee learning experiences, and monitor training outcomes. The right platform should align with organizational goals, learner requirements, technical infrastructure, and future scalability.'
+    },
+    {
+      name: '3. What factors should businesses consider when selecting an LMS?',
+      text: 'Businesses should consider ease of use, scalability, security, mobile compatibility, reporting features, customization options, integration capabilities, pricing, and support for eLearning standards such as SCORM and xAPI.'
+    },
+    {
+      name: '4. What is LMS integration?',
+      text: 'LMS integration is the process of connecting a Learning Management System with other business applications, learning tools, and digital platforms. It enables organizations to streamline training operations, synchronize information, and improve learning management workflows.'
+    }
+  ],
+  '/services/elearning/accessibility': [
+    {
+      name: '1. What is WCAG in eLearning accessibility?',
+      text: 'WCAG (Web Content Accessibility Guidelines) is a set of international guidelines developed by the World Wide Web Consortium (W3C) to make digital content accessible to people with disabilities. These guidelines cover areas such as content readability, keyboard navigation, screen reader compatibility, and multimedia accessibility.'
+    },
+    {
+      name: '2. What is ADA compliance for eLearning platforms?',
+      text: 'ADA (Americans with Disabilities Act) is a US civil rights law that prohibits discrimination against individuals with disabilities. In digital learning, accessibility practices help make websites, online courses, and learning platforms usable by people with different abilities.'
+    },
+    {
+      name: '3. What is Section 508 compliance?',
+      text: 'Section 508 is a US federal requirement that mandates electronic and information technology developed, procured, maintained, or used by federal agencies to be accessible to people with disabilities. It includes accessibility requirements for digital documents, websites, software, and eLearning content.'
+    },
+    {
+      name: '4. Why is accessibility important in eLearning development?',
+      text: 'Accessibility in eLearning ensures that learners with visual, hearing, motor, and cognitive disabilities can access and participate in digital training. It creates inclusive learning experiences, improves usability, and helps organizations address applicable accessibility requirements.'
+    }
   ]
 };
 
@@ -253,6 +321,26 @@ const ROUTE_WEBSITE_SEARCH_CONFIG: Record<string, WebsiteSearchConfig> = {
     name: 'Gamified learning & serious games',
     url: 'https://hexalearn.com/services/elearning/gamified-learning',
     target: 'https://hexalearn.com/services/elearning/gamified-learning{search_term_string}'
+  },
+  '/services/elearning/360-degree': {
+    name: '360-degree interactive eLearning',
+    url: 'https://hexalearn.com/services/elearning/360-degree',
+    target: 'https://hexalearn.com/services/elearning/360-degree{search_term_string}'
+  },
+  '/services/elearning/scorm-xapi': {
+    name: 'SCORM & xAPI telemetry',
+    url: 'https://hexalearn.com/services/elearning/scorm-xapi',
+    target: 'https://hexalearn.com/services/elearning/scorm-xapi{search_term_string}'
+  },
+  '/services/elearning/lms-integration': {
+    name: 'LMS selection & integration',
+    url: 'https://hexalearn.com/services/elearning/lms-integration',
+    target: 'https://hexalearn.com/services/elearning/lms-integration{search_term_string}'
+  },
+  '/services/elearning/accessibility': {
+    name: 'WCAG, ADA, and 508 compliance',
+    url: 'https://hexalearn.com/services/elearning/accessibility',
+    target: 'https://hexalearn.com/services/elearning/accessibility{search_term_string}'
   }
 };
 
